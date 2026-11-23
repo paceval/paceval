@@ -1,0 +1,18 @@
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/work/build14
+[  8%] Built target joshua_selfplay
+[ 13%] Built target paceval_runtime
+[ 19%] Built target joshua_referee
+[ 25%] Built target joshua_v8_exploration_policy_test
+[ 33%] Built target chess_decision
+[ 41%] Built target chess_search
+[ 50%] Built target joshua
+[ 58%] Built target joshua_v3_audit
+[ 66%] Built target joshua_v4_teacher
+[ 75%] Built target joshua_v4_audit
+[ 77%] Building CXX object CMakeFiles/joshua_long_graph.dir/joshua_long_graph.cpp.o
+[ 86%] Built target joshua_game_audit
+[ 94%] Built target joshua_v5_selfplay_audit
+[ 97%] Linking CXX executable joshua_long_graph
+[100%] Built target joshua_long_graph

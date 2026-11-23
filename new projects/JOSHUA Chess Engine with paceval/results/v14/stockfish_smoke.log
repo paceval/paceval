@@ -1,0 +1,70 @@
+2026-11-19T09:47:48+00:00 GAME_START delta_s=0.002 elapsed_s=0.002 game=1 white="Stockfish" black="JOSHUA" graph_version=0 stockfish="Stockfish 15.1" stockfish_nodes=1000 teacher_nodes=2500
+2026-11-19T09:47:48+00:00 OPENING_BOOK delta_s=0.001 elapsed_s=0.003 ply=1 uci="e2e4" san="e4" note="Book move is not an engine decision"
+2026-11-19T09:47:48+00:00 SEARCH_START delta_s=0.001 elapsed_s=0.004 ply=2 side="black" actor="JOSHUA" graph_version=0
+2026-11-19T09:47:50+00:00 HEARTBEAT delta_s=2.002 elapsed_s=2.006 engine="JOSHUA" fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP" search_s=2.002
+2026-11-19T09:47:51+00:00 MOVE delta_s=0.605 elapsed_s=2.611 ply=2 actor="JOSHUA" uci="g8f6" san="Nf6" move_s=2.604 score=34.8388
+2026-11-19T09:47:51+00:00 V13_SEARCH_POLICY delta_s=0.0 elapsed_s=2.611 ply=2 requested_depth=3 actual_depth=2 fused_adaptive=true margin_cp=25.0 extra_depth=0 verification_used=0 changed=0
+2026-11-19T09:47:51+00:00 STOCKFISH_GRADE delta_s=0.024 elapsed_s=2.635 ply=2 loss_pp=7.627 mate_alert=false finding="candidate_tactical_regression" grading_s=0.027
+2026-11-19T09:47:51+00:00 SEARCH_START delta_s=0.002 elapsed_s=2.637 ply=3 side="white" actor="Stockfish" graph_version=0
+2026-11-19T09:47:51+00:00 MOVE delta_s=0.014 elapsed_s=2.652 ply=3 actor="Stockfish" uci="e4e5" san="e5" move_s=0.013 score=["cp", 53]
+2026-11-19T09:47:51+00:00 SEARCH_START delta_s=0.001 elapsed_s=2.653 ply=4 side="black" actor="JOSHUA" graph_version=0
+2026-11-19T09:47:53+00:00 HEARTBEAT delta_s=2.002 elapsed_s=4.655 engine="JOSHUA" fen="rnbqkb1r/pppppppp/5n2/4P3/8/8/PP" search_s=2.002
+2026-11-19T09:47:54+00:00 MOVE delta_s=0.569 elapsed_s=5.224 ply=4 actor="JOSHUA" uci="f6e4" san="Ne4" move_s=2.569 score=55.4341
+2026-11-19T09:47:54+00:00 V13_SEARCH_POLICY delta_s=0.0 elapsed_s=5.224 ply=4 requested_depth=3 actual_depth=2 fused_adaptive=true margin_cp=25.0 extra_depth=0 verification_used=0 changed=0
+2026-11-19T09:47:54+00:00 STOCKFISH_GRADE delta_s=0.022 elapsed_s=5.246 ply=4 loss_pp=6.446 mate_alert=false finding="no_large_loss" grading_s=0.024
+2026-11-19T09:47:54+00:00 SEARCH_START delta_s=0.003 elapsed_s=5.249 ply=5 side="white" actor="Stockfish" graph_version=0
+2026-11-19T09:47:54+00:00 MOVE delta_s=0.009 elapsed_s=5.258 ply=5 actor="Stockfish" uci="d2d3" san="d3" move_s=0.007 score=["cp", 108]
+2026-11-19T09:47:54+00:00 SEARCH_START delta_s=0.001 elapsed_s=5.259 ply=6 side="black" actor="JOSHUA" graph_version=0
+2026-11-19T09:47:56+00:00 HEARTBEAT delta_s=2.001 elapsed_s=7.261 engine="JOSHUA" fen="rnbqkb1r/pppppppp/8/4P3/4n3/3P4/" search_s=2.001
+2026-11-19T09:47:56+00:00 MOVE delta_s=0.824 elapsed_s=8.085 ply=6 actor="JOSHUA" uci="d7d6" san="d6" move_s=2.824 score=109.629
+2026-11-19T09:47:56+00:00 V13_SEARCH_POLICY delta_s=0.0 elapsed_s=8.085 ply=6 requested_depth=3 actual_depth=2 fused_adaptive=true margin_cp=25.0 extra_depth=0 verification_used=0 changed=0
+2026-11-19T09:47:57+00:00 STOCKFISH_GRADE delta_s=0.015 elapsed_s=8.1 ply=6 loss_pp=31.156 mate_alert=false finding="major_tactical_regression" grading_s=0.016
+2026-11-19T09:47:57+00:00 SEARCH_START delta_s=0.002 elapsed_s=8.102 ply=7 side="white" actor="Stockfish" graph_version=0
+2026-11-19T09:47:57+00:00 MOVE delta_s=0.004 elapsed_s=8.106 ply=7 actor="Stockfish" uci="d3e4" san="dxe4" move_s=0.002 score=["cp", 537]
+2026-11-19T09:47:57+00:00 SEARCH_START delta_s=0.001 elapsed_s=8.108 ply=8 side="black" actor="JOSHUA" graph_version=0
+2026-11-19T09:47:59+00:00 HEARTBEAT delta_s=2.004 elapsed_s=10.111 engine="JOSHUA" fen="rnbqkb1r/ppp1pppp/3p4/4P3/4P3/8/" search_s=2.004
+2026-11-19T09:47:59+00:00 MOVE delta_s=0.693 elapsed_s=10.805 ply=8 actor="JOSHUA" uci="d6e5" san="dxe5" move_s=2.695 score=109.629
+2026-11-19T09:47:59+00:00 V13_SEARCH_POLICY delta_s=0.0 elapsed_s=10.805 ply=8 requested_depth=3 actual_depth=1 fused_adaptive=true margin_cp=25.0 extra_depth=0 verification_used=0 changed=0
+2026-11-19T09:47:59+00:00 STOCKFISH_GRADE delta_s=0.031 elapsed_s=10.836 ply=8 loss_pp=0.0 mate_alert=false finding="no_large_loss" grading_s=0.033
+2026-11-19T09:47:59+00:00 SEARCH_START delta_s=0.007 elapsed_s=10.844 ply=9 side="white" actor="Stockfish" graph_version=0
+2026-11-19T09:47:59+00:00 MOVE delta_s=0.014 elapsed_s=10.857 ply=9 actor="Stockfish" uci="d1d8" san="Qxd8+" move_s=0.012 score=["cp", 598]
+2026-11-19T09:47:59+00:00 SEARCH_START delta_s=0.002 elapsed_s=10.859 ply=10 side="black" actor="JOSHUA" graph_version=0
+2026-11-19T09:47:59+00:00 MOVE delta_s=0.036 elapsed_s=10.894 ply=10 actor="JOSHUA" uci="e8d8" san="Kxd8" move_s=0.034 score=94.7811
+2026-11-19T09:47:59+00:00 V13_SEARCH_POLICY delta_s=0.0 elapsed_s=10.895 ply=10 requested_depth=3 actual_depth=0 fused_adaptive=true margin_cp=25.0 extra_depth=0 verification_used=0 changed=0
+2026-11-19T09:47:59+00:00 STOCKFISH_GRADE delta_s=0.021 elapsed_s=10.916 ply=10 loss_pp=0.663 mate_alert=false finding="no_large_loss" grading_s=0.023
+2026-11-19T09:47:59+00:00 GAME_END delta_s=0.001 elapsed_s=10.916 result="*" termination="max_plies_unfinished" plies=10
+2026-11-19T09:47:59+00:00 ARCHIVE_COMMITTED delta_s=0.017 elapsed_s=0.017 archive="game_000001.zip" bytes=81149
+2026-11-19T09:47:59+00:00 GAME_START delta_s=0.002 elapsed_s=0.002 game=2 white="JOSHUA" black="Stockfish" graph_version=0 stockfish="Stockfish 15.1" stockfish_nodes=1000 teacher_nodes=2500
+2026-11-19T09:47:59+00:00 OPENING_BOOK delta_s=0.003 elapsed_s=0.004 ply=1 uci="e2e4" san="e4" note="Book move is not an engine decision"
+2026-11-19T09:47:59+00:00 SEARCH_START delta_s=0.001 elapsed_s=0.006 ply=2 side="black" actor="Stockfish" graph_version=0
+2026-11-19T09:47:59+00:00 MOVE delta_s=0.01 elapsed_s=0.016 ply=2 actor="Stockfish" uci="e7e5" san="e5" move_s=0.007 score=["cp", -2]
+2026-11-19T09:47:59+00:00 SEARCH_START delta_s=0.002 elapsed_s=0.018 ply=3 side="white" actor="JOSHUA" graph_version=0
+2026-11-19T09:48:01+00:00 HEARTBEAT delta_s=2.002 elapsed_s=2.02 engine="JOSHUA" fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PP" search_s=2.002
+2026-11-19T09:48:03+00:00 MOVE delta_s=1.903 elapsed_s=3.923 ply=3 actor="JOSHUA" uci="f1c4" san="Bc4" move_s=3.904 score=132.797
+2026-11-19T09:48:03+00:00 V13_SEARCH_POLICY delta_s=0.0 elapsed_s=3.923 ply=3 requested_depth=3 actual_depth=1 fused_adaptive=true margin_cp=25.0 extra_depth=0 verification_used=0 changed=0
+2026-11-19T09:48:03+00:00 STOCKFISH_GRADE delta_s=0.031 elapsed_s=3.955 ply=3 loss_pp=3.099 mate_alert=false finding="no_large_loss" grading_s=0.033
+2026-11-19T09:48:03+00:00 SEARCH_START delta_s=0.005 elapsed_s=3.96 ply=4 side="black" actor="Stockfish" graph_version=0
+2026-11-19T09:48:03+00:00 MOVE delta_s=0.006 elapsed_s=3.966 ply=4 actor="Stockfish" uci="f8c5" san="Bc5" move_s=0.005 score=["cp", 20]
+2026-11-19T09:48:03+00:00 SEARCH_START delta_s=0.006 elapsed_s=3.972 ply=5 side="white" actor="JOSHUA" graph_version=0
+2026-11-19T09:48:05+00:00 HEARTBEAT delta_s=2.001 elapsed_s=5.972 engine="JOSHUA" fen="rnbqk1nr/pppp1ppp/8/2b1p3/2B1P3/" search_s=2.0
+2026-11-19T09:48:07+00:00 MOVE delta_s=1.509 elapsed_s=7.481 ply=5 actor="JOSHUA" uci="d1h5" san="Qh5" move_s=3.508 score=140.715
+2026-11-19T09:48:07+00:00 V13_SEARCH_POLICY delta_s=0.0 elapsed_s=7.481 ply=5 requested_depth=3 actual_depth=1 fused_adaptive=true margin_cp=25.0 extra_depth=0 verification_used=0 changed=0
+2026-11-19T09:48:07+00:00 STOCKFISH_GRADE delta_s=0.057 elapsed_s=7.539 ply=5 loss_pp=15.1 mate_alert=false finding="candidate_tactical_regression" grading_s=0.059
+2026-11-19T09:48:07+00:00 SEARCH_START delta_s=0.004 elapsed_s=7.543 ply=6 side="black" actor="Stockfish" graph_version=0
+2026-11-19T09:48:07+00:00 MOVE delta_s=0.008 elapsed_s=7.552 ply=6 actor="Stockfish" uci="d8e7" san="Qe7" move_s=0.006 score=["cp", 0]
+2026-11-19T09:48:07+00:00 SEARCH_START delta_s=0.001 elapsed_s=7.553 ply=7 side="white" actor="JOSHUA" graph_version=0
+2026-11-19T09:48:09+00:00 HEARTBEAT delta_s=2.003 elapsed_s=9.556 engine="JOSHUA" fen="rnb1k1nr/ppppqppp/8/2b1p2Q/2B1P3" search_s=2.003
+2026-11-19T09:48:10+00:00 MOVE delta_s=0.824 elapsed_s=10.38 ply=7 actor="JOSHUA" uci="a2a4" san="a4" move_s=2.825 score=148.566
+2026-11-19T09:48:10+00:00 V13_SEARCH_POLICY delta_s=0.0 elapsed_s=10.38 ply=7 requested_depth=3 actual_depth=1 fused_adaptive=true margin_cp=25.0 extra_depth=0 verification_used=0 changed=0
+2026-11-19T09:48:10+00:00 STOCKFISH_GRADE delta_s=0.022 elapsed_s=10.402 ply=7 loss_pp=13.364 mate_alert=false finding="candidate_tactical_regression" grading_s=0.024
+2026-11-19T09:48:10+00:00 SEARCH_START delta_s=0.003 elapsed_s=10.405 ply=8 side="black" actor="Stockfish" graph_version=0
+2026-11-19T09:48:10+00:00 MOVE delta_s=0.013 elapsed_s=10.418 ply=8 actor="Stockfish" uci="g8f6" san="Nf6" move_s=0.011 score=["cp", 77]
+2026-11-19T09:48:10+00:00 SEARCH_START delta_s=0.002 elapsed_s=10.42 ply=9 side="white" actor="JOSHUA" graph_version=0
+2026-11-19T09:48:12+00:00 HEARTBEAT delta_s=2.004 elapsed_s=12.424 engine="JOSHUA" fen="rnb1k2r/ppppqppp/5n2/2b1p2Q/P1B1" search_s=2.003
+2026-11-19T09:48:12+00:00 MOVE delta_s=0.67 elapsed_s=13.094 ply=9 actor="JOSHUA" uci="h5f5" san="Qf5" move_s=2.672 score=76.5427
+2026-11-19T09:48:12+00:00 V13_SEARCH_POLICY delta_s=0.0 elapsed_s=13.094 ply=9 requested_depth=3 actual_depth=1 fused_adaptive=true margin_cp=25.0 extra_depth=0 verification_used=0 changed=0
+2026-11-19T09:48:12+00:00 STOCKFISH_GRADE delta_s=0.026 elapsed_s=13.12 ply=9 loss_pp=23.735 mate_alert=false finding="major_tactical_regression" grading_s=0.028
+2026-11-19T09:48:12+00:00 SEARCH_START delta_s=0.004 elapsed_s=13.124 ply=10 side="black" actor="Stockfish" graph_version=0
+2026-11-19T09:48:12+00:00 MOVE delta_s=0.006 elapsed_s=13.13 ply=10 actor="Stockfish" uci="b8c6" san="Nc6" move_s=0.003 score=["cp", 251]
+2026-11-19T09:48:12+00:00 GAME_END delta_s=0.001 elapsed_s=13.13 result="*" termination="max_plies_unfinished" plies=10
+2026-11-19T09:48:12+00:00 ARCHIVE_COMMITTED delta_s=0.014 elapsed_s=0.014 archive="game_000002.zip" bytes=67107

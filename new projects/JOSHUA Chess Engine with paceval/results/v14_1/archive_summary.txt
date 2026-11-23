@@ -1,0 +1,10 @@
+archives 17 plies 784 errors []
+depths Counter({3: 399, 4: 191, 7: 75, 5: 70, 6: 28, 2: 21})
+stops Counter({'time': 709, 'none': 75})
+setting tags Counter({(65000, 750000, 0, True): 784})
+legal_root_moves 1 23.0 51 16844
+tree_nodes 9161 70144.0 539490 72623711
+leaf_nodes 206 46321.0 335637 47075933
+unique_feature_vectors 133 32602.0 41996 23851347
+paceval_graph_points_total 1879 456444.5 587961 333932152
+depth7 fanout Counter({4: 19, 5: 16, 6: 12, 2: 10, 8: 7, 3: 7, 7: 3, 1: 1})

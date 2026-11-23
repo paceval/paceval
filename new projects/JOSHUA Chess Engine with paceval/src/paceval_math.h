@@ -6,8 +6,24 @@ struct Engine{
  size_t scalar=0,batches=0,graphPoints=0;bool graphMajor=false;
  Engine(){insist(paceval_InitializeLibrary(nullptr),"paceval library init failed");}
  ~Engine(){for(auto h:owned)paceval_DeleteComputation(h);paceval_FreeLibrary();}
- PACEVAL_HANDLE create(const string& formula,const vector<string>&vars){auto names=join(vars);auto h=paceval_CreateComputation(formula.c_str(),vars.size(),names.c_str(),false,nullptr);insist(h&&!paceval_GetIsError(h),"Graph compile failed: "+formula);owned.push_back(h);handleIndex[h]=registered.size();
- registered.push_back({formula,names,0});return h;}
+ PACEVAL_HANDLE create(const string& formula,const vector<string>&vars){
+   const auto names=join(vars);
+   const auto handle=paceval_CreateComputation(formula.c_str(),vars.size(),names.c_str(),false,nullptr);
+   if(!handle || paceval_GetIsError(handle)){
+     int error=-1;long position=-1;char op[256]{};
+     if(handle){
+       error=paceval_GetErrorInformation(handle,op,&position);
+       paceval_DeleteComputation(handle);
+     }
+     throw std::runtime_error("Graph compile failed: characters="+std::to_string(formula.size())+
+       " variables="+std::to_string(vars.size())+" error_code="+std::to_string(error)+
+       " error_position="+std::to_string(position)+" operator="+op);
+   }
+   owned.push_back(handle);
+   handleIndex[handle]=registered.size();
+   registered.push_back({formula,names,0});
+   return handle;
+ }
  double eval(PACEVAL_HANDLE h,const vector<double>&v){auto a=v;double r=paceval_dGetComputationResult(h,a.data(),nullptr,nullptr);scalar++;registered.at(handleIndex.at(h)).evaluated_points++;insist(!paceval_GetIsError(h)&&std::isfinite(r),"Scalar graph failed");graphPoints++;return r;}
  void probe(){auto a=create("x+2*y",{"x","y"}),b=create("3*x-y",{"x","y"});PACEVAL_HANDLE hs[]={a,b};double in[]={1,2,4,7},o[4]{},lo[4]{},hi[4]{};int err[4]{};bool failure=paceval_dGetMultipleComputationsResultsExt(hs,2,in,2,o,lo,hi,err);insist(!failure&&!err[0]&&!err[1]&&!err[2]&&!err[3],"API layout probe failed");
  if(std::abs(o[0]-5)<1e-8&&std::abs(o[1]-18)<1e-8&&std::abs(o[2]-1)<1e-8&&std::abs(o[3]-5)<1e-8)graphMajor=true;

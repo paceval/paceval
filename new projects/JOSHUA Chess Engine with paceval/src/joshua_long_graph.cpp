@@ -130,16 +130,8 @@ int main(int argc,char**argv){try{
  if(vars.empty())vars.push_back("v0");
  t=ClockGraph::now();
  std::ofstream expressionFile(std::filesystem::path(output)/"paceval_minimax_expression.txt");expressionFile<<expr<<"\n";expressionFile.close();
- std::string declared=join(vars);
- auto h=paceval_CreateComputation(expr.c_str(),static_cast<unsigned long>(vars.size()),declared.c_str(),false,nullptr);
- if(!h||paceval_GetIsError(h)){
-   int error=-1;long position=-1;char op[256]{};
-   if(h)error=paceval_GetErrorInformation(h,op,&position);
-   if(h)paceval_DeleteComputation(h);
-   std::ostringstream problem;problem<<"paceval rejected the full graph: characters="<<expr.size()<<" variables="<<vars.size()<<" error_code="<<error<<" error_position="<<position<<" operator="<<op;
-   throw std::runtime_error(problem.str());
- }
- gx.engine.owned.push_back(h);
+ // Register the compiled handle with the same SDK wrapper used to evaluate it.
+ auto h=gx.engine.create(expr,vars);
  const double compileS=std::chrono::duration<double>(ClockGraph::now()-t).count();
  t=ClockGraph::now();auto actual=gx.engine.single(h,{gx.leafScores.empty()?std::vector<double>{0.0}:gx.leafScores})[0];
  const double evalS=std::chrono::duration<double>(ClockGraph::now()-t).count();

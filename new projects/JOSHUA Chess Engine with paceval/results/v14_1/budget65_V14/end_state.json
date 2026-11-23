@@ -1,0 +1,7 @@
+{
+  "result": "*",
+  "termination": "max_halfmoves",
+  "played_halfmoves": 1,
+  "final_fen": "rnbqkbnr/pp1ppppp/8/2p5/P7/8/1PPPPPPP/RNBQKBNR w KQkq c6 0 2",
+  "analysis_status": "heuristic self-play, not automatically trained"
+}

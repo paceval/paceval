@@ -1,0 +1,260 @@
+[
+  {
+    "status": "PASS",
+    "uci_id": "Stockfish 15.1",
+    "node_limit": 50000,
+    "case": "historical_midgame-d3-q2-ms0-n0-v13",
+    "fen": "r2qkbnr/pppb1ppp/8/4p3/QnP1P3/3p1NN1/PP1P1PPP/R1B1KB1R w KQkq - 4 8",
+    "v13": "a4a5",
+    "v14": "a4a5",
+    "stockfish_evaluations": {
+      "unrestricted": {
+        "cp": -325,
+        "mate": null,
+        "depth": 16,
+        "nodes": 50023,
+        "pv": [
+          "a4b3",
+          "b4c2"
+        ]
+      },
+      "a4a5": {
+        "cp": -306,
+        "mate": null,
+        "depth": 14,
+        "nodes": 50054,
+        "pv": [
+          "a4a5",
+          "f7f6",
+          "e1d1",
+          "b7b6",
+          "a5a3",
+          "g8h6",
+          "f1d3",
+          "b4c2",
+          "a3c3",
+          "c2a1",
+          "b2b3",
+          "a1b3",
+          "a2b3"
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "uci_id": "Stockfish 15.1",
+    "node_limit": 50000,
+    "case": "v12_game1_ply6-d3-q2-ms0-n0-v13",
+    "fen": "rnbqkb1r/pppppppp/8/4P3/4n3/3P4/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+    "v13": "e4c5",
+    "v14": "e4c5",
+    "stockfish_evaluations": {
+      "unrestricted": {
+        "cp": -113,
+        "mate": null,
+        "depth": 12,
+        "nodes": 50001,
+        "pv": [
+          "e4c5",
+          "d3d4"
+        ]
+      },
+      "e4c5": {
+        "cp": -107,
+        "mate": null,
+        "depth": 13,
+        "nodes": 50016,
+        "pv": [
+          "e4c5",
+          "d3d4",
+          "c5a6",
+          "g1f3",
+          "c7c6",
+          "b1c3",
+          "d7d5",
+          "f1d3",
+          "c8g4",
+          "h2h3"
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "uci_id": "Stockfish 15.1",
+    "node_limit": 50000,
+    "case": "v12_game2_ply9-d3-q2-ms0-n0-v13",
+    "fen": "r1bqkbnr/ppp2ppp/2n5/4p3/3pP3/5N2/PPPPNPPP/R1BQKB1R w KQkq - 2 5",
+    "v13": "e2g1",
+    "v14": "e2g1",
+    "stockfish_evaluations": {
+      "unrestricted": {
+        "cp": -27,
+        "mate": null,
+        "depth": 12,
+        "nodes": 50048,
+        "pv": [
+          "h2h3",
+          "g8e7"
+        ]
+      },
+      "e2g1": {
+        "cp": -83,
+        "mate": null,
+        "depth": 13,
+        "nodes": 50041,
+        "pv": [
+          "e2g1",
+          "f7f5"
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "uci_id": "Stockfish 15.1",
+    "node_limit": 50000,
+    "case": "v13_game3_ply2-d3-q2-ms0-n0-v13",
+    "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
+    "v13": "b8c6",
+    "v14": "b8c6",
+    "stockfish_evaluations": {
+      "unrestricted": {
+        "cp": -20,
+        "mate": null,
+        "depth": 13,
+        "nodes": 50025,
+        "pv": [
+          "d7d5",
+          "g1f3"
+        ]
+      },
+      "b8c6": {
+        "cp": -69,
+        "mate": null,
+        "depth": 13,
+        "nodes": 50001,
+        "pv": [
+          "b8c6",
+          "d4d5"
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "uci_id": "Stockfish 15.1",
+    "node_limit": 50000,
+    "case": "v13_game4_ply9-d3-q2-ms0-n0-v13",
+    "fen": "rnbqkb1r/pp3ppp/5n2/2Ppp1B1/8/5P2/PPP1P1PP/RN1QKBNR w KQkq e6 0 5",
+    "v13": "g5f6",
+    "v14": "g5f6",
+    "stockfish_evaluations": {
+      "unrestricted": {
+        "cp": -81,
+        "mate": null,
+        "depth": 13,
+        "nodes": 50014,
+        "pv": [
+          "e2e4",
+          "f8c5"
+        ]
+      },
+      "g5f6": {
+        "cp": -65,
+        "mate": null,
+        "depth": 14,
+        "nodes": 50003,
+        "pv": [
+          "g5f6",
+          "d8f6"
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "uci_id": "Stockfish 15.1",
+    "node_limit": 50000,
+    "case": "historical_midgame-d7-q2-ms65000-n0-v13",
+    "fen": "r2qkbnr/pppb1ppp/8/4p3/QnP1P3/3p1NN1/PP1P1PPP/R1B1KB1R w KQkq - 4 8",
+    "v13": "a4a5",
+    "v14": "a4a5",
+    "stockfish_evaluations": {
+      "unrestricted": {
+        "cp": -325,
+        "mate": null,
+        "depth": 16,
+        "nodes": 50023,
+        "pv": [
+          "a4b3",
+          "b4c2"
+        ]
+      },
+      "a4a5": {
+        "cp": -306,
+        "mate": null,
+        "depth": 14,
+        "nodes": 50054,
+        "pv": [
+          "a4a5",
+          "f7f6",
+          "e1d1",
+          "b7b6",
+          "a5a3",
+          "g8h6",
+          "f1d3",
+          "b4c2",
+          "a3c3",
+          "c2a1",
+          "b2b3",
+          "a1b3",
+          "a2b3"
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "uci_id": "Stockfish 15.1",
+    "node_limit": 50000,
+    "case": "historical_midgame-d7-q2-ms180000-n0-v13",
+    "fen": "r2qkbnr/pppb1ppp/8/4p3/QnP1P3/3p1NN1/PP1P1PPP/R1B1KB1R w KQkq - 4 8",
+    "v13": "a4a5",
+    "v14": "a4a5",
+    "stockfish_evaluations": {
+      "unrestricted": {
+        "cp": -325,
+        "mate": null,
+        "depth": 16,
+        "nodes": 50023,
+        "pv": [
+          "a4b3",
+          "b4c2"
+        ]
+      },
+      "a4a5": {
+        "cp": -306,
+        "mate": null,
+        "depth": 14,
+        "nodes": 50054,
+        "pv": [
+          "a4a5",
+          "f7f6",
+          "e1d1",
+          "b7b6",
+          "a5a3",
+          "g8h6",
+          "f1d3",
+          "b4c2",
+          "a3c3",
+          "c2a1",
+          "b2b3",
+          "a1b3",
+          "a2b3"
+        ]
+      }
+    }
+  }
+]

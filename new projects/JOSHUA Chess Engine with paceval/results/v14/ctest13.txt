@@ -1,0 +1,182 @@
+Test project /workspace/work/build13
+      Start  6: chess_full_depth3_paceval_graph
+      Start 10: chess_csv_numeric_sdk_path
+      Start 15: joshua_automatic_4plies_depth2
+ 1/60 Test #10: chess_csv_numeric_sdk_path ........................   Passed    0.00 sec
+      Start 17: joshua_forced_opening_depth2
+ 2/60 Test #15: joshua_automatic_4plies_depth2 ....................   Passed    0.13 sec
+      Start 19: joshua_opt_research_4plies_depth3
+ 3/60 Test #17: joshua_forced_opening_depth2 ......................   Passed    0.15 sec
+      Start 20: joshua_opt_alphabeta_4plies_depth3
+ 4/60 Test #19: joshua_opt_research_4plies_depth3 .................   Passed    0.40 sec
+      Start 24: joshua_v3_graph_numeric_audit
+ 5/60 Test #24: joshua_v3_graph_numeric_audit .....................   Passed    0.01 sec
+      Start 26: joshua_v3_research_3plies_depth3
+ 6/60 Test  #6: chess_full_depth3_paceval_graph ...................   Passed    0.67 sec
+      Start 27: joshua_v3_alphabeta_3plies_depth3
+ 7/60 Test #20: joshua_opt_alphabeta_4plies_depth3 ................   Passed    0.53 sec
+      Start 31: joshua_v4_trained_graph_audit
+ 8/60 Test #31: joshua_v4_trained_graph_audit .....................   Passed    0.06 sec
+      Start 33: joshua_v4_research_depth2
+ 9/60 Test #26: joshua_v3_research_3plies_depth3 ..................   Passed    0.23 sec
+      Start 34: joshua_v4_alphabeta_depth2
+10/60 Test #33: joshua_v4_research_depth2 .........................   Passed    0.30 sec
+      Start  1: joshua_selfplay_supervisor_parser
+11/60 Test  #1: joshua_selfplay_supervisor_parser .................   Passed    0.00 sec
+      Start  2: joshua_v7_offline_supervisor
+12/60 Test #27: joshua_v3_alphabeta_3plies_depth3 .................   Passed    0.55 sec
+      Start  3: joshua_v7_zip_retention
+13/60 Test  #2: joshua_v7_offline_supervisor ......................   Passed    0.72 sec
+      Start  4: joshua_v7_longgraph_offline_replay
+14/60 Test #34: joshua_v4_alphabeta_depth2 ........................   Passed    1.25 sec
+      Start  5: chess_perft_special_moves_and_sdk
+15/60 Test  #5: chess_perft_special_moves_and_sdk .................   Passed    0.09 sec
+      Start  7: chess_independent_results
+16/60 Test  #7: chess_independent_results .........................   Passed    0.25 sec
+      Start  8: github_markdown_math_links
+17/60 Test  #8: github_markdown_math_links ........................***Failed    0.02 sec
+Traceback (most recent call last):
+  File "/workspace/work/base/JOSHUA_V13_GitHub/src/../scripts/check_markdown.py", line 8, in <module>
+    from markdown_it import MarkdownIt
+ModuleNotFoundError: No module named 'markdown_it'
+
+      Start  9: github_markdown_negative_tests
+18/60 Test  #9: github_markdown_negative_tests ....................***Failed    0.03 sec
+Traceback (most recent call last):
+  File "/workspace/work/base/JOSHUA_V13_GitHub/src/../scripts/check_markdown.py", line 8, in <module>
+    from markdown_it import MarkdownIt
+ModuleNotFoundError: No module named 'markdown_it'
+
+      Start 11: chess_csv_independent_reference
+19/60 Test #11: chess_csv_independent_reference ...................   Passed    0.02 sec
+      Start 12: chess_search_selftest
+20/60 Test  #3: joshua_v7_zip_retention ...........................   Passed    1.48 sec
+      Start 13: chess_search_e4_depth2
+21/60 Test #12: chess_search_selftest .............................   Passed    0.33 sec
+      Start 14: joshua_selftest
+22/60 Test #14: joshua_selftest ...................................   Passed    0.04 sec
+      Start 16: joshua_independent_selfplay_audit
+23/60 Test #16: joshua_independent_selfplay_audit .................   Passed    0.03 sec
+      Start 18: joshua_forced_opening_audit
+24/60 Test #18: joshua_forced_opening_audit .......................   Passed    0.04 sec
+      Start 21: joshua_opt_research_independent_audit
+25/60 Test #21: joshua_opt_research_independent_audit .............   Passed    0.11 sec
+      Start 22: joshua_opt_alphabeta_independent_audit
+26/60 Test #22: joshua_opt_alphabeta_independent_audit ............   Passed    0.03 sec
+      Start 23: joshua_opt_exact_mode_equivalence
+27/60 Test #23: joshua_opt_exact_mode_equivalence .................   Passed    0.03 sec
+      Start 25: joshua_v3_independent_decimal
+28/60 Test  #4: joshua_v7_longgraph_offline_replay ................   Passed    1.28 sec
+      Start 28: joshua_v3_cross_mode_scores
+29/60 Test #25: joshua_v3_independent_decimal .....................   Passed    0.03 sec
+      Start 29: joshua_v3_depth10_endgame
+30/60 Test #28: joshua_v3_cross_mode_scores .......................   Passed    0.03 sec
+      Start 30: joshua_v3_english_10ply_recorded_audit
+31/60 Test #30: joshua_v3_english_10ply_recorded_audit ............   Passed    0.03 sec
+      Start 32: joshua_v4_high_precision_reference
+32/60 Test #29: joshua_v3_depth10_endgame .........................   Passed    0.14 sec
+      Start 35: joshua_v4_search_equivalence
+33/60 Test #35: joshua_v4_search_equivalence ......................   Passed    0.03 sec
+      Start 36: joshua_v4_research_chess_trace
+34/60 Test #36: joshua_v4_research_chess_trace ....................   Passed    0.04 sec
+      Start 37: joshua_v4_alphabeta_chess_trace
+35/60 Test #37: joshua_v4_alphabeta_chess_trace ...................   Passed    0.03 sec
+      Start 38: joshua_v5_compiled_depth2_minimax
+36/60 Test #38: joshua_v5_compiled_depth2_minimax .................***Failed    0.02 sec
+[+0.003975990s] JOSHUA LONG GRAPH build full legal search depth=2 model=3 FEN=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+JOSHUA LONG GRAPH ERROR: map::at
+
+      Start 39: joshua_v5_historical_game_legal_audit
+37/60 Test #39: joshua_v5_historical_game_legal_audit .............   Passed    0.00 sec
+      Start 40: joshua_v5_compiled_depth3_minimax
+38/60 Test #40: joshua_v5_compiled_depth3_minimax .................***Failed    0.10 sec
+[+0.005966805s] JOSHUA LONG GRAPH build full legal search depth=3 model=3 FEN=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+JOSHUA LONG GRAPH ERROR: map::at
+
+      Start 41: joshua_v5_compiled_v4_depth3_minimax
+39/60 Test #32: joshua_v4_high_precision_reference ................   Passed    0.53 sec
+      Start 42: joshua_v5_graph_rebuilt_before_each_move
+40/60 Test #42: joshua_v5_graph_rebuilt_before_each_move ..........***Failed    0.20 sec
+Traceback (most recent call last):
+  File "/workspace/work/base/JOSHUA_V13_GitHub/src/../scripts/run_long_graph_selfplay.py", line 61, in <module>
+    a=p.parse_args();run(a.binary,a.output,a.depth,a.model,a.plies,a.max_nodes,a.max_chars)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/base/JOSHUA_V13_GitHub/src/../scripts/run_long_graph_selfplay.py", line 23, in run
+    raise RuntimeError(f'Graph building failed at ply {ply+1}: {result.stderr[-800:]}')
+RuntimeError: Graph building failed at ply 1: JOSHUA LONG GRAPH ERROR: map::at
+
+
+      Start 46: joshua_v5_prior_blunder_no_extension
+41/60 Test #41: joshua_v5_compiled_v4_depth3_minimax ..............***Failed    0.98 sec
+[+0.014055941s] JOSHUA LONG GRAPH build full legal search depth=3 model=4 FEN=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+JOSHUA LONG GRAPH ERROR: map::at
+
+      Start 47: joshua_v5_prior_blunder_tactical_extension
+42/60 Test #13: chess_search_e4_depth2 ............................   Passed    1.77 sec
+      Start 48: joshua_v5_eight_ply_graph_selfplay_replay
+43/60 Test #48: joshua_v5_eight_ply_graph_selfplay_replay .........   Passed    0.00 sec
+      Start 49: joshua_v5_eight_ply_graph_evidence
+44/60 Test #49: joshua_v5_eight_ply_graph_evidence ................   Passed    0.09 sec
+      Start 50: joshua_v8_exploration_policy
+45/60 Test #50: joshua_v8_exploration_policy ......................   Passed    0.00 sec
+      Start 51: joshua_v8_progress_mock
+46/60 Test #51: joshua_v8_progress_mock ...........................   Passed    1.57 sec
+      Start 52: joshua_v8_longgraph_diversity_replay
+47/60 Test #52: joshua_v8_longgraph_diversity_replay ..............   Passed    0.67 sec
+      Start 53: joshua_v9_stockfish_protocol_offline_mock
+48/60 Test #46: joshua_v5_prior_blunder_no_extension ..............   Passed    3.05 sec
+      Start 54: joshua_v10_tactical_graph_policy
+49/60 Test #54: joshua_v10_tactical_graph_policy ..................   Passed    0.15 sec
+      Start 55: joshua_v11_champion_gate_offline
+50/60 Test #55: joshua_v11_champion_gate_offline ..................   Passed    0.10 sec
+      Start 56: joshua_v11_controller_policy_offline
+51/60 Test #56: joshua_v11_controller_policy_offline ..............   Passed    0.12 sec
+      Start 57: joshua_v12_tactical_verification_actual_paceval
+52/60 Test #53: joshua_v9_stockfish_protocol_offline_mock .........   Passed    0.70 sec
+      Start 58: joshua_v12_balanced_openings_referee
+53/60 Test #58: joshua_v12_balanced_openings_referee ..............   Passed    0.07 sec
+      Start 59: joshua_v12_multi_template_candidate_policy
+54/60 Test #59: joshua_v12_multi_template_candidate_policy ........   Passed    0.04 sec
+55/60 Test #47: joshua_v5_prior_blunder_tactical_extension ........   Passed    3.35 sec
+56/60 Test #57: joshua_v12_tactical_verification_actual_paceval ...   Passed    9.45 sec
+      Start 44: joshua_v5_huge_v4_neural_graph
+57/60 Test #44: joshua_v5_huge_v4_neural_graph ....................***Failed   32.29 sec
+[+0.010342659s] JOSHUA LONG GRAPH build full legal search depth=4 model=4 FEN=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+JOSHUA LONG GRAPH ERROR: map::at
+
+      Start 43: joshua_v5_huge_depth4_graph
+58/60 Test #43: joshua_v5_huge_depth4_graph .......................***Failed    2.74 sec
+[+0.002910172s] JOSHUA LONG GRAPH build full legal search depth=4 model=3 FEN=rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+JOSHUA LONG GRAPH ERROR: map::at
+
+      Start 45: joshua_v5_huge_v4_graph_independent_evidence
+59/60 Test #45: joshua_v5_huge_v4_graph_independent_evidence ......***Failed    0.03 sec
+Traceback (most recent call last):
+  File "/workspace/work/base/JOSHUA_V13_GitHub/src/../scripts/check_v5_graph.py", line 5, in <module>
+    root=Path(sys.argv[1]);d=json.loads((root/'run_evidence.json').read_text())
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/work/build13/v5_full_depth4_v4/run_evidence.json'
+
+      Start 60: joshua_v13_depth7_original_paceval
+60/60 Test #60: joshua_v13_depth7_original_paceval ................   Passed    3.43 sec
+
+85% tests passed, 9 tests failed out of 60
+
+Total Test time (real) =  55.19 sec
+
+The following tests FAILED:
+	  8 - github_markdown_math_links (Failed)
+	  9 - github_markdown_negative_tests (Failed)
+	 38 - joshua_v5_compiled_depth2_minimax (Failed)
+	 40 - joshua_v5_compiled_depth3_minimax (Failed)
+	 41 - joshua_v5_compiled_v4_depth3_minimax (Failed)
+	 42 - joshua_v5_graph_rebuilt_before_each_move (Failed)
+	 43 - joshua_v5_huge_depth4_graph (Failed)
+	 44 - joshua_v5_huge_v4_neural_graph (Failed)
+	 45 - joshua_v5_huge_v4_graph_independent_evidence (Failed)

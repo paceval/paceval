@@ -1,0 +1,19 @@
+JOSHUA | JOSHUA (WHITE) vs JOSHUA (BLACK) | local paceval SDK | mode=alphabeta | depth=7 | model=4 | qdepth=2
+[+0.000178s] start FEN: r2qkbnr/pppb1ppp/8/4p3/QnP1P3/3p1NN1/PP1P1PPP/R1B1KB1R w KQkq - 4 8
+[+0.010254s] paceval persistent feature graphs=43; multi-graph layout=graph-major; max batch rows=8192
+[+0.010269s] ply=1 WHITE legal=29; SEARCH legal moves
+DEPTH_COMPLETED depth=1 visited_total=233 evaluated_leaf_features=176 paceval_graph_points=2435
+DEPTH_COMPLETED depth=2 visited_total=2628 evaluated_leaf_features=1276 paceval_graph_points=17254
+DEPTH_COMPLETED depth=3 visited_total=10438 evaluated_leaf_features=4579 paceval_graph_points=62258
+DEPTH_COMPLETED depth=4 visited_total=81468 evaluated_leaf_features=32638 paceval_graph_points=437918
+DEPTH_COMPLETED depth=5 visited_total=262006 evaluated_leaf_features=109541 paceval_graph_points=1475573
+SEARCH_BUDGET_STOP requested=7 completed=5 reason=time visited=448000
+V14_SEARCH forced_root=0 legal_generation_calls=306863 quiescence_nodes=266170 score_cache_hits=52556 base_cache_hits=106599 tt_cutoffs=1666 graph_points_this_search=2545434
+[+180.015131s] tree nodes=448000 leaves=241986 | search_s=180.004862
+[+180.015131s] paceval features unique=183724 point_checks=189430 batch_calls=0 | stage_s=0.000000
+[+180.015375s] paceval minmax checks=1 batch_calls=1 new_graphs=1 | stage_s=0.000223
+[+180.015375s] V4 neural support active: 12 hidden paceval graphs + 1 fused graph; independent checks=189430
+[+180.015375s] alpha-beta TT_hits=1767 cutoffs=56629 leaf_scalar_paceval_evaluations=189430
+[+180.015375s] V13_DEPTH requested=7 actual=5 budget_stop=time fused_adaptive=1
+[+180.015375s] JOSHUA BEST WHITE a4a5 | Piece=Queen a4 -> a5 | SAN=Qa5 | score_white=-168cp | FEN r2qkbnr/pppb1ppp/8/Q3p3/1nP1P3/3p1NN1/PP1P1PPP/R1B1KB1R b KQkq - 5 8
+[+180.016027s] JOSHUA SELF-PLAY END plies=1 paceval_graphs=48 paceval_batch_calls=378862 graph_points=2545438

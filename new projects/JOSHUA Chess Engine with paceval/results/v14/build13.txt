@@ -1,0 +1,49 @@
+[  2%] Building CXX object CMakeFiles/joshua_selfplay.dir/zip_log_archive.cpp.o
+[  5%] Building CXX object CMakeFiles/joshua_selfplay.dir/joshua_selfplay.cpp.o
+[  8%] Building CXX object CMakeFiles/paceval_runtime.dir/paceval_runtime_loader.cpp.o
+[ 11%] Building CXX object CMakeFiles/joshua_referee.dir/joshua_referee.cpp.o
+[ 13%] Building CXX object CMakeFiles/joshua_v8_exploration_policy_test.dir/workspace/work/base/JOSHUA_V13_GitHub/tests/explore_policy_test.cpp.o
+[ 16%] Linking CXX executable joshua_v8_exploration_policy_test
+[ 19%] Linking CXX static library libpaceval_runtime.a
+[ 19%] Built target paceval_runtime
+[ 22%] Building CXX object CMakeFiles/chess_decision.dir/chess_decision.cpp.o
+[ 22%] Built target joshua_v8_exploration_policy_test
+[ 25%] Building CXX object CMakeFiles/chess_search.dir/chess_search.cpp.o
+[ 27%] Building CXX object CMakeFiles/chess_decision.dir/paceval_main.cpp.o
+[ 30%] Building CXX object CMakeFiles/chess_search.dir/paceval_main.cpp.o
+[ 33%] Building CXX object CMakeFiles/joshua.dir/joshua.cpp.o
+[ 36%] Linking CXX executable joshua_referee
+[ 36%] Built target joshua_referee
+[ 38%] Building CXX object CMakeFiles/joshua_v3_audit.dir/joshua_v3_audit.cpp.o
+[ 41%] Linking CXX executable chess_search
+[ 41%] Built target chess_search
+[ 44%] Building CXX object CMakeFiles/joshua_v4_teacher.dir/joshua_v4_teacher.cpp.o
+[ 47%] Linking CXX executable joshua_selfplay
+[ 47%] Built target joshua_selfplay
+[ 50%] Building CXX object CMakeFiles/joshua_v4_audit.dir/joshua_v4_audit.cpp.o
+[ 52%] Building CXX object CMakeFiles/joshua_v3_audit.dir/paceval_main.cpp.o
+[ 55%] Linking CXX executable chess_decision
+[ 58%] Linking CXX executable joshua_v3_audit
+[ 58%] Built target chess_decision
+[ 58%] Built target joshua_v3_audit
+[ 61%] Building CXX object CMakeFiles/joshua_long_graph.dir/joshua_long_graph.cpp.o
+[ 63%] Building CXX object CMakeFiles/joshua_game_audit.dir/joshua_game_audit.cpp.o
+[ 66%] Building CXX object CMakeFiles/joshua_v4_teacher.dir/paceval_main.cpp.o
+[ 69%] Linking CXX executable joshua_v4_teacher
+[ 69%] Built target joshua_v4_teacher
+[ 72%] Building CXX object CMakeFiles/joshua_long_graph.dir/paceval_main.cpp.o
+[ 75%] Building CXX object CMakeFiles/joshua_v4_audit.dir/paceval_main.cpp.o
+[ 77%] Building CXX object CMakeFiles/joshua.dir/paceval_main.cpp.o
+[ 80%] Building CXX object CMakeFiles/joshua_v5_selfplay_audit.dir/joshua_v5_selfplay_audit.cpp.o
+[ 83%] Building CXX object CMakeFiles/joshua_v5_selfplay_audit.dir/paceval_main.cpp.o
+[ 86%] Linking CXX executable joshua_v5_selfplay_audit
+[ 86%] Built target joshua_v5_selfplay_audit
+[ 88%] Building CXX object CMakeFiles/joshua_game_audit.dir/paceval_main.cpp.o
+[ 91%] Linking CXX executable joshua_game_audit
+[ 94%] Linking CXX executable joshua
+[ 94%] Built target joshua
+[ 94%] Built target joshua_game_audit
+[ 97%] Linking CXX executable joshua_v4_audit
+[ 97%] Built target joshua_v4_audit
+[100%] Linking CXX executable joshua_long_graph
+[100%] Built target joshua_long_graph

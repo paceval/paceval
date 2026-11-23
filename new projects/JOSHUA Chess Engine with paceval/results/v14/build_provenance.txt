@@ -1,0 +1,15 @@
+Linux x86_64
+g++ (Debian 14.2.0-19) 14.2.0
+cmake version 4.4.5
+Architecture:                            x86_64
+Model name:                              AMD EPYC 9V74 80-Core Processor
+acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12  work/runtime/runtime_optional/libpaceval_linux_sharedLIB.so
+a3d4dbd7c665422c0512f4a019fa8a6e76e213674deb97648d362f24ac2d63cb  work/build13/joshua
+fd0fa84b2f38932862884a62040725214454895e4c93dc9061fbb0d6036c468d  work/build13/joshua_selfplay
+e75c75fc68efc2986a76770f10d1c80c80d3ac0ca4596c1acc076ba1c6cbe40a  work/build13/joshua_referee
+c6f13335e45302394a7f1cb35c8ff3d408b3d292ddc247e23ecbf0ddc13338c7  work/build13/joshua_long_graph
+115379547a7235ecd2342b1fac33cfb5d49ea46c110af3211d378d1cc73007ea  work/build14/joshua
+fd0fa84b2f38932862884a62040725214454895e4c93dc9061fbb0d6036c468d  work/build14/joshua_selfplay
+e75c75fc68efc2986a76770f10d1c80c80d3ac0ca4596c1acc076ba1c6cbe40a  work/build14/joshua_referee
+b603ceedd76345668d0fe9f73c807f71dbb3ed8b33efe57d46c282a1a8e28993  work/build14/joshua_long_graph
+96503bcf72787915cf4bffe06e6e6574e620a69eb8fd2b8d40923625e22fd0da  work/v14/config/active_graph.tsv

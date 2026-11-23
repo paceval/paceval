@@ -1,3 +1,3 @@
-# Linux x86-64 binaries
+# Linux x86-64 executables
 
-The four executables `joshua`, `joshua_referee`, `joshua_selfplay`, and `joshua_long_graph` are precompiled ELF programs. V10 modifies the main `joshua` engine; other executables retain their documented V9 behavior. `joshua` uses dynamically loaded **original** paceval at runtime. Stockfish is an external UCI process, and no Stockfish executable is distributed. See the root README for installation and verified tests.
+The four executables were built from the accompanying C++17 source in Release mode on Debian 13 with GCC 14.2. They import glibc symbols up to version 2.38. See the [build provenance](../results/v14/build_provenance.txt) for their hashes. The main search and long-graph programs resolve the original paceval runtime dynamically. The selfplay supervisor and referee can start without it. The deployment ZIP provides the same executables and the match controller at its root.

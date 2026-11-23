@@ -1,0 +1,3 @@
+Games (1, 2) Joshua moves 67 mean depth 3.716418 depths {3: 33, 4: 23, 5: 8, 6: 3} stop reasons {'time': 67}
+Games (3, 4) Joshua moves 63 mean depth 4.365079 depths {3: 3, 4: 44, 5: 7, 6: 8, 7: 1} stop reasons {'time': 62, 'none': 1}
+Total 130 depth7 [(4, 7, 'none', 1, 'e3a3')]

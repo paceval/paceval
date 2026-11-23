@@ -1,0 +1,15 @@
+JOSHUA | JOSHUA (WHITE) vs JOSHUA (BLACK) | local paceval SDK | mode=alphabeta | depth=3 | model=4 | qdepth=2
+[+0.000182s] start FEN: 8/7k/8/8/8/6K1/7P/8 w - - 0 1
+[+0.010022s] paceval persistent feature graphs=43; multi-graph layout=graph-major; max batch rows=8192
+[+0.010033s] ply=1 WHITE legal=9; SEARCH legal moves
+DEPTH_COMPLETED depth=1 visited_total=18 evaluated_leaf_features=8 paceval_graph_points=124
+DEPTH_COMPLETED depth=2 visited_total=126 evaluated_leaf_features=53 paceval_graph_points=758
+DEPTH_COMPLETED depth=3 visited_total=499 evaluated_leaf_features=116 paceval_graph_points=1640
+[+0.085632s] tree nodes=499 leaves=224 | search_s=0.075599
+[+0.085632s] paceval features unique=116 point_checks=116 batch_calls=0 | stage_s=0.000000
+[+0.085724s] paceval minmax checks=1 batch_calls=1 new_graphs=1 | stage_s=0.000083
+[+0.085724s] V4 neural support active: 12 hidden paceval graphs + 1 fused graph; independent checks=116
+[+0.085724s] alpha-beta TT_hits=0 cutoffs=31 leaf_scalar_paceval_evaluations=116
+[+0.085724s] V13_DEPTH requested=3 actual=3 budget_stop=none fused_adaptive=1
+[+0.085724s] JOSHUA BEST WHITE g3f4 | Piece=King g3 -> f4 | SAN=Kf4 | score_white=95.4555cp | FEN 8/7k/8/8/5K2/8/7P/8 b - - 1 1
+[+0.086055s] JOSHUA SELF-PLAY END plies=1 paceval_graphs=48 paceval_batch_calls=234 graph_points=1641

@@ -1,0 +1,324 @@
+--- a/src/joshua.cpp
++++ b/src/joshua.cpp
+@@ -1,4 +1,4 @@
+-// JOSHUA V14 Chess Engine. Linux C++17; host chess rules and real local paceval evaluation.
++// JOSHUA V14.1 Chess Engine. Linux C++17; host chess rules and real local paceval evaluation.
+ // Research mode builds a complete bounded search tree; Alpha-Beta supports depth 10.
+ // Research mode: genuine paceval multi-graph batches for all unique leaf
+ // feature vectors and persistent internal min/max graph reductions.
+@@ -22,7 +22,7 @@
+ #include <utility>
+ using Clock=std::chrono::steady_clock;
+ static const string START_FEN="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+-struct Config {int depth=7,maxPlies=80,model=3,qdepth=0;size_t batchSize=8192,maxNodes=600000;string startFen=START_FEN,firstMove="",output="results",mode="alphabeta",graphFile="";bool selftest=false, printBoard=true;int explorePlies=0;double exploreCp=0.0;int verifyExtraDepth=0;double verifyMarginCp=0.0;size_t searchNodes=750000;int searchMs=80000;bool fusedAdaptive=true, forcedRoot=true, baseCache=true;std::uint64_t gameSeed=0;};
++struct Config {int depth=7,maxPlies=80,model=3,qdepth=0;size_t batchSize=8192,maxNodes=600000;string startFen=START_FEN,firstMove="",output="results",mode="alphabeta",graphFile="";bool selftest=false, printBoard=true;int explorePlies=0;double exploreCp=0.0;int verifyExtraDepth=0;double verifyMarginCp=0.0;size_t searchNodes=750000;int searchMs=80000;bool fusedAdaptive=true, forcedRoot=true, baseCache=true, groupV3=true, batchEvasions=true;std::uint64_t gameSeed=0;};
+ // Compact nodes store only graph topology and metadata, not a full chessboard.
+ // All child indices belong to one contiguous slice of a global edge array.
+ struct Node {int firstEdge=0,count=0,ply=0,featureId=-1,terminal=0,turn=1;double val=0;Move action{};};
+@@ -163,6 +163,7 @@
+  std::map<vector<double>,double> scoreCache;
+  std::map<vector<double>,double> baseScoreCache;
+  size_t baseCacheHits=0, scoreHits=0, legalCalls=0, qNodes=0, ttCutoffs=0;
++ size_t groupedBaseRows=0, evasionBatches=0, evasionPositions=0;
+  bool forcedRootUsed=false, forcedRootTerminal=false;
+  Clock::time_point searchStart;
+  std::string stopReason;
+@@ -180,6 +181,57 @@
+  std::map<std::pair<int,int>,PACEVAL_HANDLE> rootGraphs;
+  size_t visited=0,evalLeaves=0,terminalLeaves=0,ttHits=0,prunes=0,scoreMisses=0;
+  explicit AlphaBetaWorker(Engine&x,Evaluator&f,EvaluatorV3&enhanced,NeuralV4* neural,joshua_adapt::Graph* ad,const Config&c):e(x),formula(f),v3(enhanced),nn(neural),adapt(ad),cfg(c){}
++ bool fusedModel() const {
++   return cfg.model==4 && nn && adapt && adapt->active() && nn->fusedAdaptive;
++ }
++ vector<double> fusedLeafScores(const vector<vector<double>>& rows){
++   vector<double> bases(rows.size());
++   vector<vector<double>> hidden(rows.size());
++   vector<vector<double>> cold, warm;
++   vector<size_t> coldIndices, warmIndices;
++   for(size_t index=0;index<rows.size();++index){
++     const auto& row=rows[index];
++     vector<double> key(row.begin(),row.begin()+featureNamesV3.size());
++     const auto cached=baseScoreCache.find(key);
++     if(cached!=baseScoreCache.end()){
++       bases[index]=cached->second;
++       ++baseCacheHits;
++     }else if(cfg.groupV3){
++       cold.push_back(row);
++       coldIndices.push_back(index);
++       continue;
++     }else{
++       bases[index]=e.eval(v3.expr[v3.by.at("SCORE")].h,key);
++       near(bases[index],scoreNativeV3(key),1e-12);
++       if(cfg.baseCache && baseScoreCache.size()<150000)
++         baseScoreCache.emplace(std::move(key),bases[index]);
++     }
++     warm.push_back(row);
++     warmIndices.push_back(index);
++   }
++   if(!cold.empty()){
++     auto layer=nn->evaluateHiddenAndBase(cold);
++     groupedBaseRows+=cold.size();
++     for(size_t i=0;i<cold.size();++i){
++       const size_t index=coldIndices[i];
++       auto& values=layer[i];
++       const double base=values.back();
++       values.pop_back();
++       vector<double> key(cold[i].begin(),cold[i].begin()+featureNamesV3.size());
++       near(base,scoreNativeV3(key),1e-12);
++       if(cfg.baseCache && baseScoreCache.size()<150000)
++         baseScoreCache.emplace(std::move(key),base);
++       bases[index]=base;
++       hidden[index]=std::move(values);
++     }
++   }
++   if(!warm.empty()){
++     auto layer=e.multi(nn->hidden,warm);
++     for(size_t i=0;i<warm.size();++i)
++       hidden[warmIndices[i]]=std::move(layer[i]);
++   }
++   return nn->finishAdaptiveBatch(rows,bases,std::move(hidden),*adapt);
++ }
+  double leafScore(const Board&b){
+    auto f=cfg.model==4?featuresV4(b):(cfg.model==3?featuresV3(b):features(b));
+    visitedFeatures.insert(f);auto it=scoreCache.find(f);
+@@ -189,17 +241,27 @@
+       insist(nn!=nullptr,"V4 neural evaluator is not initialized");
+       vector<double>v3inputs(f.begin(),f.begin()+32);
+       double base=0.0;
++      vector<vector<double>> groupedLayer;
+       const auto cached=baseScoreCache.find(v3inputs);
+       if(cached!=baseScoreCache.end()){
+         base=cached->second;
+         ++baseCacheHits;
+       }else{
+-        base=e.eval(v3.expr[v3.by.at("SCORE")].h,v3inputs);
++        if(cfg.groupV3 && fusedModel()){
++          groupedLayer=nn->evaluateHiddenAndBase({f});
++          base=groupedLayer.front().back();
++          groupedLayer.front().pop_back();
++          ++groupedBaseRows;
++        }else{
++          base=e.eval(v3.expr[v3.by.at("SCORE")].h,v3inputs);
++        }
+         near(base,scoreNativeV3(v3inputs),1e-12);
+         if(cfg.baseCache && baseScoreCache.size()<150000)
+           baseScoreCache.emplace(v3inputs,base);
+       }
+-      if(adapt && adapt->active() && nn->fusedAdaptive)
++      if(!groupedLayer.empty())
++        white=nn->finishAdaptiveBatch({f},{base},std::move(groupedLayer),*adapt).front();
++      else if(fusedModel())
+         white=nn->scoreAdaptiveOne(f,base,*adapt);
+       else {white=nn->scoreOne(f,base);if(adapt && adapt->active())white=adapt->one(f,white);}
+    }else{
+@@ -228,6 +290,47 @@
+      return a.first>b.first;
+    });
+    std::transform(ordered.begin(),ordered.end(),moves.begin(),[](const auto& entry){return entry.second;});
++ }
++ double scoreEvasions(Board& board,const vector<Move>& moves,int ply){
++   double best=-32001.0;
++   vector<vector<double>> newFeatures;
++   std::set<vector<double>> pending;
++   // Every move in this final evasion layer is already due an evaluation.
++   // Keep terminal detection and the complete score cache on the host.
++   for(const auto& move:moves){
++     const auto undo=makeMove(board,move);
++     ++legalCalls;
++     const auto replies=legal(board);
++     if(replies.empty() || board.half>=100 || minorDraw(board)){
++       ++terminalLeaves;
++       const double value=replies.empty() && check(board,board.turn)?30000.0-(ply+1):0.0;
++       best=std::max(best,value);
++     }else{
++       ++evalLeaves;
++       auto features=featuresV4(board);
++       visitedFeatures.insert(features);
++       const auto cached=scoreCache.find(features);
++       if(cached!=scoreCache.end()){
++         ++scoreHits;
++         best=std::max(best,-board.turn*cached->second);
++       }else if(pending.insert(features).second){
++         newFeatures.push_back(std::move(features));
++       }else{
++         ++scoreHits;
++       }
++     }
++     unmakeMove(board,move,undo);
++   }
++   if(!newFeatures.empty()){
++     const auto scores=fusedLeafScores(newFeatures);
++     scoreMisses+=scores.size();
++     if(scores.size()>1){++evasionBatches;evasionPositions+=scores.size();}
++     for(size_t i=0;i<scores.size();++i){
++       best=std::max(best,board.turn*scores[i]);
++       if(scoreCache.size()<150000)scoreCache.emplace(std::move(newFeatures[i]),scores[i]);
++     }
++   }
++   return best;
+  }
+  // Bounded capture/evasion quiescence. This is a selective extension, not an
+  // exact fixed-horizon minimax evaluation and not a proven tactical oracle.
+@@ -244,6 +347,7 @@
+    if(!inCheck){if(stand>=beta)return stand;if(stand>alpha)alpha=stand;}
+    if(budget<=0){
+      if(!inCheck)return stand;
++     if(cfg.batchEvasions && fusedModel() && moves.size()>1)return scoreEvasions(b,moves,ply);
+      // Never declare an in-check position quiet at the tactical horizon.
+      // Extend forced evasions by one legal reply only, then evaluate the
+      // resulting nonterminal position. This is bounded, not a mate oracle.
+@@ -347,6 +451,7 @@
+  string outputTree(const Board&root,int depth,int turnNo,Metrics&met,Times&tm,vector<string>&ranked,vector<double>&values,int startDepth=1){
+    visited=evalLeaves=terminalLeaves=ttHits=prunes=scoreMisses=0;
+    baseCacheHits=scoreHits=legalCalls=qNodes=ttCutoffs=0;
++   groupedBaseRows=evasionBatches=evasionPositions=0;
+    forcedRootUsed=forcedRootTerminal=false;
+    const auto initialGraphPoints=e.graphPoints;
+    visitedFeatures.clear();tt.clear();pvHints.clear();
+@@ -423,7 +528,8 @@
+    met.graphPoints=e.graphPoints;
+    std::cout<<"V14_SEARCH forced_root="<<forcedRootUsed<<" legal_generation_calls="<<legalCalls
+             <<" quiescence_nodes="<<qNodes<<" score_cache_hits="<<scoreHits
+-            <<" base_cache_hits="<<baseCacheHits<<" tt_cutoffs="<<ttCutoffs
++            <<" grouped_base_rows="<<groupedBaseRows<<" evasion_batches="<<evasionBatches
++            <<" evasion_positions="<<evasionPositions<<" base_cache_hits="<<baseCacheHits<<" tt_cutoffs="<<ttCutoffs
+             <<" graph_points_this_search="<<(e.graphPoints-initialGraphPoints)<<"\n";
+    return rr[0].move;
+  }
+@@ -628,7 +734,7 @@
+  std::cout.setf(std::ios::unitbuf);
+  Config c;for(int i=1;i<argc;i++){
+   string a=argv[i];auto value=[&]()->string{insist(i+1<argc,"Missing parameter for "+a);return argv[++i];};
+-  if(a=="--help"){std::cout<<"Usage: joshua [--graph-file config/active_graph.tsv] [--mode research|alphabeta] [--depth 1..10] [--plies 1..200] [--model 1|2|3|4] [--quiescence 0..4] [--fen SIX_PART_FEN] [--first-move e2e4] [--batch-rows 1..65536] [--max-nodes N] [--search-nodes N] [--search-ms N] [--no-fused-adaptive] [--no-forced-root-fastpath] [--no-v3-base-cache] [--no-board] [--output DIR] [--explore-cp N] [--explore-plies N] [--game-seed N] [--verify-margin-cp N --verify-extra-depth 1..2]\nDefault: JOSHUA plays both White and Black in Alpha-Beta mode, requested depth 7, V3 evaluation, local paceval SDK only.\n";return 0;}else if(a=="--mode")c.mode=value();else if(a=="--quiescence")c.qdepth=std::stoi(value());else if(a=="--depth")c.depth=std::stoi(value());else if(a=="--plies")c.maxPlies=std::stoi(value());else if(a=="--model")c.model=std::stoi(value());else if(a=="--batch-rows")c.batchSize=std::stoul(value());else if(a=="--max-nodes")c.maxNodes=std::stoul(value());else if(a=="--search-nodes")c.searchNodes=std::stoull(value());else if(a=="--search-ms")c.searchMs=std::stoi(value());else if(a=="--no-forced-root-fastpath")c.forcedRoot=false;else if(a=="--no-v3-base-cache")c.baseCache=false;else if(a=="--no-fused-adaptive")c.fusedAdaptive=false;else if(a=="--output")c.output=value();else if(a=="--explore-cp")c.exploreCp=std::stod(value());else if(a=="--explore-plies")c.explorePlies=std::stoi(value());else if(a=="--game-seed")c.gameSeed=std::stoull(value());else if(a=="--verify-margin-cp")c.verifyMarginCp=std::stod(value());else if(a=="--verify-extra-depth")c.verifyExtraDepth=std::stoi(value());else if(a=="--graph-file")c.graphFile=value();else if(a=="--fen")c.startFen=value();else if(a=="--first-move")c.firstMove=value();else if(a=="--no-board")c.printBoard=false;else if(a=="--selftest")c.selftest=true;else throw std::runtime_error("Unknown flag: "+a);
++  if(a=="--help"){std::cout<<"Usage: joshua [--graph-file config/active_graph.tsv] [--mode research|alphabeta] [--depth 1..10] [--plies 1..200] [--model 1|2|3|4] [--quiescence 0..4] [--fen SIX_PART_FEN] [--first-move e2e4] [--batch-rows 1..65536] [--max-nodes N] [--search-nodes N] [--search-ms N] [--no-fused-adaptive] [--no-forced-root-fastpath] [--no-v3-base-cache] [--no-v3-grouping] [--no-evasion-batching] [--no-board] [--output DIR] [--explore-cp N] [--explore-plies N] [--game-seed N] [--verify-margin-cp N --verify-extra-depth 1..2]\nDefault: JOSHUA plays both White and Black in Alpha-Beta mode, requested depth 7, V3 evaluation, local paceval SDK only.\n";return 0;}else if(a=="--mode")c.mode=value();else if(a=="--quiescence")c.qdepth=std::stoi(value());else if(a=="--depth")c.depth=std::stoi(value());else if(a=="--plies")c.maxPlies=std::stoi(value());else if(a=="--model")c.model=std::stoi(value());else if(a=="--batch-rows")c.batchSize=std::stoul(value());else if(a=="--max-nodes")c.maxNodes=std::stoul(value());else if(a=="--search-nodes")c.searchNodes=std::stoull(value());else if(a=="--search-ms")c.searchMs=std::stoi(value());else if(a=="--no-forced-root-fastpath")c.forcedRoot=false;else if(a=="--no-v3-base-cache")c.baseCache=false;else if(a=="--no-v3-grouping")c.groupV3=false;else if(a=="--no-evasion-batching")c.batchEvasions=false;else if(a=="--no-fused-adaptive")c.fusedAdaptive=false;else if(a=="--output")c.output=value();else if(a=="--explore-cp")c.exploreCp=std::stod(value());else if(a=="--explore-plies")c.explorePlies=std::stoi(value());else if(a=="--game-seed")c.gameSeed=std::stoull(value());else if(a=="--verify-margin-cp")c.verifyMarginCp=std::stod(value());else if(a=="--verify-extra-depth")c.verifyExtraDepth=std::stoi(value());else if(a=="--graph-file")c.graphFile=value();else if(a=="--fen")c.startFen=value();else if(a=="--first-move")c.firstMove=value();else if(a=="--no-board")c.printBoard=false;else if(a=="--selftest")c.selftest=true;else throw std::runtime_error("Unknown flag: "+a);
+  }
+  insist(c.graphFile.empty()||c.model==4,"--graph-file requires --model 4");
+  insist(c.searchNodes<=100000000 && c.searchMs>=0 && c.searchMs<=900000,"Invalid search budgets");
+--- a/src/v4_paceval.h
++++ b/src/v4_paceval.h
+@@ -6,6 +6,7 @@
+ struct NeuralV4 {
+  Engine& e;
+  vector<PACEVAL_HANDLE> hidden;
++ vector<PACEVAL_HANDLE> hiddenAndBase;
+  PACEVAL_HANDLE fused{};
+  PACEVAL_HANDLE fusedAdaptive{};
+  std::string fusedAdaptiveFormula;
+@@ -32,9 +33,22 @@
+  // Reference comparisons use the independently executed unfused graph path.
+  vector<double> scoreAdaptiveBatch(const vector<vector<double>>&rows,const vector<double>&base,
+                                     joshua_adapt::Graph&adaptive){
++   return finishAdaptiveBatch(rows, base, e.multi(hidden,rows), adaptive);
++ }
++ vector<vector<double>> evaluateHiddenAndBase(const vector<vector<double>>&rows){
++   if(hiddenAndBase.empty()){
++     insist(std::equal(featureNamesV3.begin(),featureNamesV3.end(),featureNamesV4.begin()),
++            "V3/V4 feature order mismatch");
++     hiddenAndBase=hidden;
++     hiddenAndBase.push_back(e.create(v3_score,featureNamesV4));
++   }
++   return e.multi(hiddenAndBase,rows);
++ }
++ vector<double> finishAdaptiveBatch(const vector<vector<double>>&rows,const vector<double>&base,
++                                    vector<vector<double>> intermediate,joshua_adapt::Graph&adaptive){
+    insist(fusedAdaptive!=nullptr && adaptive.active(),"Fused adaptive graph not ready");
+-   insist(!rows.empty()&&rows.size()==base.size(),"Fused score input mismatch");
+-   auto intermediate=e.multi(hidden,rows);
++   insist(!rows.empty() && rows.size()==base.size() && rows.size()==intermediate.size(),
++          "Fused score input mismatch");
+    vector<vector<double>>inputs; inputs.reserve(rows.size());
+    for(size_t i=0;i<rows.size();i++){
+      auto x=std::move(intermediate[i]); x.push_back(base[i]);
+@@ -62,7 +76,7 @@
+    std::ofstream out(std::filesystem::path(directory)/"paceval_v13_fused_score.txt");
+    insist(bool(out),"Cannot write fused paceval formula");
+    out<<"# V13 genuine persistent paceval graph: 12 hidden outputs, V3 base, 48 features\n";
+-   out<<"# The 12 hidden output graphs are evaluated separately and reused.\n";
++   out<<"# The 12 hidden output graphs are reused in a batched first layer.\n";
+    out<<"variables=";
+    for(int i=0;i<V4_HIDDEN;i++)out<<"h"<<i<<",";
+    out<<"base";
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -308,3 +308,8 @@
+ add_test(NAME joshua_v14_forced_root_actual_paceval
+  COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/../tests/test_v14_forced_root.py"
+  "$<TARGET_FILE:joshua>" "${CMAKE_CURRENT_LIST_DIR}/../config/active_graph.tsv")
++
++add_test(NAME joshua_v14_1_multigraph
++ COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/../tests/test_v14_1_multigraph.py"
++ "$<TARGET_FILE:joshua>" "${CMAKE_CURRENT_LIST_DIR}/../config/active_graph.tsv")
++set_tests_properties(joshua_v14_1_multigraph PROPERTIES TIMEOUT 220 RUN_SERIAL TRUE)
+--- a/scripts/stockfish_match.py
++++ b/scripts/stockfish_match.py
+@@ -301,7 +301,8 @@
+             try:
+                 proc.wait(timeout=progress)
+             except subprocess.TimeoutExpired:
+-                logger.event('HEARTBEAT', engine='JOSHUA', fen=fen[:32], search_s=round(time.monotonic()-begin, 3))
++                if logger is not None:
++                    logger.event('HEARTBEAT', engine='JOSHUA', fen=fen[:32], search_s=round(time.monotonic()-begin, 3))
+     wall = round(time.monotonic()-begin, 3)
+     if proc.returncode:
+         raise RuntimeError(f'JOSHUA exit={proc.returncode}; see {logfile}')
+--- /dev/null
++++ b/tests/test_v14_1_multigraph.py
+@@ -0,0 +1,58 @@
++"""Exercise the default multi-graph search and its isolated ablations."""
++import argparse
++import csv
++from pathlib import Path
++import subprocess
++from tempfile import TemporaryDirectory
++
++POSITIONS = (
++    ("incident", "rn1qkbnr/pbpppppp/1p6/8/2P5/4PN2/PP1P1PPP/RNBQKB1R b KQkq - 2 3", 4),
++    ("middlegame", "r2qkbnr/pppb1ppp/8/4p3/QnP1P3/3p1NN1/PP1P1PPP/R1B1KB1R w KQkq - 4 8", 3),
++)
++
++
++def search(binary, graph, fen, depth, out, flags):
++    args = [str(binary), "--mode", "alphabeta", "--model", "4", "--graph-file", str(graph),
++            "--fen", fen, "--depth", str(depth), "--quiescence", "2", "--search-ms", "0",
++            "--search-nodes", "0", "--plies", "1", "--output", str(out), "--no-board", *flags]
++    result = subprocess.run(args, capture_output=True, text=True, timeout=80)
++    assert result.returncode == 0, result.stdout + result.stderr
++    with (out / "selfplay_timeline.csv").open() as stream:
++        row, = csv.DictReader(stream)
++    assert int(row["search_depth_actual"]) == depth
++    trace, = (line for line in result.stdout.splitlines() if line.startswith("V14_SEARCH "))
++    counters = {key: int(value) for key, value in
++                (part.split("=") for part in trace.split()[1:])}
++    return (out / "root_move_rankings.csv").read_bytes(), row, counters
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("binary", type=Path)
++    parser.add_argument("graph", type=Path)
++    args = parser.parse_args()
++    with TemporaryDirectory() as temp:
++        directory = Path(temp)
++        adaptive = directory / "nonzero.tsv"
++        adaptive.write_text(args.graph.read_text() + "\nfeature.king_tactics\t0.5000\n")
++        for name, fen, depth in POSITIONS:
++            graph = args.graph if name == "incident" else adaptive
++            baseline, old, _ = search(args.binary, graph, fen, depth, directory / f"{name}-reference",
++                                      ["--no-v3-grouping", "--no-evasion-batching"])
++            modes = {"default": [], "group_only": ["--no-evasion-batching"],
++                     "batch_only": ["--no-v3-grouping"]}
++            for mode, flags in modes.items():
++                ranking, row, counters = search(args.binary, graph, fen, depth, directory / f"{name}-{mode}", flags)
++                assert ranking == baseline, (name, mode)
++                for field in ("chosen_uci", "tree_nodes", "leaf_nodes", "terminal_leaves"):
++                    assert row[field] == old[field], (name, mode, field)
++                assert (counters["grouped_base_rows"] > 0) == (mode != "batch_only"), counters
++                if mode == "group_only":
++                    assert counters["evasion_batches"] == 0, counters
++                if name == "incident" and mode != "group_only":
++                    assert counters["evasion_batches"] > 0, counters
++                print(name, mode, "PASS", counters, flush=True)
++
++
++if __name__ == "__main__":
++    main()

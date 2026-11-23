@@ -1,0 +1,15 @@
+JOSHUA | JOSHUA (WHITE) vs JOSHUA (BLACK) | local paceval SDK | mode=alphabeta | depth=3 | model=4 | qdepth=2
+[+0.000180s] start FEN: rnbqkb1r/pp3ppp/5n2/2Ppp1B1/8/5P2/PPP1P1PP/RN1QKBNR w KQkq e6 0 5
+[+0.015003s] paceval persistent feature graphs=43; multi-graph layout=graph-major; max batch rows=8192
+[+0.015025s] ply=1 WHITE legal=32; SEARCH legal moves
+DEPTH_COMPLETED depth=1 visited_total=263 evaluated_leaf_features=227 paceval_graph_points=3194
+DEPTH_COMPLETED depth=2 visited_total=3101 evaluated_leaf_features=2050 paceval_graph_points=28716
+DEPTH_COMPLETED depth=3 visited_total=20382 evaluated_leaf_features=13463 paceval_graph_points=188498
+[+25.398343s] tree nodes=20382 leaves=15792 | search_s=25.383317
+[+25.398343s] paceval features unique=13463 point_checks=13463 batch_calls=0 | stage_s=0.000000
+[+25.399420s] paceval minmax checks=1 batch_calls=1 new_graphs=1 | stage_s=0.001056
+[+25.399420s] V4 neural support active: 12 hidden paceval graphs + 1 fused graph; independent checks=13463
+[+25.399420s] alpha-beta TT_hits=0 cutoffs=4124 leaf_scalar_paceval_evaluations=13463
+[+25.399420s] V13_DEPTH requested=3 actual=3 budget_stop=none fused_adaptive=1
+[+25.399420s] JOSHUA BEST WHITE g5f6 | Piece=Bishop g5 -> f6 (captures Knight) | SAN=Bxf6 | score_white=170.857cp | FEN rnbqkb1r/pp3ppp/5B2/2Ppp3/8/5P2/PPP1P1PP/RN1QKBNR b KQkq - 0 5
+[+25.400105s] JOSHUA SELF-PLAY END plies=1 paceval_graphs=48 paceval_batch_calls=26928 graph_points=188499

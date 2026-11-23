@@ -1,0 +1,10 @@
+halfmove,depth,side,rank,uci,white_score_cp,selected
+1,6,white,1,g3g2,34.6463,1
+1,6,white,2,g3g4,34.6463,0
+1,6,white,3,h2h3,34.6463,0
+1,6,white,4,h2h4,34.6463,0
+1,6,white,5,g3f3,32.5648,0
+1,6,white,6,g3f4,32.5648,0
+1,6,white,7,g3f2,19.7132,0
+1,6,white,8,g3h3,18.6695,0
+1,6,white,9,g3h4,4.92172,0

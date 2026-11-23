@@ -6,6 +6,7 @@
 struct NeuralV4 {
  Engine& e;
  vector<PACEVAL_HANDLE> hidden;
+ vector<PACEVAL_HANDLE> hiddenAndBase;
  PACEVAL_HANDLE fused{};
  PACEVAL_HANDLE fusedAdaptive{};
  std::string fusedAdaptiveFormula;
@@ -32,9 +33,22 @@ struct NeuralV4 {
  // Reference comparisons use the independently executed unfused graph path.
  vector<double> scoreAdaptiveBatch(const vector<vector<double>>&rows,const vector<double>&base,
                                     joshua_adapt::Graph&adaptive){
+   return finishAdaptiveBatch(rows, base, e.multi(hidden,rows), adaptive);
+ }
+ vector<vector<double>> evaluateHiddenAndBase(const vector<vector<double>>&rows){
+   if(hiddenAndBase.empty()){
+     insist(std::equal(featureNamesV3.begin(),featureNamesV3.end(),featureNamesV4.begin()),
+            "V3/V4 feature order mismatch");
+     hiddenAndBase=hidden;
+     hiddenAndBase.push_back(e.create(v3_score,featureNamesV4));
+   }
+   return e.multi(hiddenAndBase,rows);
+ }
+ vector<double> finishAdaptiveBatch(const vector<vector<double>>&rows,const vector<double>&base,
+                                    vector<vector<double>> intermediate,joshua_adapt::Graph&adaptive){
    insist(fusedAdaptive!=nullptr && adaptive.active(),"Fused adaptive graph not ready");
-   insist(!rows.empty()&&rows.size()==base.size(),"Fused score input mismatch");
-   auto intermediate=e.multi(hidden,rows);
+   insist(!rows.empty() && rows.size()==base.size() && rows.size()==intermediate.size(),
+          "Fused score input mismatch");
    vector<vector<double>>inputs; inputs.reserve(rows.size());
    for(size_t i=0;i<rows.size();i++){
      auto x=std::move(intermediate[i]); x.push_back(base[i]);
@@ -62,7 +76,7 @@ struct NeuralV4 {
    std::ofstream out(std::filesystem::path(directory)/"paceval_v13_fused_score.txt");
    insist(bool(out),"Cannot write fused paceval formula");
    out<<"# V13 genuine persistent paceval graph: 12 hidden outputs, V3 base, 48 features\n";
-   out<<"# The 12 hidden output graphs are evaluated separately and reused.\n";
+   out<<"# The 12 hidden output graphs are reused in a batched first layer.\n";
    out<<"variables=";
    for(int i=0;i<V4_HIDDEN;i++)out<<"h"<<i<<",";
    out<<"base";

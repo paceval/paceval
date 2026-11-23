@@ -304,3 +304,12 @@ add_test(NAME joshua_v13_depth7_original_paceval COMMAND "${Python3_EXECUTABLE}"
  --graph "${CMAKE_CURRENT_LIST_DIR}/../config/active_graph.tsv"
  --output "${CMAKE_CURRENT_BINARY_DIR}/v13_depth7_evidence")
 set_tests_properties(joshua_v13_depth7_original_paceval PROPERTIES TIMEOUT 120 RUN_SERIAL TRUE)
+
+add_test(NAME joshua_v14_forced_root_actual_paceval
+ COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/../tests/test_v14_forced_root.py"
+ "$<TARGET_FILE:joshua>" "${CMAKE_CURRENT_LIST_DIR}/../config/active_graph.tsv")
+
+add_test(NAME joshua_v14_1_multigraph
+ COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/../tests/test_v14_1_multigraph.py"
+ "$<TARGET_FILE:joshua>" "${CMAKE_CURRENT_LIST_DIR}/../config/active_graph.tsv")
+set_tests_properties(joshua_v14_1_multigraph PROPERTIES TIMEOUT 220 RUN_SERIAL TRUE)

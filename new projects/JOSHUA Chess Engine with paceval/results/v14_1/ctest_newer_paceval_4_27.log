@@ -1,0 +1,129 @@
+Test project /workspace/work/build14_1
+      Start  6: chess_full_depth3_paceval_graph
+      Start 10: chess_csv_numeric_sdk_path
+ 1/62 Test #10: chess_csv_numeric_sdk_path ........................   Passed    3.84 sec
+      Start 15: joshua_automatic_4plies_depth2
+ 2/62 Test  #6: chess_full_depth3_paceval_graph ...................   Passed    4.92 sec
+      Start 17: joshua_forced_opening_depth2
+ 3/62 Test #15: joshua_automatic_4plies_depth2 ....................   Passed    3.99 sec
+      Start 19: joshua_opt_research_4plies_depth3
+ 4/62 Test #17: joshua_forced_opening_depth2 ......................   Passed    4.01 sec
+      Start 20: joshua_opt_alphabeta_4plies_depth3
+ 5/62 Test #19: joshua_opt_research_4plies_depth3 .................   Passed    4.54 sec
+      Start 24: joshua_v3_graph_numeric_audit
+ 6/62 Test #20: joshua_opt_alphabeta_4plies_depth3 ................   Passed    5.25 sec
+      Start 26: joshua_v3_research_3plies_depth3
+ 7/62 Test #24: joshua_v3_graph_numeric_audit .....................   Passed    2.88 sec
+      Start 27: joshua_v3_alphabeta_3plies_depth3
+ 8/62 Test #26: joshua_v3_research_3plies_depth3 ..................   Passed    4.68 sec
+      Start 31: joshua_v4_trained_graph_audit
+ 9/62 Test #27: joshua_v3_alphabeta_3plies_depth3 .................   Passed    4.32 sec
+      Start 33: joshua_v4_research_depth2
+10/62 Test #31: joshua_v4_trained_graph_audit .....................   Passed    3.88 sec
+      Start 34: joshua_v4_alphabeta_depth2
+11/62 Test #33: joshua_v4_research_depth2 .........................   Passed    3.88 sec
+      Start  1: joshua_selfplay_supervisor_parser
+12/62 Test  #1: joshua_selfplay_supervisor_parser .................   Passed    0.01 sec
+      Start  2: joshua_v7_offline_supervisor
+13/62 Test  #2: joshua_v7_offline_supervisor ......................   Passed    0.97 sec
+      Start  3: joshua_v7_zip_retention
+14/62 Test #34: joshua_v4_alphabeta_depth2 ........................   Passed    3.01 sec
+      Start  4: joshua_v7_longgraph_offline_replay
+15/62 Test  #3: joshua_v7_zip_retention ...........................   Passed    1.59 sec
+      Start  5: chess_perft_special_moves_and_sdk
+16/62 Test  #4: joshua_v7_longgraph_offline_replay ................   Passed    1.29 sec
+      Start  7: chess_independent_results
+17/62 Test  #7: chess_independent_results .........................   Passed    0.62 sec
+      Start  8: github_markdown_math_links
+18/62 Test  #8: github_markdown_math_links ........................   Passed    0.24 sec
+      Start  9: github_markdown_negative_tests
+19/62 Test  #9: github_markdown_negative_tests ....................   Passed    0.07 sec
+      Start 11: chess_csv_independent_reference
+20/62 Test #11: chess_csv_independent_reference ...................   Passed    0.05 sec
+      Start 12: chess_search_selftest
+21/62 Test  #5: chess_perft_special_moves_and_sdk .................   Passed    2.74 sec
+      Start 13: chess_search_e4_depth2
+22/62 Test #12: chess_search_selftest .............................   Passed    4.68 sec
+      Start 14: joshua_selftest
+23/62 Test #13: chess_search_e4_depth2 ............................   Passed    3.98 sec
+      Start 16: joshua_independent_selfplay_audit
+24/62 Test #16: joshua_independent_selfplay_audit .................   Passed    0.04 sec
+      Start 18: joshua_forced_opening_audit
+25/62 Test #18: joshua_forced_opening_audit .......................   Passed    0.04 sec
+      Start 21: joshua_opt_research_independent_audit
+26/62 Test #21: joshua_opt_research_independent_audit .............   Passed    0.02 sec
+      Start 22: joshua_opt_alphabeta_independent_audit
+27/62 Test #22: joshua_opt_alphabeta_independent_audit ............   Passed    0.02 sec
+      Start 23: joshua_opt_exact_mode_equivalence
+28/62 Test #23: joshua_opt_exact_mode_equivalence .................   Passed    0.05 sec
+      Start 25: joshua_v3_independent_decimal
+29/62 Test #25: joshua_v3_independent_decimal .....................   Passed    0.02 sec
+      Start 28: joshua_v3_cross_mode_scores
+30/62 Test #28: joshua_v3_cross_mode_scores .......................   Passed    0.02 sec
+      Start 29: joshua_v3_depth10_endgame
+31/62 Test #14: joshua_selftest ...................................   Passed    4.14 sec
+      Start 30: joshua_v3_english_10ply_recorded_audit
+32/62 Test #30: joshua_v3_english_10ply_recorded_audit ............   Passed    0.03 sec
+      Start 32: joshua_v4_high_precision_reference
+33/62 Test #29: joshua_v3_depth10_endgame .........................   Passed    4.04 sec
+      Start 35: joshua_v4_search_equivalence
+34/62 Test #35: joshua_v4_search_equivalence ......................   Passed    0.03 sec
+      Start 36: joshua_v4_research_chess_trace
+35/62 Test #36: joshua_v4_research_chess_trace ....................   Passed    0.05 sec
+      Start 37: joshua_v4_alphabeta_chess_trace
+36/62 Test #37: joshua_v4_alphabeta_chess_trace ...................   Passed    0.03 sec
+      Start 38: joshua_v5_compiled_depth2_minimax
+37/62 Test #32: joshua_v4_high_precision_reference ................   Passed    0.57 sec
+      Start 39: joshua_v5_historical_game_legal_audit
+38/62 Test #39: joshua_v5_historical_game_legal_audit .............   Passed    0.00 sec
+      Start 40: joshua_v5_compiled_depth3_minimax
+39/62 Test #38: joshua_v5_compiled_depth2_minimax .................   Passed    3.72 sec
+      Start 41: joshua_v5_compiled_v4_depth3_minimax
+40/62 Test #40: joshua_v5_compiled_depth3_minimax .................   Passed    4.52 sec
+      Start 42: joshua_v5_graph_rebuilt_before_each_move
+41/62 Test #41: joshua_v5_compiled_v4_depth3_minimax ..............   Passed    3.83 sec
+      Start 46: joshua_v5_prior_blunder_no_extension
+42/62 Test #42: joshua_v5_graph_rebuilt_before_each_move ..........   Passed   10.02 sec
+      Start 47: joshua_v5_prior_blunder_tactical_extension
+43/62 Test #46: joshua_v5_prior_blunder_no_extension ..............   Passed    8.99 sec
+      Start 48: joshua_v5_eight_ply_graph_selfplay_replay
+44/62 Test #48: joshua_v5_eight_ply_graph_selfplay_replay .........   Passed    0.00 sec
+      Start 49: joshua_v5_eight_ply_graph_evidence
+45/62 Test #49: joshua_v5_eight_ply_graph_evidence ................   Passed    0.11 sec
+      Start 50: joshua_v8_exploration_policy
+46/62 Test #50: joshua_v8_exploration_policy ......................   Passed    0.00 sec
+      Start 51: joshua_v8_progress_mock
+47/62 Test #47: joshua_v5_prior_blunder_tactical_extension ........   Passed    2.75 sec
+      Start 52: joshua_v8_longgraph_diversity_replay
+48/62 Test #51: joshua_v8_progress_mock ...........................   Passed    1.58 sec
+      Start 53: joshua_v9_stockfish_protocol_offline_mock
+49/62 Test #52: joshua_v8_longgraph_diversity_replay ..............   Passed    0.66 sec
+      Start 54: joshua_v10_tactical_graph_policy
+50/62 Test #53: joshua_v9_stockfish_protocol_offline_mock .........   Passed    1.21 sec
+      Start 55: joshua_v11_champion_gate_offline
+51/62 Test #55: joshua_v11_champion_gate_offline ..................   Passed    0.09 sec
+      Start 56: joshua_v11_controller_policy_offline
+52/62 Test #56: joshua_v11_controller_policy_offline ..............   Passed    0.33 sec
+      Start 57: joshua_v12_tactical_verification_actual_paceval
+53/62 Test #54: joshua_v10_tactical_graph_policy ..................   Passed    2.98 sec
+      Start 58: joshua_v12_balanced_openings_referee
+54/62 Test #58: joshua_v12_balanced_openings_referee ..............   Passed    0.08 sec
+      Start 59: joshua_v12_multi_template_candidate_policy
+55/62 Test #59: joshua_v12_multi_template_candidate_policy ........   Passed    0.07 sec
+      Start 61: joshua_v14_forced_root_actual_paceval
+56/62 Test #61: joshua_v14_forced_root_actual_paceval .............   Passed    7.60 sec
+57/62 Test #57: joshua_v12_tactical_verification_actual_paceval ...   Passed   13.95 sec
+      Start 44: joshua_v5_huge_v4_neural_graph
+58/62 Test #44: joshua_v5_huge_v4_neural_graph ....................   Passed    8.05 sec
+      Start 43: joshua_v5_huge_depth4_graph
+59/62 Test #43: joshua_v5_huge_depth4_graph .......................   Passed    3.69 sec
+      Start 45: joshua_v5_huge_v4_graph_independent_evidence
+60/62 Test #45: joshua_v5_huge_v4_graph_independent_evidence ......   Passed    0.08 sec
+      Start 60: joshua_v13_depth7_original_paceval
+61/62 Test #60: joshua_v13_depth7_original_paceval ................   Passed    7.38 sec
+      Start 62: joshua_v14_1_multigraph
+62/62 Test #62: joshua_v14_1_multigraph ...........................   Passed   75.63 sec
+
+100% tests passed out of 62
+
+Total Test time (real) = 165.77 sec

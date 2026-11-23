@@ -1,0 +1,9 @@
+Test project /workspace/work/build13
+    Start 8: github_markdown_math_links
+1/2 Test #8: github_markdown_math_links .......   Passed    0.12 sec
+    Start 9: github_markdown_negative_tests
+2/2 Test #9: github_markdown_negative_tests ...   Passed    0.09 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.21 sec

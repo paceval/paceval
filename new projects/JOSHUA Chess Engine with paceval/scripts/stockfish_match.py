@@ -301,7 +301,8 @@ def joshua_choice(binary, fen, model, graph_file, depth, quiescence, timeout,
             try:
                 proc.wait(timeout=progress)
             except subprocess.TimeoutExpired:
-                logger.event('HEARTBEAT', engine='JOSHUA', fen=fen[:32], search_s=round(time.monotonic()-begin, 3))
+                if logger is not None:
+                    logger.event('HEARTBEAT', engine='JOSHUA', fen=fen[:32], search_s=round(time.monotonic()-begin, 3))
     wall = round(time.monotonic()-begin, 3)
     if proc.returncode:
         raise RuntimeError(f'JOSHUA exit={proc.returncode}; see {logfile}')
@@ -316,7 +317,12 @@ def joshua_choice(binary, fen, model, graph_file, depth, quiescence, timeout,
         evidence = json.load(stream)
     if evidence.get('adaptive_graph_version') != model['version']:
         raise RuntimeError('Joshua did not load expected adaptive graph version')
-    if evidence.get('adaptive_graph_evaluations', 0) < 1:
+    forced_terminal = (rows[0].get('forced_root_fastpath') == '1' and
+                       rows[0].get('score_kind') == 'forced_root_terminal' and
+                       rows[0]['legal_root_moves'] == '1' and
+                       rows[0]['search_depth_actual'] == '0' and
+                       int(rows[0]['terminal_leaves']) == 1)
+    if evidence.get('adaptive_graph_evaluations', 0) < 1 and not forced_terminal:
         raise RuntimeError('No evidence Joshua evaluated adaptive paceval graph')
     return {'move': move, 'score': float(rows[0]['white_score_cp']), 'graph_folder':str(folder),
             'move_s': wall, 'evidence': {'version': evidence['adaptive_graph_version'],
@@ -328,7 +334,9 @@ def joshua_choice(binary, fen, model, graph_file, depth, quiescence, timeout,
              'verify_extra_depth': evidence.get('v12_verify_extra_depth', 0),
              'requested_depth': evidence.get('v13_search_requested_depth', depth),
              'actual_depth': evidence.get('v13_search_actual_depth_last_move', depth),
-             'fused_graph': evidence.get('v13_fused_adaptive_graph', False)}}
+             'fused_graph': evidence.get('v13_fused_adaptive_graph', False),
+             'forced_root_fastpath': rows[0].get('forced_root_fastpath') == '1',
+             'score_kind': rows[0].get('score_kind', 'search')}}
 
 
 def expected_score(score):

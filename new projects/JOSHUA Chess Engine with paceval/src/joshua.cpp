@@ -1,4 +1,4 @@
-// JOSHUA V13 Chess Engine. Linux C++17; host chess rules and real local paceval evaluation.
+// JOSHUA V14.1 Chess Engine. Linux C++17; host chess rules and real local paceval evaluation.
 // Research mode builds a complete bounded search tree; Alpha-Beta supports depth 10.
 // Research mode: genuine paceval multi-graph batches for all unique leaf
 // feature vectors and persistent internal min/max graph reductions.
@@ -22,7 +22,7 @@
 #include <utility>
 using Clock=std::chrono::steady_clock;
 static const string START_FEN="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-struct Config {int depth=7,maxPlies=80,model=3,qdepth=0;size_t batchSize=8192,maxNodes=600000;string startFen=START_FEN,firstMove="",output="results",mode="alphabeta",graphFile="";bool selftest=false, printBoard=true;int explorePlies=0;double exploreCp=0.0;int verifyExtraDepth=0;double verifyMarginCp=0.0;size_t searchNodes=750000;int searchMs=80000;bool fusedAdaptive=true;std::uint64_t gameSeed=0;};
+struct Config {int depth=7,maxPlies=80,model=3,qdepth=0;size_t batchSize=8192,maxNodes=600000;string startFen=START_FEN,firstMove="",output="results",mode="alphabeta",graphFile="";bool selftest=false, printBoard=true;int explorePlies=0;double exploreCp=0.0;int verifyExtraDepth=0;double verifyMarginCp=0.0;size_t searchNodes=750000;int searchMs=80000;bool fusedAdaptive=true, forcedRoot=true, baseCache=true, groupV3=true, batchEvasions=true;std::uint64_t gameSeed=0;};
 // Compact nodes store only graph topology and metadata, not a full chessboard.
 // All child indices belong to one contiguous slice of a global edge array.
 struct Node {int firstEdge=0,count=0,ply=0,featureId=-1,terminal=0,turn=1;double val=0;Move action{};};
@@ -161,6 +161,10 @@ struct AlphaBetaWorker {
  std::unordered_map<string,TTEntry> tt;
  std::unordered_map<string,Move> pvHints;
  std::map<vector<double>,double> scoreCache;
+ std::map<vector<double>,double> baseScoreCache;
+ size_t baseCacheHits=0, scoreHits=0, legalCalls=0, qNodes=0, ttCutoffs=0;
+ size_t groupedBaseRows=0, evasionBatches=0, evasionPositions=0;
+ bool forcedRootUsed=false, forcedRootTerminal=false;
  Clock::time_point searchStart;
  std::string stopReason;
  int lastDepthCompleted=0;
@@ -177,17 +181,87 @@ struct AlphaBetaWorker {
  std::map<std::pair<int,int>,PACEVAL_HANDLE> rootGraphs;
  size_t visited=0,evalLeaves=0,terminalLeaves=0,ttHits=0,prunes=0,scoreMisses=0;
  explicit AlphaBetaWorker(Engine&x,Evaluator&f,EvaluatorV3&enhanced,NeuralV4* neural,joshua_adapt::Graph* ad,const Config&c):e(x),formula(f),v3(enhanced),nn(neural),adapt(ad),cfg(c){}
+ bool fusedModel() const {
+   return cfg.model==4 && nn && adapt && adapt->active() && nn->fusedAdaptive;
+ }
+ vector<double> fusedLeafScores(const vector<vector<double>>& rows){
+   vector<double> bases(rows.size());
+   vector<vector<double>> hidden(rows.size());
+   vector<vector<double>> cold, warm;
+   vector<size_t> coldIndices, warmIndices;
+   for(size_t index=0;index<rows.size();++index){
+     const auto& row=rows[index];
+     vector<double> key(row.begin(),row.begin()+featureNamesV3.size());
+     const auto cached=baseScoreCache.find(key);
+     if(cached!=baseScoreCache.end()){
+       bases[index]=cached->second;
+       ++baseCacheHits;
+     }else if(cfg.groupV3){
+       cold.push_back(row);
+       coldIndices.push_back(index);
+       continue;
+     }else{
+       bases[index]=e.eval(v3.expr[v3.by.at("SCORE")].h,key);
+       near(bases[index],scoreNativeV3(key),1e-12);
+       if(cfg.baseCache && baseScoreCache.size()<150000)
+         baseScoreCache.emplace(std::move(key),bases[index]);
+     }
+     warm.push_back(row);
+     warmIndices.push_back(index);
+   }
+   if(!cold.empty()){
+     auto layer=nn->evaluateHiddenAndBase(cold);
+     groupedBaseRows+=cold.size();
+     for(size_t i=0;i<cold.size();++i){
+       const size_t index=coldIndices[i];
+       auto& values=layer[i];
+       const double base=values.back();
+       values.pop_back();
+       vector<double> key(cold[i].begin(),cold[i].begin()+featureNamesV3.size());
+       near(base,scoreNativeV3(key),1e-12);
+       if(cfg.baseCache && baseScoreCache.size()<150000)
+         baseScoreCache.emplace(std::move(key),base);
+       bases[index]=base;
+       hidden[index]=std::move(values);
+     }
+   }
+   if(!warm.empty()){
+     auto layer=e.multi(nn->hidden,warm);
+     for(size_t i=0;i<warm.size();++i)
+       hidden[warmIndices[i]]=std::move(layer[i]);
+   }
+   return nn->finishAdaptiveBatch(rows,bases,std::move(hidden),*adapt);
+ }
  double leafScore(const Board&b){
    auto f=cfg.model==4?featuresV4(b):(cfg.model==3?featuresV3(b):features(b));
    visitedFeatures.insert(f);auto it=scoreCache.find(f);
-   if(it!=scoreCache.end())return it->second*b.turn;
+   if(it!=scoreCache.end()){++scoreHits;return it->second*b.turn;}
    double white=0.0;
    if(cfg.model==4){
       insist(nn!=nullptr,"V4 neural evaluator is not initialized");
       vector<double>v3inputs(f.begin(),f.begin()+32);
-      const double base=e.eval(v3.expr[v3.by.at("SCORE")].h,v3inputs);
-      near(base,scoreNativeV3(v3inputs),1e-12);
-      if(adapt && adapt->active() && nn->fusedAdaptive)
+      double base=0.0;
+      vector<vector<double>> groupedLayer;
+      const auto cached=baseScoreCache.find(v3inputs);
+      if(cached!=baseScoreCache.end()){
+        base=cached->second;
+        ++baseCacheHits;
+      }else{
+        if(cfg.groupV3 && fusedModel()){
+          groupedLayer=nn->evaluateHiddenAndBase({f});
+          base=groupedLayer.front().back();
+          groupedLayer.front().pop_back();
+          ++groupedBaseRows;
+        }else{
+          base=e.eval(v3.expr[v3.by.at("SCORE")].h,v3inputs);
+        }
+        near(base,scoreNativeV3(v3inputs),1e-12);
+        if(cfg.baseCache && baseScoreCache.size()<150000)
+          baseScoreCache.emplace(v3inputs,base);
+      }
+      if(!groupedLayer.empty())
+        white=nn->finishAdaptiveBatch({f},{base},std::move(groupedLayer),*adapt).front();
+      else if(fusedModel())
         white=nn->scoreAdaptiveOne(f,base,*adapt);
       else {white=nn->scoreOne(f,base);if(adapt && adapt->active())white=adapt->one(f,white);}
    }else{
@@ -196,7 +270,8 @@ struct AlphaBetaWorker {
       white=e.eval(cfg.model==3?v3.expr[ix].h:formula.expr[ix].h,f);
       near(white,cfg.model==3?scoreNativeV3(f):scoreNative(f,cfg.model),1e-12);
    }
-   scoreCache.emplace(std::move(f),white);scoreMisses++;
+   if(scoreCache.size()<150000)scoreCache.emplace(std::move(f),white);
+   scoreMisses++;
    return white*b.turn;
  }
  static int moveOrder(const Board&b,const Move&m){
@@ -205,29 +280,81 @@ struct AlphaBetaWorker {
    return (m.promo!=' '?1800+worth(m.promo):0)+(capture?200+capture-worth(b.b[m.f])/20:0);
  }
  static void orderMoves(vector<Move>&moves,const Board&b,const Move&best){
-   std::stable_sort(moves.begin(),moves.end(),[&](const Move&a,const Move&c){
-    const bool aa=(uci(a)==uci(best)), cc=(uci(c)==uci(best));if(aa!=cc)return aa;
-    return moveOrder(b,a)>moveOrder(b,c);
+   vector<std::pair<int,Move>> ordered;
+   ordered.reserve(moves.size());
+   for(const auto& move:moves){
+     const bool preferred=move.f==best.f && move.t==best.t && move.promo==best.promo;
+     ordered.emplace_back(preferred?INT_MAX:moveOrder(b,move),move);
+   }
+   std::stable_sort(ordered.begin(),ordered.end(),[](const auto& a,const auto& b){
+     return a.first>b.first;
    });
+   std::transform(ordered.begin(),ordered.end(),moves.begin(),[](const auto& entry){return entry.second;});
+ }
+ double scoreEvasions(Board& board,const vector<Move>& moves,int ply){
+   double best=-32001.0;
+   vector<vector<double>> newFeatures;
+   std::set<vector<double>> pending;
+   // Every move in this final evasion layer is already due an evaluation.
+   // Keep terminal detection and the complete score cache on the host.
+   for(const auto& move:moves){
+     const auto undo=makeMove(board,move);
+     ++legalCalls;
+     const auto replies=legal(board);
+     if(replies.empty() || board.half>=100 || minorDraw(board)){
+       ++terminalLeaves;
+       const double value=replies.empty() && check(board,board.turn)?30000.0-(ply+1):0.0;
+       best=std::max(best,value);
+     }else{
+       ++evalLeaves;
+       auto features=featuresV4(board);
+       visitedFeatures.insert(features);
+       const auto cached=scoreCache.find(features);
+       if(cached!=scoreCache.end()){
+         ++scoreHits;
+         best=std::max(best,-board.turn*cached->second);
+       }else if(pending.insert(features).second){
+         newFeatures.push_back(std::move(features));
+       }else{
+         ++scoreHits;
+       }
+     }
+     unmakeMove(board,move,undo);
+   }
+   if(!newFeatures.empty()){
+     const auto scores=fusedLeafScores(newFeatures);
+     scoreMisses+=scores.size();
+     if(scores.size()>1){++evasionBatches;evasionPositions+=scores.size();}
+     for(size_t i=0;i<scores.size();++i){
+       best=std::max(best,board.turn*scores[i]);
+       if(scoreCache.size()<150000)scoreCache.emplace(std::move(newFeatures[i]),scores[i]);
+     }
+   }
+   return best;
  }
  // Bounded capture/evasion quiescence. This is a selective extension, not an
  // exact fixed-horizon minimax evaluation and not a proven tactical oracle.
  double quiescence(Board&b,double alpha,double beta,int ply,int budget){
    visited++;checkBudget();
+   ++qNodes;
+   ++legalCalls;
    const auto moves=legal(b);
    const bool inCheck=check(b,b.turn);
    if(moves.empty()){terminalLeaves++;return inCheck?-30000.0+ply:0.0;}
    if(b.half>=100||minorDraw(b)){terminalLeaves++;return 0.0;}
-   const double stand=leafScore(b);evalLeaves++;
+   double stand=0.0;
+   if(!inCheck){stand=leafScore(b);++evalLeaves;}
    if(!inCheck){if(stand>=beta)return stand;if(stand>alpha)alpha=stand;}
    if(budget<=0){
      if(!inCheck)return stand;
+     if(cfg.batchEvasions && fusedModel() && moves.size()>1)return scoreEvasions(b,moves,ply);
      // Never declare an in-check position quiet at the tactical horizon.
      // Extend forced evasions by one legal reply only, then evaluate the
      // resulting nonterminal position. This is bounded, not a mate oracle.
      double bestEvasion=-32001.0;
      for(const Move&m:moves){
        const auto undo=makeMove(b,m);
+       ++legalCalls;
        const auto replies=legal(b);
        double v=0.0;
        if(replies.empty()){
@@ -268,25 +395,37 @@ struct AlphaBetaWorker {
  }
  double search(Board&b,int remaining,double alpha,double beta,int ply){
    visited++;checkBudget();
-   const auto movesOrig=legal(b); // detect checkmate/stalemate even at leaves
-   if(movesOrig.empty()){terminalLeaves++;return check(b,b.turn)?(-30000.0+ply):0.0;}
-   if(b.half>=100||minorDraw(b)){terminalLeaves++;return 0.0;}
-   if(remaining==0){if(cfg.qdepth>0)return quiescence(b,alpha,beta,ply,cfg.qdepth);evalLeaves++;return leafScore(b);}
+   // Quiescence owns terminal adjudication at this horizon.
+   if(remaining==0 && cfg.qdepth>0)return quiescence(b,alpha,beta,ply,cfg.qdepth);
    const double originalAlpha=alpha,originalBeta=beta;
-   const string key=boardKey(b)+"|"+std::to_string(b.half)+"|"+std::to_string(remaining)+"|"+std::to_string(ply);
-   auto found=tt.find(key);Move preferred{};
-   if(found!=tt.end()){
-      ttHits++;const auto&v=found->second;preferred=v.best;
-      if(v.bound==0)return v.value;
-      if(v.bound==1)alpha=std::max(alpha,v.value);
-      else beta=std::min(beta,v.value);
-      if(alpha>=beta)return v.value;
+   string position;
+   string key;
+   Move preferred{};
+   if(remaining>0){
+     position=boardKey(b);
+     // Ply preserves root-relative mate distance; the halfmove clock preserves draw context.
+     key=position+"|"+std::to_string(b.half)+"|"+std::to_string(remaining)+"|"+std::to_string(ply);
+     const auto found=tt.find(key);
+     if(found!=tt.end()){
+       ++ttHits;
+       const auto& entry=found->second;
+       preferred=entry.best;
+       // Only cut off when the stored proof already closes the caller's window.
+       if(entry.bound==0 || (entry.bound==1 && entry.value>=beta) ||
+          (entry.bound==2 && entry.value<=alpha)){
+         ++ttCutoffs;
+         return entry.value;
+       }
+     }else{
+       const auto hint=pvHints.find(position);
+       if(hint!=pvHints.end())preferred=hint->second;
+     }
    }
-   auto moves=movesOrig;
-   if(uci(preferred)==uci(Move{})){
-      auto hint=pvHints.find(boardKey(b));
-      if(hint!=pvHints.end())preferred=hint->second;
-   }
+   ++legalCalls;
+   auto moves=legal(b);
+   if(moves.empty()){terminalLeaves++;return check(b,b.turn)?(-30000.0+ply):0.0;}
+   if(b.half>=100||minorDraw(b)){terminalLeaves++;return 0.0;}
+   if(remaining==0){++evalLeaves;return leafScore(b);}
    orderMoves(moves,b,preferred);
    double best=-32001.0;Move bestMove{};
    for(const auto&m:moves){
@@ -300,7 +439,7 @@ struct AlphaBetaWorker {
    // Only reuse bounds with correct proof direction.
    const int bound=best<=originalAlpha?2:(best>=originalBeta?1:0);
    if(tt.size()<300000)tt[key]={remaining,ply,best,bound,bestMove};
-   if(pvHints.size()<300000)pvHints[boardKey(b)]=bestMove;
+   if(pvHints.size()<300000)pvHints[position]=bestMove;
    return best;
  }
  PACEVAL_HANDLE rootGraph(int fanout,int turn,Metrics&met){
@@ -311,6 +450,10 @@ struct AlphaBetaWorker {
  }
  string outputTree(const Board&root,int depth,int turnNo,Metrics&met,Times&tm,vector<string>&ranked,vector<double>&values,int startDepth=1){
    visited=evalLeaves=terminalLeaves=ttHits=prunes=scoreMisses=0;
+   baseCacheHits=scoreHits=legalCalls=qNodes=ttCutoffs=0;
+   groupedBaseRows=evasionBatches=evasionPositions=0;
+   forcedRootUsed=forcedRootTerminal=false;
+   const auto initialGraphPoints=e.graphPoints;
    visitedFeatures.clear();tt.clear();pvHints.clear();
    stopReason.clear();interrupted=false;lastDepthCompleted=0;
    if(scoreCache.size()>150000)scoreCache.clear();
@@ -318,10 +461,26 @@ struct AlphaBetaWorker {
    const auto begin=searchStart;
    std::map<string,double> finalResults;
    auto base=legal(root);insist(!base.empty(),"No root moves");
+   if(cfg.forcedRoot && base.size()==1){
+     Board child=apply(root,base.front());
+     ++legalCalls;
+     const auto replies=legal(child);
+     double white=0.0;
+     forcedRootTerminal=replies.empty() || child.half>=100 || minorDraw(child);
+     if(forcedRootTerminal){
+       if(replies.empty() && check(child,child.turn))white=29999.0*root.turn;
+       ++terminalLeaves;
+     }else{
+       white=leafScore(child)*child.turn;
+       ++evalLeaves;
+     }
+     finalResults.emplace(uci(base.front()),white);
+     forcedRootUsed=true;
+   }
    // Iterative deepening with principal-move ordering. TT entries are safe to
    // reuse across iterations because their keys include depth and ply. Each
    // alternative is evaluated with a full search window, not a bound.
-   for(int d=startDepth;d<=depth;d++){
+   for(int d=startDepth;!forcedRootUsed && d<=depth;d++){
      std::map<string,double> candidate;
      try {
        for(const auto&m:base){
@@ -367,6 +526,11 @@ struct AlphaBetaWorker {
    std::sort(rr.begin(),rr.end(),[&](const R&a,const R&b){if(a.value!=b.value)return root.turn==1?a.value>b.value:a.value<b.value;return a.move<b.move;});
    for(const auto&r:rr){ranked.push_back(r.move);values.push_back(r.value);}
    met.graphPoints=e.graphPoints;
+   std::cout<<"V14_SEARCH forced_root="<<forcedRootUsed<<" legal_generation_calls="<<legalCalls
+            <<" quiescence_nodes="<<qNodes<<" score_cache_hits="<<scoreHits
+            <<" grouped_base_rows="<<groupedBaseRows<<" evasion_batches="<<evasionBatches
+            <<" evasion_positions="<<evasionPositions<<" base_cache_hits="<<baseCacheHits<<" tt_cutoffs="<<ttCutoffs
+            <<" graph_points_this_search="<<(e.graphPoints-initialGraphPoints)<<"\n";
    return rr[0].move;
  }
 };
@@ -435,7 +599,7 @@ int runGame(const Config&cfg){
  auto timerStart=Clock::now();const auto elapsed=[&](){return std::chrono::duration<double>(Clock::now()-timerStart).count();};
  fs::create_directories(cfg.output);std::ofstream timeline(fs::path(cfg.output)/"selfplay_timeline.csv"),moves(fs::path(cfg.output)/"root_move_rankings.csv"),pgn(fs::path(cfg.output)/"game_uci.txt"),evidence(fs::path(cfg.output)/"run_evidence.json"),gamePgn(fs::path(cfg.output)/"game.pgn"),endState(fs::path(cfg.output)/"end_state.json");
  insist(timeline&&moves&&pgn&&evidence&&gamePgn&&endState,"Failed to create output files");
- appendLine(timeline,"halfmove,side,start_s,tree_ready_s,leaf_values_ready_s,decision_s,tree_generation_s,score_batch_s,reduction_s,legal_root_moves,tree_nodes,leaf_nodes,terminal_leaves,unique_feature_vectors,new_paceval_reduction_graphs,score_batches,reduction_batches,paceval_graph_points_total,chosen_uci,chosen_piece,chosen_san,from_square,to_square,is_capture,promotion,white_score_cp,fen_before,fen_after,search_depth_actual,verify_triggered,verify_gap_cp,preverify_best_uci,search_requested_depth,search_budget_stop,fused_adaptive_graph");
+ appendLine(timeline,"halfmove,side,start_s,tree_ready_s,leaf_values_ready_s,decision_s,tree_generation_s,score_batch_s,reduction_s,legal_root_moves,tree_nodes,leaf_nodes,terminal_leaves,unique_feature_vectors,new_paceval_reduction_graphs,score_batches,reduction_batches,paceval_graph_points_total,chosen_uci,chosen_piece,chosen_san,from_square,to_square,is_capture,promotion,white_score_cp,fen_before,fen_after,search_depth_actual,verify_triggered,verify_gap_cp,preverify_best_uci,search_requested_depth,search_budget_stop,fused_adaptive_graph,forced_root_fastpath,score_kind");
  appendLine(moves,"halfmove,depth,side,rank,uci,white_score_cp,selected");
  Board b=fen(cfg.startFen);insist(!check(b,-b.turn),"Invalid initial FEN: previous player still checked");
  std::cout<<"JOSHUA | JOSHUA (WHITE) vs JOSHUA (BLACK) | local paceval SDK | mode="<<cfg.mode<<" | depth="<<cfg.depth<<" | model="<<cfg.model<<" | qdepth="<<cfg.qdepth<<"\n";
@@ -526,7 +690,9 @@ int runGame(const Config&cfg){
             <<" fused_adaptive="<<(neural && neural->fusedAdaptive?1:0)<<"\n";
    std::cout<<"[+"<<cleanClock(now)<<"s] "<<(choice.index>0?"JOSHUA PLAYED ":"JOSHUA BEST ")<<(old.turn==1?"WHITE":"BLACK")<<" "<<best<<" | Piece="<<moveDescription<<" | SAN="<<san<<" | score_white="<<val<<"cp | FEN "<<toFen(b)<<"\n";
    if(cfg.printBoard)boardAscii(b);
-   timeline<<h+1<<','<<(old.turn==1?"white":"black")<<','<<cleanClock(begin)<<','<<cleanClock(begin+t.generated)<<','<<cleanClock(begin+t.generated+t.features)<<','<<cleanClock(now)<<','<<cleanClock(t.generated)<<','<<cleanClock(t.features)<<','<<cleanClock(t.reduced)<<','<<legalMoves.size()<<','<<m.nodes<<','<<m.leaves<<','<<m.terminal<<','<<m.uniqueVectors<<','<<m.newGraphs<<','<<m.scoreBatches<<','<<m.reductionBatches<<','<<m.graphPoints<<','<<best<<",\""<<piece<<"\",\""<<san<<"\","<<sq(it->f)<<','<<sq(it->t)<<','<<(capture?1:0)<<",\""<<promotion<<"\","<<val<<",\""<<toFen(old)<<"\",\""<<toFen(b)<<"\","<<actualDepth<<","<<(verify?1:0)<<","<<rootGapCp<<",\""<<preverifyBest<<"\","<<cfg.depth<<",\""<<(cfg.mode=="alphabeta" && abworker.interrupted?abworker.stopReason:"none")<<"\","<<(neural&&neural->fusedAdaptive?1:0)<<"\n";
+   timeline<<h+1<<','<<(old.turn==1?"white":"black")<<','<<cleanClock(begin)<<','<<cleanClock(begin+t.generated)<<','<<cleanClock(begin+t.generated+t.features)<<','<<cleanClock(now)<<','<<cleanClock(t.generated)<<','<<cleanClock(t.features)<<','<<cleanClock(t.reduced)<<','<<legalMoves.size()<<','<<m.nodes<<','<<m.leaves<<','<<m.terminal<<','<<m.uniqueVectors<<','<<m.newGraphs<<','<<m.scoreBatches<<','<<m.reductionBatches<<','<<m.graphPoints<<','<<best<<",\""<<piece<<"\",\""<<san<<"\","<<sq(it->f)<<','<<sq(it->t)<<','<<(capture?1:0)<<",\""<<promotion<<"\","<<val<<",\""<<toFen(old)<<"\",\""<<toFen(b)<<"\","<<actualDepth<<","<<(verify?1:0)<<","<<rootGapCp<<",\""<<preverifyBest<<"\","<<cfg.depth<<",\""<<(cfg.mode=="alphabeta" && abworker.interrupted?abworker.stopReason:"none")<<"\","<<(neural&&neural->fusedAdaptive?1:0)<<','<<(cfg.mode=="alphabeta"&&abworker.forcedRootUsed?1:0)<<','
+           <<(cfg.mode=="alphabeta"&&abworker.forcedRootUsed
+                 ?(abworker.forcedRootTerminal?"forced_root_terminal":"forced_root_child"):"search")<<"\n";
    for(size_t i=0;i<ranking.size();i++)moves<<h+1<<','<<actualDepth<<','<<(old.turn==1?"white":"black")<<','<<i+1<<','<<ranking[i]<<','<<values[i]<<','<<(ranking[i]==best?1:0)<<'\n';
    insist(bool(timeline)&&bool(moves),"CSV write failed");
  }
@@ -568,7 +734,7 @@ int main(int argc,char**argv){try{
  std::cout.setf(std::ios::unitbuf);
  Config c;for(int i=1;i<argc;i++){
   string a=argv[i];auto value=[&]()->string{insist(i+1<argc,"Missing parameter for "+a);return argv[++i];};
-  if(a=="--help"){std::cout<<"Usage: joshua [--graph-file config/active_graph.tsv] [--mode research|alphabeta] [--depth 1..10] [--plies 1..200] [--model 1|2|3|4] [--quiescence 0..4] [--fen SIX_PART_FEN] [--first-move e2e4] [--batch-rows 1..65536] [--max-nodes N] [--search-nodes N] [--search-ms N] [--no-fused-adaptive] [--no-board] [--output DIR] [--explore-cp N] [--explore-plies N] [--game-seed N] [--verify-margin-cp N --verify-extra-depth 1..2]\nDefault: JOSHUA plays both White and Black in Alpha-Beta mode, requested depth 7, V3 evaluation, local paceval SDK only.\n";return 0;}else if(a=="--mode")c.mode=value();else if(a=="--quiescence")c.qdepth=std::stoi(value());else if(a=="--depth")c.depth=std::stoi(value());else if(a=="--plies")c.maxPlies=std::stoi(value());else if(a=="--model")c.model=std::stoi(value());else if(a=="--batch-rows")c.batchSize=std::stoul(value());else if(a=="--max-nodes")c.maxNodes=std::stoul(value());else if(a=="--search-nodes")c.searchNodes=std::stoull(value());else if(a=="--search-ms")c.searchMs=std::stoi(value());else if(a=="--no-fused-adaptive")c.fusedAdaptive=false;else if(a=="--output")c.output=value();else if(a=="--explore-cp")c.exploreCp=std::stod(value());else if(a=="--explore-plies")c.explorePlies=std::stoi(value());else if(a=="--game-seed")c.gameSeed=std::stoull(value());else if(a=="--verify-margin-cp")c.verifyMarginCp=std::stod(value());else if(a=="--verify-extra-depth")c.verifyExtraDepth=std::stoi(value());else if(a=="--graph-file")c.graphFile=value();else if(a=="--fen")c.startFen=value();else if(a=="--first-move")c.firstMove=value();else if(a=="--no-board")c.printBoard=false;else if(a=="--selftest")c.selftest=true;else throw std::runtime_error("Unknown flag: "+a);
+  if(a=="--help"){std::cout<<"Usage: joshua [--graph-file config/active_graph.tsv] [--mode research|alphabeta] [--depth 1..10] [--plies 1..200] [--model 1|2|3|4] [--quiescence 0..4] [--fen SIX_PART_FEN] [--first-move e2e4] [--batch-rows 1..65536] [--max-nodes N] [--search-nodes N] [--search-ms N] [--no-fused-adaptive] [--no-forced-root-fastpath] [--no-v3-base-cache] [--no-v3-grouping] [--no-evasion-batching] [--no-board] [--output DIR] [--explore-cp N] [--explore-plies N] [--game-seed N] [--verify-margin-cp N --verify-extra-depth 1..2]\nDefault: JOSHUA plays both White and Black in Alpha-Beta mode, requested depth 7, V3 evaluation, local paceval SDK only.\n";return 0;}else if(a=="--mode")c.mode=value();else if(a=="--quiescence")c.qdepth=std::stoi(value());else if(a=="--depth")c.depth=std::stoi(value());else if(a=="--plies")c.maxPlies=std::stoi(value());else if(a=="--model")c.model=std::stoi(value());else if(a=="--batch-rows")c.batchSize=std::stoul(value());else if(a=="--max-nodes")c.maxNodes=std::stoul(value());else if(a=="--search-nodes")c.searchNodes=std::stoull(value());else if(a=="--search-ms")c.searchMs=std::stoi(value());else if(a=="--no-forced-root-fastpath")c.forcedRoot=false;else if(a=="--no-v3-base-cache")c.baseCache=false;else if(a=="--no-v3-grouping")c.groupV3=false;else if(a=="--no-evasion-batching")c.batchEvasions=false;else if(a=="--no-fused-adaptive")c.fusedAdaptive=false;else if(a=="--output")c.output=value();else if(a=="--explore-cp")c.exploreCp=std::stod(value());else if(a=="--explore-plies")c.explorePlies=std::stoi(value());else if(a=="--game-seed")c.gameSeed=std::stoull(value());else if(a=="--verify-margin-cp")c.verifyMarginCp=std::stod(value());else if(a=="--verify-extra-depth")c.verifyExtraDepth=std::stoi(value());else if(a=="--graph-file")c.graphFile=value();else if(a=="--fen")c.startFen=value();else if(a=="--first-move")c.firstMove=value();else if(a=="--no-board")c.printBoard=false;else if(a=="--selftest")c.selftest=true;else throw std::runtime_error("Unknown flag: "+a);
  }
  insist(c.graphFile.empty()||c.model==4,"--graph-file requires --model 4");
  insist(c.searchNodes<=100000000 && c.searchMs>=0 && c.searchMs<=900000,"Invalid search budgets");

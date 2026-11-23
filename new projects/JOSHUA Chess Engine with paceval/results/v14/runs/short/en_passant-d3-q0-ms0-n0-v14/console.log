@@ -1,0 +1,15 @@
+JOSHUA | JOSHUA (WHITE) vs JOSHUA (BLACK) | local paceval SDK | mode=alphabeta | depth=3 | model=1 | qdepth=0
+[+0.000216s] start FEN: 7k/8/8/3pP3/8/8/8/K7 w - d6 0 1
+[+0.003626s] paceval persistent feature graphs=30; multi-graph layout=graph-major; max batch rows=8192
+[+0.003643s] ply=1 WHITE legal=5; SEARCH legal moves
+DEPTH_COMPLETED depth=1 visited_total=5 evaluated_leaf_features=3 paceval_graph_points=7
+DEPTH_COMPLETED depth=2 visited_total=29 evaluated_leaf_features=8 paceval_graph_points=12
+DEPTH_COMPLETED depth=3 visited_total=96 evaluated_leaf_features=15 paceval_graph_points=19
+V14_SEARCH forced_root=0 legal_generation_calls=96 quiescence_nodes=0 score_cache_hits=52 base_cache_hits=0 tt_cutoffs=0 graph_points_this_search=16
+[+0.005755s] tree nodes=96 leaves=67 | search_s=0.002112
+[+0.005755s] paceval features unique=15 point_checks=15 batch_calls=0 | stage_s=0.000000
+[+0.005828s] paceval minmax checks=1 batch_calls=1 new_graphs=1 | stage_s=0.000057
+[+0.005828s] alpha-beta TT_hits=0 cutoffs=14 leaf_scalar_paceval_evaluations=15
+[+0.005828s] V13_DEPTH requested=3 actual=3 budget_stop=none fused_adaptive=0
+[+0.005828s] JOSHUA BEST WHITE e5d6 | Piece=Pawn e5 -> d6 (captures Pawn) | SAN=exd6 | score_white=100cp | FEN 7k/8/3P4/8/8/8/8/K7 b - - 0 1
+[+0.005976s] JOSHUA SELF-PLAY END plies=1 paceval_graphs=33 paceval_batch_calls=2 graph_points=20

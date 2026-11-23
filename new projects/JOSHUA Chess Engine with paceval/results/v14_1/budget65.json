@@ -1,0 +1,24 @@
+[
+  {
+    "engine": "V14",
+    "fen_before": "rnbqkbnr/pppppppp/8/8/P7/8/1PPPPPPP/RNBQKBNR b KQkq a3 0 1",
+    "legal_root_moves": "20",
+    "tree_nodes": "668672",
+    "chosen_uci": "c7c5",
+    "search_depth_actual": "5",
+    "search_budget_stop": "time",
+    "paceval_graph_points_total": "3045169",
+    "batch_api_calls": 460072
+  },
+  {
+    "engine": "V14.1",
+    "fen_before": "rnbqkbnr/pppppppp/8/8/P7/8/1PPPPPPP/RNBQKBNR b KQkq a3 0 1",
+    "legal_root_moves": "20",
+    "tree_nodes": "750000",
+    "chosen_uci": "c7c5",
+    "search_depth_actual": "5",
+    "search_budget_stop": "nodes",
+    "paceval_graph_points_total": "3602753",
+    "batch_api_calls": 537615
+  }
+]

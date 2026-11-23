@@ -1,0 +1,9 @@
+[Event "JOSHUA continuous self-play"]
+[Site "Local paceval SDK"]
+[White "JOSHUA"]
+[Black "JOSHUA"]
+[Result "*"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppppppp/8/8/P7/8/1PPPPPPP/RNBQKBNR b KQkq a3 0 1"]
+
+1... c5 *

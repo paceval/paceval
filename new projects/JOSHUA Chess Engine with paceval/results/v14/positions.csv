@@ -1,0 +1,15 @@
+case,fen,source
+initial,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,Standard initial position
+endgame,8/7k/8/8/8/6K1/7P/8 w - - 0 1,V13 SDK regression
+forced,rr4k1/p4ppp/2p5/5b2/q7/4QPP1/KP2P2P/5BNR w - - 0 23,Archived V13 game 4 ply 45
+historical_midgame,r2qkbnr/pppb1ppp/8/4p3/QnP1P3/3p1NN1/PP1P1PPP/R1B1KB1R w KQkq - 4 8,V12 game 2 ply 15
+v12_game1_ply6,rnbqkb1r/pppppppp/8/4P3/4n3/3P4/PPP2PPP/RNBQKBNR b KQkq - 0 3,V12 game 1 ply 6
+v12_game2_ply9,r1bqkbnr/ppp2ppp/2n5/4p3/3pP3/5N2/PPPPNPPP/R1BQKB1R w KQkq - 2 5,V12 game 2 ply 9
+mate,7k/8/5KQ1/8/8/8/8/8 w - - 0 1,Synthetic mate
+castling,r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1,Synthetic castling
+en_passant,7k/8/8/3pP3/8/8/8/K7 w - d6 0 1,Synthetic en passant
+promotion,7k/P7/8/8/8/8/8/K7 w - - 0 1,Synthetic promotion
+draw_50,7k/8/8/8/8/8/R7/K7 w - - 99 51,Synthetic 50-move claim
+stalemate_child,7k/8/5K2/6Q1/8/8/8/8 w - - 0 1,Synthetic stalemate by Qg6
+v13_game3_ply2,rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1,"Archived V13 game 3 ply 2, completed depth 4"
+v13_game4_ply9,rnbqkb1r/pp3ppp/5n2/2Ppp1B1/8/5P2/PPP1P1PP/RN1QKBNR w KQkq e6 0 5,"Archived V13 game 4 ply 9, completed depth 4"

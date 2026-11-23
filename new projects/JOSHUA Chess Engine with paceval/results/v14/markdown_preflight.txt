@@ -1,0 +1,2 @@
+ARCHIVE MARKDOWN PASS {'files_checked': 31, 'local_links_checked': 36, 'math_fences': 23, 'status': 'PASS'}
+ARCHIVE MARKDOWN NEGATIVE REGRESSION PASS
