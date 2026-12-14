@@ -27,23 +27,27 @@ Clinical activities generate combinations of axial forces, shear, bending and to
 
 ## 2. Numerical model and division of work
 
-The archived synthetic geometry is a tube representing a simplified tibial segment: length **60 mm**, inner radius **4 mm**, outer radius **12 mm**, idealized gaps **3 / 10 / 17 mm** and prescribed two-zone callus patterns. Elasticity is isotropic and linear with `nu = 0.3`. The physical specimen is **not** a segmented clinical CT, and implant contact, tissue anisotropy, mesh-objective damage and true destructive fracture evolution are not validated.
+The archived synthetic geometry is a tube representing a simplified tibial segment: length **60 mm**, inner radius **4 mm**, outer radius **12 mm**, idealized gaps **3 / 10 / 17 mm** and prescribed two-zone callus patterns. Elasticity is isotropic and linear with $\nu = 0.3$. The physical specimen is **not** a segmented clinical CT, and implant contact, tissue anisotropy, mesh-objective damage and true destructive fracture evolution are not validated.
 
 The host (Python, NumPy, SciPy) creates the tetrahedral mesh, classifies material regions, assembles and solves FE equilibrium and records results. The **real original paceval SDK** executes persistent, explicit mathematical expression graphs for material values, frozen FE element energies, comparison metrics, combined-load energy and TINC numerical intervals. It is not described as an independent replacement for the FE solver.
 
-For element `e` and its strain-displacement and material matrices:
+For element $e$ and its strain-displacement and material matrices:
 
-\[
-K=\sum_e V_e B_e^{\mathsf T}D_e B_e,\qquad
-K_{\mathrm{red}}=U^{\mathsf T}KU,\qquad
-C=K_{\mathrm{red}}^{-1},\qquad q=CF.
-\]
+```math
+\begin{aligned}
+K &= \sum_e V_e B_e^{\mathsf T} D_e B_e, \\
+K_{\mathrm{red}} &= U^{\mathsf T} K U, \\
+C &= K_{\mathrm{red}}^{-1}, \\
+q &= C F.
+\end{aligned}
+```
 
-The generalized load `F = (Fx,Fy,Fz,Mx,My,Mz)` has forces in N and moments in Nmm; the corresponding generalized displacement has translations in mm and rotations in rad. For a force-controlled single-axis load, the effective stiffness is `k_j = 1/C_jj`, **not** generally the `j,j` entry of `Kred`. Complete mixed-load energy is
+The generalized load $F = (F_x,F_y,F_z,M_x,M_y,M_z)$ has forces in N and moments in Nmm; the corresponding generalized displacement has translations in mm and rotations in rad. For a force-controlled single-axis load, the effective stiffness is $k_j = 1/C_{jj}$, **not** generally the $(j,j)$ entry of $K_{\mathrm{red}}$. Complete mixed-load energy is
 
-\[
-W(F)=\tfrac12 F^{\mathsf T}CF=\tfrac12 q^{\mathsf T}K_{\mathrm{red}}q.
-\]
+```math
+W(F) = \frac{1}{2} F^{\mathsf T} C F
+     = \frac{1}{2} q^{\mathsf T} K_{\mathrm{red}} q.
+```
 
 Each archived element contributes its 21 unique quadratic monomials. Persistent paceval text graphs represent these contributions and are validated against independent FE-matrix arithmetic. **An altered material/geometry state requires a new FE solution and new frozen-state mathematical graphs**; the archived energies are not universal patient-specific formulas.
 
