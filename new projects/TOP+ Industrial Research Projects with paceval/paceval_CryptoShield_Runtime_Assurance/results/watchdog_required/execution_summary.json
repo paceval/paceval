@@ -1,0 +1,17 @@
+{
+  "sdk_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "source": "V0.4 C++17 exact-domain certified research reproducer; original V0.2 source preserved in data/original_v02.zip",
+  "policy_file": "watchdog_required",
+  "all_declared_paths_require_W": true,
+  "policy_paths": 2,
+  "graph_count": 7,
+  "state_rows": 4608,
+  "negative_gate_flag_rows": 6,
+  "graph_evaluations": 32298,
+  "batch_calls": 49,
+  "decisions": {"HOLD": 4264, "APPROVE": 300, "RECOVER_REQUEST": 50},
+  "vendor_ratio_interval_historical_diagnostic_count": 4614,
+  "certified_ratio_intervals_verified": 4614,
+  "independent_exact_checks": 27684,
+  "status": "EXECUTED original paceval SDK and independent exact oracle"
+}

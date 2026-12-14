@@ -1,0 +1,16 @@
+Original CryptoShield v0.2 package rerun on 14 December 2026, genuine supplied paceval 4.25 Developer (non-commercial).
+
+Native graph outputs: 25,440 / 61 multi-graph batches
+State rows: 4,608; HOLD 4,437; APPROVE 114; RECOVER_REQUEST 57
+Recovery planning: 60 synthetic portfolios; density 13,171, heuristic 12,159, exact 11,637
+Raw exact-rational misses: 76 / 5,088; scoped outward-guard checks: 5,088 / 5,088
+Independent: states, intervals, 180 schedules, 60 exhaustive optima, 1,024 truth-table rows all PASS
+Independent: 16 minimal cut sets PASS; 1,536 reachability states and 7,936 transitions PASS
+Transport: 25 separate process tests PASS
+Hybrid crypto (separate lab): 12 signature and 8 AND-gate checks PASS
+SMT checks: see original archived formal.log, 8 UNSAT properties and 4 SAT counterexamples
+Bitcoin Core regtest: SKIPPED, exit 77 (binaries absent)
+ARM Cortex-M4: cross-compiled object, not executed on board
+
+Complete original source and raw logs are preserved unchanged in data/original_v02.zip.
+This text is a local reproduction record, not a production certification.

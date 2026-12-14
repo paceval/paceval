@@ -1,0 +1,34 @@
+{
+  "discrete_native_policy_rows_independently_validated": 9228,
+  "experiment_type": "Research-only, no Bitcoin signing",
+  "lab_authority_tests": 16,
+  "negative_boundary_cases": 10,
+  "policies": {
+    "baseline": {
+      "decisions": {
+        "APPROVE": 0,
+        "HOLD": 4614,
+        "RECOVER_REQUEST": 0
+      },
+      "exact_domain_certified_priority_ratios": 4614,
+      "independent_exact_decision_rows": 4614,
+      "native_output_count": 32298
+    },
+    "watchdog_required": {
+      "decisions": {
+        "APPROVE": 300,
+        "HOLD": 4264,
+        "RECOVER_REQUEST": 50
+      },
+      "exact_domain_certified_priority_ratios": 4614,
+      "independent_exact_decision_rows": 4614,
+      "native_output_count": 32298
+    }
+  },
+  "rational_sweep_signed_cases_exactly_certified": 2410,
+  "rational_sweep_total_exactly_certified": 3015,
+  "rational_sweep_unsigned_cases_exactly_certified": 605,
+  "release": "v0.4",
+  "scope": "Finite discrete model, bounded integer rationals, verified long-double ABI; not a universal TINC or cryptographic proof",
+  "sdk": "Original paceval Linux 4.25 Developer"
+}

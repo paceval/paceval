@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "0": {
+      "compromise": [
+        "CHW",
+        "HWS"
+      ],
+      "owner_outage": [
+        "C",
+        "H",
+        "W"
+      ]
+    },
+    "1": {
+      "compromise": [
+        "CHW",
+        "HWS"
+      ],
+      "owner_outage": [
+        "C",
+        "H",
+        "W"
+      ]
+    },
+    "2": {
+      "compromise": [
+        "HL",
+        "HS",
+        "CHW"
+      ],
+      "owner_outage": [
+        "H",
+        "CL",
+        "LW"
+      ]
+    }
+  },
+  "watchdog_required": {
+    "0": {
+      "compromise": [
+        "CHW",
+        "HWS"
+      ],
+      "owner_outage": [
+        "C",
+        "H",
+        "W"
+      ]
+    },
+    "1": {
+      "compromise": [
+        "CHW",
+        "HWS"
+      ],
+      "owner_outage": [
+        "C",
+        "H",
+        "W"
+      ]
+    },
+    "2": {
+      "compromise": [
+        "CHW",
+        "HLW",
+        "HWS"
+      ],
+      "owner_outage": [
+        "H",
+        "W",
+        "CL"
+      ]
+    }
+  }
+}

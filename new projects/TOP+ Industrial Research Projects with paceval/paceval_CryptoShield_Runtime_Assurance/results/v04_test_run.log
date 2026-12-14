@@ -1,0 +1,45 @@
+Original SDK: [libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])
+Policy paths: 2; mandatory W in all declared paths: 0
+Native graphs: 7; rows: 4614; batch calls: 49
+Decisions HOLD=4614 APPROVE=0 RECOVER=0
+Exact-domain certified rational intervals=4614
+Original SDK: [libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])
+Policy paths: 2; mandatory W in all declared paths: 1
+Native graphs: 7; rows: 4614; batch calls: 49
+Decisions HOLD=4264 APPROVE=300 RECOVER=50
+Exact-domain certified rational intervals=4614
+baseline: PASS 4614 independently rechecked state/action records; certified Fraction bounds; policy paths=[('normal', 0, 'CHW'), ('recovery', 2, 'HL')] ; decisions={'HOLD': 4614, 'APPROVE': 0, 'RECOVER_REQUEST': 0}
+watchdog_required: PASS 4614 independently rechecked state/action records; certified Fraction bounds; policy paths=[('normal', 0, 'CHW'), ('recovery', 2, 'HLW')] ; decisions={'HOLD': 4264, 'APPROVE': 300, 'RECOVER_REQUEST': 50}
+AUDIT PASS: original paceval data separately checked, baseline vs mandatory-W model distinguished
+Native exact-domain rational sweep verified: 605 certified enclosures; historical interval records retained=92
+Native exact-domain rational sweep verified: 2410 certified enclosures; historical interval records retained=368
+PASS 10 exact-domain certificate negative and boundary tests
+Independent cut-set enumeration: PASS 32 minimal set records, six policy/time combinations
+baseline {'0': {'compromise': ['CHW', 'HWS'], 'owner_outage': ['C', 'H', 'W']}, '1': {'compromise': ['CHW', 'HWS'], 'owner_outage': ['C', 'H', 'W']}, '2': {'compromise': ['HL', 'HS', 'CHW'], 'owner_outage': ['H', 'CL', 'LW']}}
+watchdog_required {'0': {'compromise': ['CHW', 'HWS'], 'owner_outage': ['C', 'H', 'W']}, '1': {'compromise': ['CHW', 'HWS'], 'owner_outage': ['C', 'H', 'W']}, '2': {'compromise': ['CHW', 'HLW', 'HWS'], 'owner_outage': ['H', 'W', 'CL']}}
+test_durable_replay (test_lab_authority.LaboratoryTests.test_durable_replay) ... ok
+test_future (test_lab_authority.LaboratoryTests.test_future) ... ok
+test_invalid_recovery (test_lab_authority.LaboratoryTests.test_invalid_recovery) ... ok
+test_invalid_safe (test_lab_authority.LaboratoryTests.test_invalid_safe) ... ok
+test_invalid_slack (test_lab_authority.LaboratoryTests.test_invalid_slack) ... ok
+test_missing_field (test_lab_authority.LaboratoryTests.test_missing_field) ... ok
+test_modified_frame (test_lab_authority.LaboratoryTests.test_modified_frame) ... ok
+test_replay (test_lab_authority.LaboratoryTests.test_replay) ... ok
+test_separate_keys_required (test_lab_authority.LaboratoryTests.test_separate_keys_required) ... ok
+test_stale (test_lab_authority.LaboratoryTests.test_stale) ... ok
+test_unavailable_owner (test_lab_authority.LaboratoryTests.test_unavailable_owner) ... ok
+test_valid (test_lab_authority.LaboratoryTests.test_valid) ... ok
+test_valid_recovery (test_lab_authority.LaboratoryTests.test_valid_recovery) ... ok
+test_wrong_nonce_type (test_lab_authority.LaboratoryTests.test_wrong_nonce_type) ... ok
+test_wrong_policy (test_lab_authority.LaboratoryTests.test_wrong_policy) ... ok
+test_bad_policies (test_policy_fail_closed.PolicyNegative.test_bad_policies) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.033s
+
+OK
+ratio_sweep.csv: PASS 605 exact rational certificates, 605 independent Python Fraction checks; historical comparisons logged.
+ratio_signed_sweep.csv: PASS 2410 exact rational certificates, 2410 independent Python Fraction checks; historical comparisons logged.
+PASS: 3015 independently certified native rational evaluations across unsigned and signed domains.
+Certification summary written: /mnt/data/cryptoshield_v04_fix/paceval_CryptoShield_Runtime_Assurance/results/certification_summary_v04.json
+BLOCKED: bitcoind/bitcoin-cli absent; zero regtest transactions executed

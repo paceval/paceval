@@ -1,0 +1,40 @@
+Original SDK: [libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])
+Policy paths: 2; mandatory W in all declared paths: 0
+Native graphs: 7; rows: 4614; batch calls: 49
+Decisions HOLD=4614 APPROVE=0 RECOVER=0
+Raw exact-ratio interval misses=4614; guarded exact checks=4614
+Original SDK: [libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])
+Policy paths: 2; mandatory W in all declared paths: 1
+Native graphs: 7; rows: 4614; batch calls: 49
+Decisions HOLD=4264 APPROVE=300 RECOVER=50
+Raw exact-ratio interval misses=4614; guarded exact checks=4614
+baseline: PASS 4614 independently rechecked state/action records; exact Fraction guard; policy paths=[('normal', 0, 'CHW'), ('recovery', 2, 'HL')] ; decisions={'HOLD': 4614, 'APPROVE': 0, 'RECOVER_REQUEST': 0}
+watchdog_required: PASS 4614 independently rechecked state/action records; exact Fraction guard; policy paths=[('normal', 0, 'CHW'), ('recovery', 2, 'HLW')] ; decisions={'HOLD': 4264, 'APPROVE': 300, 'RECOVER_REQUEST': 50}
+AUDIT PASS: original paceval data separately checked, baseline vs mandatory-W model distinguished
+Native exact integer-ratio sweep: 605 values, raw misses=92, guarded passes=605
+Independent cut-set enumeration: PASS 32 minimal set records, six policy/time combinations
+baseline {'0': {'compromise': ['CHW', 'HWS'], 'owner_outage': ['C', 'H', 'W']}, '1': {'compromise': ['CHW', 'HWS'], 'owner_outage': ['C', 'H', 'W']}, '2': {'compromise': ['HL', 'HS', 'CHW'], 'owner_outage': ['H', 'CL', 'LW']}}
+watchdog_required {'0': {'compromise': ['CHW', 'HWS'], 'owner_outage': ['C', 'H', 'W']}, '1': {'compromise': ['CHW', 'HWS'], 'owner_outage': ['C', 'H', 'W']}, '2': {'compromise': ['CHW', 'HLW', 'HWS'], 'owner_outage': ['H', 'W', 'CL']}}
+test_durable_replay (test_lab_authority.LaboratoryTests.test_durable_replay) ... ok
+test_future (test_lab_authority.LaboratoryTests.test_future) ... ok
+test_invalid_recovery (test_lab_authority.LaboratoryTests.test_invalid_recovery) ... ok
+test_invalid_safe (test_lab_authority.LaboratoryTests.test_invalid_safe) ... ok
+test_invalid_slack (test_lab_authority.LaboratoryTests.test_invalid_slack) ... ok
+test_missing_field (test_lab_authority.LaboratoryTests.test_missing_field) ... ok
+test_modified_frame (test_lab_authority.LaboratoryTests.test_modified_frame) ... ok
+test_replay (test_lab_authority.LaboratoryTests.test_replay) ... ok
+test_separate_keys_required (test_lab_authority.LaboratoryTests.test_separate_keys_required) ... ok
+test_stale (test_lab_authority.LaboratoryTests.test_stale) ... ok
+test_unavailable_owner (test_lab_authority.LaboratoryTests.test_unavailable_owner) ... ok
+test_valid (test_lab_authority.LaboratoryTests.test_valid) ... ok
+test_valid_recovery (test_lab_authority.LaboratoryTests.test_valid_recovery) ... ok
+test_wrong_nonce_type (test_lab_authority.LaboratoryTests.test_wrong_nonce_type) ... ok
+test_wrong_policy (test_lab_authority.LaboratoryTests.test_wrong_policy) ... ok
+test_bad_policies (test_policy_fail_closed.PolicyNegative.test_bad_policies) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.025s
+
+OK
+PASS independently checked all 605 exact rational intervals with Python Fraction; raw misses=92; guarded misses=0
+BLOCKED: bitcoind/bitcoin-cli absent; zero regtest transactions executed

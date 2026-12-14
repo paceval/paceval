@@ -1,0 +1,14 @@
+unsafe_now = (1-(1*(1-((tick>=0)*(1*((C+S-C*S))*(H)*(W))))*(1-((tick>=2)*(1*(H)*((L+S-L*S))*(W))))))
+
+unsafe_horizon = (1-(1*(1-(((tick+2)>=0)*(1*((C+S-C*S))*(H)*(W))))*(1-(((tick+2)>=2)*(1*(H)*((L+S-L*S))*(W))))))
+
+normal_available = (1-(1*(1-((tick>=0)*(1*(AC)*(AH)*(AW))))))
+
+recovery_available = (1-(1*(1-((tick>=2)*(1*(AH)*(AL)*(AW))))))
+
+recovery_slack = deadline-5
+
+runtime_gate = (1*(1-((1-(1*(1-(((tick+2)>=0)*(1*((C+S-C*S))*(H)*(W))))*(1-(((tick+2)>=2)*(1*(H)*((L+S-L*S))*(W))))))))*((deadline-5)>0)*auth*fresh*version*nonce*link*oracle)
+
+priority_density = value/weight
+
