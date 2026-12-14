@@ -1,0 +1,24 @@
+parameter,unit,V06_value,status,required_evidence
+E_soft,MPa,0.5;5;50;500,PUBLISHED_OVINE_CANDIDATES,paired phantom CT and measured stiffness for each specimen and healing stage
+rho_cut,mgHA/cm3,610;625;665;825,PUBLISHED_OVINE_CANDIDATES,scanner-specific calibrated mineral density and histology
+rho_modulus_slope,MPa per mgHA/cm3,10.225,UNIT_INTERPRETATION_UNCONFIRMED,author confirmation of Eq 3 and phantom units
+alpha,dimensionless,0.37051446208006467,AGGREGATE_FIT_ONLY,individual intact CT geometry and mechanical tests
+beta,dimensionless,5.482338582836152,REJECT_AS_INTRINSIC_MATERIAL_CONSTANT,independent hard callus tests and actual geometry
+selected_beta,dimensionless,1,SCENARIO_ASSUMPTION,paired CT and mechanics
+selected_gap,mm,17,SYNTHETIC_TRAINING_SELECTED,actual fracture geometry per specimen
+selected_bridge,angular fraction,0.75,SYNTHETIC_TRAINING_SELECTED,spatial tissue masks and phantom CT
+hard_density_profile,mgHA/cm3,680 to 1200,SYNTHETIC,registered calibrated CT
+soft_density,mgHA/cm3,400,SYNTHETIC,registered calibrated CT
+intact_density,mgHA/cm3,1400,SYNTHETIC,registered calibrated CT
+nu,dimensionless,0.3,LITERATURE_ASSUMPTION,transverse and axial strain measurement
+c0,mgHA/cm3,100,SYNTHETIC_TEST_ONLY,phantom calibration
+c1,mgHA/cm3/HU,0.8,SYNTHETIC_TEST_ONLY,phantom calibration
+St Sc Ss,MPa,,UNCALIBRATED,tissue specific tension compression shear and multiaxial failure tests
+fracture_energy,N/mm,,UNCALIBRATED,crack initiation and propagation tests mixed mode
+mesh_local_peak,dimensionless,,NOT_CONVERGED,mesh objective fracture mechanics and refined test geometry
+mass,scaled N s2/mm,0.001,SYNTHETIC,dynamic mass and inertia from actual specimen or limb
+modal_damping,dimensionless,0.05,SYNTHETIC,measured dynamic frequency response
+fatigue_exponent,dimensionless,4,SYNTHETIC,cyclic failure tests and S-N curves at multiple stress ratios
+fatigue_reference_cycles,cycles,1000000,SYNTHETIC,cyclic failure experiments
+load_history,N and Nmm,,REQUIRED,site specific force and moment time series and implant load sharing
+clinical_endpoint,defined protocol,,REQUIRED,paired longitudinal images and actual outcomes without altering standard care

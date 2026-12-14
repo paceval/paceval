@@ -1,0 +1,32 @@
+id,mode,anatomy,quantity,value,sd,unit,evidence,source,notes
+K01,compression,knee implant,EXTREME100 axial peak walking,3571,,N,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3 peak 2; 100 kg normalization; not concurrent with other maxima
+K02,compression,knee implant,EXTREME100 axial peak ascending stairs,4552,,N,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3 peak 2
+K03,compression,knee implant,EXTREME100 axial peak descending stairs,4776,,N,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3 peak 1
+K04,compression,knee implant,EXTREME100 axial peak single leg stance,3667,,N,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3
+K05,compression,knee implant,EXTREME100 axial peak standing up,3867,,N,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3
+K06,compression,knee implant,EXTREME100 axial peak sitting down,4033,,N,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3
+K07,compression,knee implant,EXTREME100 axial peak knee bend,3605,,N,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3
+K08,compression,knee implant,EXTREME100 axial peak jogging,5396,,N,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3
+K09,shear_x,knee implant,EXTREME100 Fx walking peak 2,292,,N,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3
+K10,shear_y,knee implant,EXTREME100 Fy stairs up peak 2,-679,,N,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3
+K11,bending_x,knee implant,EXTREME100 Mx walking peak 2,32.2,,Nm,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3
+K12,bending_y,knee implant,EXTREME100 My walking peak 3,27.3,,Nm,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3
+K13,torsion,knee implant,EXTREME100 Mz stairs down peak 1,-18.5,,Nm,in vivo normalized,https://doi.org/10.1371/journal.pone.0086035,Table 3
+M01,tension,femoral cortical tissue,ultimate longitudinal tensile stress,135,15.6,MPa,ex vivo published summary,https://pmc.ncbi.nlm.nih.gov/articles/PMC6053074/,Table 1; intact material only
+M02,compression,femoral cortical tissue,ultimate longitudinal compression stress,205,17.3,MPa,ex vivo published summary,https://pmc.ncbi.nlm.nih.gov/articles/PMC6053074/,Table 1
+M03,shear,femoral cortical tissue,ultimate longitudinal shear stress,65,4,MPa,ex vivo published summary,https://pmc.ncbi.nlm.nih.gov/articles/PMC6053074/,Table 1
+M04,material,femoral cortical tissue,elastic modulus longitudinal,18160,1880,MPa,ex vivo published summary,https://pmc.ncbi.nlm.nih.gov/articles/PMC6053074/,Table 1 model input
+M05,material,femoral cortical tissue,shear modulus,3300,400,MPa,ex vivo published summary,https://pmc.ncbi.nlm.nih.gov/articles/PMC6053074/,Table 1 model input
+T01,torsion,proximal tibia,ultimate torque,130.6,53.2,Nm,ex vivo n=11,https://pmc.ncbi.nlm.nih.gov/articles/PMC3464952/,destructive test
+T02,torsion,proximal tibia,ultimate rotation,8.3,1.5,deg,ex vivo n=11,https://pmc.ncbi.nlm.nih.gov/articles/PMC3464952/,destructive test
+B01,bending,tibial midshaft,fracture bending moment female,280,,Nm,ex vivo approximate,https://doi.org/10.4271/851728,static and dynamic tests; intact tibia
+B02,bending,tibial midshaft,fracture bending moment male,320,,Nm,ex vivo approximate,https://doi.org/10.4271/851728,static and dynamic tests; intact tibia
+I01,impact,tibial midshaft,peak force at 8.3 m/s,4889,993,N,ex vivo n=6,https://pubmed.ncbi.nlm.nih.gov/32023127/,cadaver three point dynamic bending
+I02,impact,tibial midshaft,bending moment at failure,302,107,Nm,ex vivo n=6,https://pubmed.ncbi.nlm.nih.gov/32023127/,cadaver three point dynamic bending
+I03,impact,hip implant,observed stumbling force,870,,percent BW,in vivo individual,https://pubmed.ncbi.nlm.nih.gov/8349721/,not a tibial load or universal maximum
+F01,fatigue,femoral cortical tissue,cycles to failure at half yield strain fully reversed,1000,,cycles,ex vivo published summary,https://pubmed.ncbi.nlm.nih.gov/7331784/,not a general fatigue law
+C01,bending,healing tibia external fixation,sagittal stiffness protocol threshold,15,,Nm/deg,clinical cohort n=212,https://pubmed.ncbi.nlm.nih.gov/8175839/,95 in stiffness guided group; NOT general clearance criterion
+U01,combined,shoulder implant,lifting 1.5 kg pot extended arm mean joint force,105,,percent BW,in vivo mean,https://pubmed.ncbi.nlm.nih.gov/19643418/,range 90-124.6 percent BW; not wrist load
+U02,combined,shoulder implant,lowering 1.5 kg pot extended arm mean joint force,122.9,,percent BW,in vivo mean,https://pubmed.ncbi.nlm.nih.gov/19643418/,range 105.3-153.4 percent BW
+U03,compression,distal radius cadaver,measured fracture load,990,,N,ex vivo published summary,https://pubmed.ncbi.nlm.nih.gov/25100571/,study-specific destructive setup
+U04,compression,distal radius cadaver,FE estimated fracture load,970.9,,N,model estimate published,https://pubmed.ncbi.nlm.nih.gov/25100571/,not measurement

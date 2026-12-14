@@ -1,0 +1,80 @@
+{
+  "project": "Fracture Load Stability",
+  "release": "V0.8",
+  "date": "2026-12-14",
+  "sdk_origin": "user-supplied original shared library",
+  "sdk_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "library_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "formula_sha256": "cdff561cebc4826ebe05790b330c23f8659ed82fbf764ffecb903397e302afb8",
+  "formula_characters": 113102,
+  "analytic_terms": 4200,
+  "numerical_checks": {
+    "whole": {
+      "status": "verified",
+      "method": "native_whole_expression",
+      "parts": 1,
+      "cases": 16,
+      "reference_enclosed": 16,
+      "max_scaled_numerical_difference": 5.551115123125783e-17,
+      "max_interval_span": 1.8476956076263207e-12
+    },
+    "split": {
+      "status": "verified",
+      "method": "native_split_additive_tinc_outward",
+      "parts": 8,
+      "cases": 16,
+      "reference_enclosed": 16,
+      "max_scaled_numerical_difference": 1.3877787807814457e-17,
+      "max_interval_span": 1.847758057671456e-12
+    }
+  },
+  "additional_fe_block_checks": [
+    {
+      "file": "energy_0000.txt",
+      "formula_sha256": "b59daabedb61089acc6d9662566a2334ee295f97d0ffa7415a86babd9b9d6a8c",
+      "characters": 113753,
+      "method": "native_whole_expression",
+      "inputs": 8,
+      "reference_enclosed": 8
+    },
+    {
+      "file": "energy_0010.txt",
+      "formula_sha256": "386377f5c26cf9b6b35248bf484c499b334e05218c19f55f496a149fb8643442",
+      "characters": 113298,
+      "method": "native_whole_expression",
+      "inputs": 8,
+      "reference_enclosed": 8
+    },
+    {
+      "file": "energy_0035.txt",
+      "formula_sha256": "3a89201c18b003bac98b7ad2f5e4d1ecbb79ce9ffa845785ff975d20699c0b33",
+      "characters": 115035,
+      "method": "native_whole_expression",
+      "inputs": 8,
+      "reference_enclosed": 8
+    },
+    {
+      "file": "selected_energy_0013.txt",
+      "formula_sha256": "ac5a8ddf98378d5abdf96d9dad1f03b85e581663fdbe3ee0244ce9acb46a87e9",
+      "characters": 113719,
+      "method": "native_whole_expression",
+      "inputs": 8,
+      "reference_enclosed": 8
+    }
+  ],
+  "fail_closed_cases": {
+    "sqrt(x)": {
+      "status": "rejected_as_expected",
+      "diagnostics": "paceval batch error_flag=True, error_counts={}, first_graph_diagnostics=[\"code=143, position=0, op=b'sqrt'\"]"
+    },
+    "1/(x-x)": {
+      "status": "rejected_as_expected",
+      "diagnostics": "paceval batch error_flag=True, error_counts={}, first_graph_diagnostics=[\"code=142, position=1, op=b'/'\"]"
+    },
+    "NaN input": {
+      "status": "rejected_as_expected"
+    }
+  },
+  "certification_scope": "SDK TINC intervals for finite fixed input points only; no FE solver or biological uncertainty coverage",
+  "clinical_clearance": "none"
+}

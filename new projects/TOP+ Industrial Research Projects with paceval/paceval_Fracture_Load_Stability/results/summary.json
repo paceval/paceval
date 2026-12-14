@@ -1,0 +1,557 @@
+{
+  "fits": [
+    {
+      "esc": 0.5,
+      "cut": 610,
+      "beta": 5.5539932693657725,
+      "training_fit": 0.8550000000001357
+    },
+    {
+      "esc": 5,
+      "cut": 625,
+      "beta": 5.482338582836152,
+      "training_fit": 0.8550000000003846
+    },
+    {
+      "esc": 50,
+      "cut": 665,
+      "beta": 4.823876855655454,
+      "training_fit": 0.8550000007668408
+    },
+    {
+      "esc": 500,
+      "cut": 825,
+      "beta": 1.605171492381542,
+      "training_fit": 0.8550000000002657
+    }
+  ],
+  "alpha": 0.37051446208006467,
+  "meshes": [
+    {
+      "mesh": [
+        12,
+        2,
+        12
+      ],
+      "tetra": 1728,
+      "volume_mm3": 23039.999999999996,
+      "intact": 1.266603706204031,
+      "healing": 1.0367779892622007,
+      "ratio": 0.8185496254147161,
+      "free_stiffness": [
+        1129.2916715720653,
+        740.5217840926025,
+        20878.679402877933,
+        846874.1562141669,
+        1517093.4161877672,
+        990050.0512797312
+      ],
+      "intact_free_stiffness": [
+        1203.6009782989174,
+        1203.6009782991418,
+        35083.04295044011,
+        1588192.099684956,
+        1588192.0996847467,
+        1209517.4446853176
+      ],
+      "fixed_torsion": 1.0768987389657487,
+      "equilibrium_error": 4.748067803547134e-14,
+      "patch": 4.2500725161431774e-17
+    },
+    {
+      "mesh": [
+        24,
+        3,
+        24
+      ],
+      "tetra": 10368,
+      "volume_mm3": 23852.763196648317,
+      "intact": 1.1800000000001067,
+      "healing": 0.8550000000003846,
+      "ratio": 0.724576271186701,
+      "free_stiffness": [
+        1010.9271496112605,
+        624.4981148934999,
+        18136.75221899888,
+        700049.933557193,
+        1379048.9739039582,
+        816464.8580617902
+      ],
+      "intact_free_stiffness": [
+        1131.9110122151374,
+        1131.9110122159168,
+        36038.77153580557,
+        1499786.9015568849,
+        1499786.9015562842,
+        1126816.9970907208
+      ],
+      "fixed_torsion": 0.9149902300750863,
+      "equilibrium_error": 2.0336367835736935e-13,
+      "patch": 8.413408858487514e-17
+    },
+    {
+      "mesh": [
+        36,
+        4,
+        36
+      ],
+      "tetra": 31104,
+      "volume_mm3": 24005.124080676447,
+      "intact": 1.1625365328123265,
+      "healing": 0.7987446951195689,
+      "ratio": 0.6870706189226604,
+      "free_stiffness": [
+        972.4379208427014,
+        585.9052129567707,
+        17110.134081841028,
+        652092.8892997097,
+        1336418.0966371591,
+        762744.9989802496
+      ],
+      "intact_free_stiffness": [
+        1109.7857815610555,
+        1109.7857815608281,
+        36184.31452616311,
+        1474641.3091568728,
+        1474641.30915711,
+        1110140.6143319707
+      ],
+      "fixed_torsion": 0.8673849992816751,
+      "equilibrium_error": 3.255296646200655e-13,
+      "patch": 1.1188966420050406e-16
+    }
+  ],
+  "calibration_mesh": [
+    24,
+    3,
+    24
+  ],
+  "target_train": 0.855,
+  "external_test_mean": 0.845,
+  "external_test_sd": 0.264,
+  "test_mean_difference": -0.04625530488043106,
+  "energy_error": 3.4763877776581e-13,
+  "material_error": 0.0,
+  "hypothetical_failure_initiation": [
+    {
+      "case": "Zug",
+      "reference_load_N_Nmm": [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "max_index": 0.43865288797446994,
+      "onset_multiplier": 1.5098698171849707,
+      "onset_if_strength_halved": 0.7549349085924854,
+      "onset_if_strength_doubled": 3.0197396343699414,
+      "peak_element": 14779
+    },
+    {
+      "case": "Druck",
+      "reference_load_N_Nmm": [
+        0,
+        0,
+        -100,
+        0,
+        0,
+        0
+      ],
+      "max_index": 0.23668995340555693,
+      "onset_multiplier": 2.055465008567961,
+      "onset_if_strength_halved": 1.0277325042839804,
+      "onset_if_strength_doubled": 4.110930017135922,
+      "peak_element": 14812
+    },
+    {
+      "case": "Scherung x",
+      "reference_load_N_Nmm": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_index": 1.7020411720693456,
+      "onset_multiplier": 0.7665049596837741,
+      "onset_if_strength_halved": 0.38325247984188704,
+      "onset_if_strength_doubled": 1.5330099193675482,
+      "peak_element": 15210
+    },
+    {
+      "case": "Scherung y",
+      "reference_load_N_Nmm": [
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_index": 14.275836793618554,
+      "onset_multiplier": 0.26466664542243895,
+      "onset_if_strength_halved": 0.13233332271121948,
+      "onset_if_strength_doubled": 0.5293332908448779,
+      "peak_element": 14779
+    },
+    {
+      "case": "Biegung x",
+      "reference_load_N_Nmm": [
+        0,
+        0,
+        0,
+        1000,
+        0,
+        0
+      ],
+      "max_index": 0.5593823081498892,
+      "onset_multiplier": 1.3370438068205814,
+      "onset_if_strength_halved": 0.6685219034102907,
+      "onset_if_strength_doubled": 2.674087613641163,
+      "peak_element": 14812
+    },
+    {
+      "case": "Biegung y",
+      "reference_load_N_Nmm": [
+        0,
+        0,
+        0,
+        0,
+        1000,
+        0
+      ],
+      "max_index": 0.12287667276006031,
+      "onset_multiplier": 2.8527602762402173,
+      "onset_if_strength_halved": 1.4263801381201087,
+      "onset_if_strength_doubled": 5.705520552480435,
+      "peak_element": 15210
+    },
+    {
+      "case": "Torsion",
+      "reference_load_N_Nmm": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1000
+      ],
+      "max_index": 0.3153939359859684,
+      "onset_multiplier": 1.780628542131077,
+      "onset_if_strength_halved": 0.8903142710655385,
+      "onset_if_strength_doubled": 3.561257084262154,
+      "peak_element": 741
+    },
+    {
+      "case": "Kombiniert",
+      "reference_load_N_Nmm": [
+        30,
+        30,
+        -100,
+        1000,
+        500,
+        1000
+      ],
+      "max_index": 1.1710171113800671,
+      "onset_multiplier": 0.9240987427839299,
+      "onset_if_strength_halved": 0.46204937139196495,
+      "onset_if_strength_doubled": 1.8481974855678598,
+      "peak_element": 771
+    }
+  ],
+  "tinc": {
+    "values": [
+      [
+        20769.89659906928
+      ],
+      [
+        5303.914524676125
+      ]
+    ],
+    "lo": [
+      [
+        20769.896599068503
+      ],
+      [
+        5303.914524676007
+      ]
+    ],
+    "hi": [
+      [
+        20769.896599070064
+      ],
+      [
+        5303.9145246762455
+      ]
+    ],
+    "contains": true
+  },
+  "sweep": [
+    {
+      "alpha_factor": 0.9,
+      "beta_factor": 0.9,
+      "soft_factor": 0.9,
+      "vtr": 0.7543691882174479
+    },
+    {
+      "alpha_factor": 0.9,
+      "beta_factor": 0.9,
+      "soft_factor": 1,
+      "vtr": 0.7546049909740211
+    },
+    {
+      "alpha_factor": 0.9,
+      "beta_factor": 0.9,
+      "soft_factor": 1.1,
+      "vtr": 0.7548405266801995
+    },
+    {
+      "alpha_factor": 0.9,
+      "beta_factor": 1,
+      "soft_factor": 0.9,
+      "vtr": 0.7695000000003428
+    },
+    {
+      "alpha_factor": 0.9,
+      "beta_factor": 1,
+      "soft_factor": 1,
+      "vtr": 0.7697259951697438
+    },
+    {
+      "alpha_factor": 0.9,
+      "beta_factor": 1,
+      "soft_factor": 1.1,
+      "vtr": 0.7699517384449417
+    },
+    {
+      "alpha_factor": 0.9,
+      "beta_factor": 1.1,
+      "soft_factor": 0.9,
+      "vtr": 0.7827575368409851
+    },
+    {
+      "alpha_factor": 0.9,
+      "beta_factor": 1.1,
+      "soft_factor": 1,
+      "vtr": 0.7829750544820684
+    },
+    {
+      "alpha_factor": 0.9,
+      "beta_factor": 1.1,
+      "soft_factor": 1.1,
+      "vtr": 0.7831923330283911
+    },
+    {
+      "alpha_factor": 1,
+      "beta_factor": 0.9,
+      "soft_factor": 0.9,
+      "vtr": 0.8379519299909687
+    },
+    {
+      "alpha_factor": 1,
+      "beta_factor": 0.9,
+      "soft_factor": 1,
+      "vtr": 0.8381879869082549
+    },
+    {
+      "alpha_factor": 1,
+      "beta_factor": 0.9,
+      "soft_factor": 1.1,
+      "vtr": 0.8384238030266032
+    },
+    {
+      "alpha_factor": 1,
+      "beta_factor": 1,
+      "soft_factor": 0.9,
+      "vtr": 0.8547737651015687
+    },
+    {
+      "alpha_factor": 1,
+      "beta_factor": 1,
+      "soft_factor": 1,
+      "vtr": 0.8550000000003846
+    },
+    {
+      "alpha_factor": 1,
+      "beta_factor": 1,
+      "soft_factor": 1.1,
+      "vtr": 0.8552260077730787
+    },
+    {
+      "alpha_factor": 1,
+      "beta_factor": 1.1,
+      "soft_factor": 0.9,
+      "vtr": 0.8695128513061626
+    },
+    {
+      "alpha_factor": 1,
+      "beta_factor": 1.1,
+      "soft_factor": 1,
+      "vtr": 0.8697305964899967
+    },
+    {
+      "alpha_factor": 1,
+      "beta_factor": 1.1,
+      "soft_factor": 1.1,
+      "vtr": 0.8699481260938493
+    },
+    {
+      "alpha_factor": 1.1,
+      "beta_factor": 0.9,
+      "soft_factor": 0.9,
+      "vtr": 0.9215344744325897
+    },
+    {
+      "alpha_factor": 1.1,
+      "beta_factor": 0.9,
+      "soft_factor": 1,
+      "vtr": 0.9217707396390152
+    },
+    {
+      "alpha_factor": 1.1,
+      "beta_factor": 0.9,
+      "soft_factor": 1.1,
+      "vtr": 0.9220067855990528
+    },
+    {
+      "alpha_factor": 1.1,
+      "beta_factor": 1,
+      "soft_factor": 0.9,
+      "vtr": 0.9400473440800244
+    },
+    {
+      "alpha_factor": 1.1,
+      "beta_factor": 1,
+      "soft_factor": 1,
+      "vtr": 0.9402737754364476
+    },
+    {
+      "alpha_factor": 1.1,
+      "beta_factor": 1,
+      "soft_factor": 1.1,
+      "vtr": 0.9405000000003663
+    },
+    {
+      "alpha_factor": 1.1,
+      "beta_factor": 1.1,
+      "soft_factor": 0.9,
+      "vtr": 0.9562679891139694
+    },
+    {
+      "alpha_factor": 1.1,
+      "beta_factor": 1.1,
+      "soft_factor": 1,
+      "vtr": 0.9564859207645103
+    },
+    {
+      "alpha_factor": 1.1,
+      "beta_factor": 1.1,
+      "soft_factor": 1.1,
+      "vtr": 0.9567036561389324
+    }
+  ],
+  "sweep_range": [
+    0.7543691882174479,
+    0.9567036561389324
+  ],
+  "sdk": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "engine_stats": [
+    {
+      "action": "create",
+      "graphs": 156,
+      "chars": 17783225,
+      "tinc": false
+    },
+    {
+      "action": "batch",
+      "graphs": 156,
+      "rows": 64,
+      "evaluations": 9984
+    },
+    {
+      "action": "create",
+      "graphs": 1,
+      "chars": 51,
+      "tinc": false
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 31104,
+      "evaluations": 31104
+    },
+    {
+      "action": "create",
+      "graphs": 1,
+      "chars": 168,
+      "tinc": false
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 31104,
+      "evaluations": 31104
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 31104,
+      "evaluations": 31104
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 31104,
+      "evaluations": 31104
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 31104,
+      "evaluations": 31104
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 31104,
+      "evaluations": 31104
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 31104,
+      "evaluations": 31104
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 31104,
+      "evaluations": 31104
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 31104,
+      "evaluations": 31104
+    },
+    {
+      "action": "create",
+      "graphs": 1,
+      "chars": 21,
+      "tinc": true
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 2,
+      "evaluations": 2
+    }
+  ],
+  "graphs": 159,
+  "characters": 17783465,
+  "evaluations": 289922,
+  "limits": "synthetic annular geometry; aggregate fit only; hypothetical density and strengths, no patient data, no actual ultimate load; old V05 dynamic/damage not recalibrated; no implant; no biological or clinical prediction"
+}

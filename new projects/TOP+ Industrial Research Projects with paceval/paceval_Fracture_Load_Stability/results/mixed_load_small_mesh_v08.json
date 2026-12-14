@@ -1,0 +1,181 @@
+{
+  "release": "V0.8",
+  "experiment": "NEW_RUN_SMALL_SYNTHETIC_FE_PLUS_AUTHENTIC_PACEVAL",
+  "clinical_status": "not for patient decisions",
+  "mechanical_model": "linear isotropic FE, idealized annular tube",
+  "mesh_tetrahedra": 1728,
+  "mechanical_residual": 4.0512019972195826e-14,
+  "alpha_from_archived_group_fit": 0.37051446208006467,
+  "test_material": {
+    "Esoft_MPa": 5,
+    "cutoff_mgHA_cm3": 625,
+    "beta": 1
+  },
+  "reduced_stiffness_Kred": [
+    [
+      2981.4208877307997,
+      1.8802631608804603,
+      -16.764950029141716,
+      1037.3931769943015,
+      -88646.78610944786,
+      -13638.49594738677
+    ],
+    [
+      1.8802631608804603,
+      3024.6740470624563,
+      -70.17398444151965,
+      90447.0918553425,
+      1465.004764166597,
+      170.40544521503148
+    ],
+    [
+      -16.764950029141716,
+      -70.17398444151965,
+      20444.925200229198,
+      78422.63716946368,
+      224.41876858459264,
+      -2833.1364917432993
+    ],
+    [
+      1037.3931769943015,
+      90447.0918553425,
+      78422.63716946368,
+      3557580.4062258885,
+      15585.568407128481,
+      13687.91355671925
+    ],
+    [
+      -88646.78610944786,
+      1465.004764166597,
+      224.41876858459264,
+      15585.568407128481,
+      3730784.230483977,
+      417569.8567861431
+    ],
+    [
+      -13638.49594738677,
+      170.40544521503148,
+      -2833.1364917432993,
+      13687.91355671925,
+      417569.8567861431,
+      696988.7843605956
+    ]
+  ],
+  "full_compliance_C": [
+    [
+      0.0011724277294073288,
+      1.761501380547675e-05,
+      5.727647731582235e-06,
+      -1.060658550390421e-06,
+      2.7100083771409014e-05,
+      6.745756256609517e-06
+    ],
+    [
+      1.7615013805475677e-05,
+      0.002013848903851537,
+      0.00022246680731980806,
+      -5.6115128430080604e-05,
+      -3.8505666958671275e-07,
+      2.0893268637696567e-06
+    ],
+    [
+      5.727647731582108e-06,
+      0.00022246680731980814,
+      7.806026763117424e-05,
+      -7.380397741231641e-06,
+      1.787773179724378e-08,
+      5.092182114881499e-07
+    ],
+    [
+      -1.0606585503903914e-06,
+      -5.611512843008061e-05,
+      -7.3803977412316405e-06,
+      1.871038161361632e-06,
+      -2.4454529040258138e-09,
+      -7.231479241557773e-08
+    ],
+    [
+      2.7100083771409007e-05,
+      -3.8505666958671296e-07,
+      1.787773179724396e-08,
+      -2.4454529040257993e-09,
+      9.140370460088174e-07,
+      -1.710242262269207e-08
+    ],
+    [
+      6.745756256609491e-06,
+      2.089326863769904e-06,
+      5.092182114881772e-07,
+      -7.231479241558461e-08,
+      -1.7102422622692796e-08,
+      1.579967914682563e-06
+    ]
+  ],
+  "mixed_test_load_N_Nmm": [
+    120.0,
+    -60.0,
+    80.0,
+    900.0,
+    -600.0,
+    500.0
+  ],
+  "generalized_displacement": [
+    0.12625087368918536,
+    -0.15014770614228617,
+    -0.012814344801347445,
+    0.004298441081219554,
+    0.002717369324757804,
+    0.0014600306936268699
+  ],
+  "mixed_load_energy_Nmm_from_compliance": 13.051005176093986,
+  "mixed_load_energy_Nmm_from_stiffness": 13.051005176093994,
+  "diagonal_only_energy_Nmm": 13.43599364805366,
+  "cross_term_energy_Nmm": -0.3849884719596748,
+  "formulas": [
+    {
+      "file": "mixed_load_synthetic_condensed_energy.txt",
+      "sha256": "f7e1c3959c2114fffaaeb969f217bfddedb74ef2d593c871f4ade5d04325f09a",
+      "characters": 609,
+      "variables": [
+        "ux",
+        "uy",
+        "uz",
+        "rx",
+        "ry",
+        "rz"
+      ],
+      "tinc_verified": true
+    },
+    {
+      "file": "mixed_load_synthetic_compliance_energy.txt",
+      "sha256": "2eae0c1aeb70179c496d3659ac904e8d71626b3adaf11f9ba245389b596e010d",
+      "characters": 697,
+      "variables": [
+        "Fx",
+        "Fy",
+        "Fz",
+        "Mx",
+        "My",
+        "Mz"
+      ],
+      "tinc_verified": true
+    }
+  ],
+  "sdk_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "library_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "native_verified": {
+    "displacement_energy": {
+      "mode": "native_whole_expression",
+      "reference_points": 8,
+      "reference_enclosed": 8,
+      "max_scaled_numerical_difference": 1.1838429124829e-15
+    },
+    "force_compliance_energy": {
+      "mode": "native_whole_expression",
+      "reference_points": 8,
+      "reference_enclosed": 8,
+      "max_scaled_numerical_difference": 4.837607966237222e-16
+    }
+  },
+  "limits": "Single small synthetic geometry. No matched A/B off-diagonal compliance, no physical density-scale validation, no failure prediction."
+}

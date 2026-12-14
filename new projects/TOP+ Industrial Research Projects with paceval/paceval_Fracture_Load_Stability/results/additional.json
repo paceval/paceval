@@ -1,0 +1,256 @@
+{
+  "equal_torsion_cases": [
+    {
+      "gap": 3,
+      "bridge": 0.5,
+      "Esc": 5,
+      "threshold": 625,
+      "beta": 1.7539377741609712,
+      "VTR": 0.8550000000000759,
+      "stiffness": [
+        952.5266222194983,
+        602.026448949033,
+        17116.495569892948,
+        661759.8490205909,
+        1249636.7520958842,
+        816464.8580614956
+      ]
+    },
+    {
+      "gap": 17,
+      "bridge": 0.75,
+      "Esc": 500,
+      "threshold": 825,
+      "beta": 0.9706280156556543,
+      "VTR": 0.8549999999873401,
+      "stiffness": [
+        865.2775455286713,
+        862.8155751236857,
+        24169.86545948163,
+        1111244.3136310943,
+        1109730.53218183,
+        816464.8580493337
+      ]
+    }
+  ],
+  "energy_error": 1.1161629648134794e-13,
+  "energy_characters": 5846075,
+  "tinc": {
+    "characters": 113102,
+    "point_intervals": true,
+    "host_in_intervals": 8,
+    "count": 8,
+    "max_width": 5.870859354217828e-13
+  },
+  "ct_test": {
+    "synthetic": true,
+    "interpolation_max_error": 3.410605131648481e-13,
+    "calibration_max_error": 3.410605131648481e-13
+  },
+  "principal_onset_cases": [
+    {
+      "case": "Zug",
+      "reference_load": [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "max_index": 0.7569283287223597,
+      "onset_factor": 1.1494037780183357,
+      "rotation_principal_stress_max_error": 4.440892098500626e-16
+    },
+    {
+      "case": "Druck",
+      "reference_load": [
+        0,
+        0,
+        -100,
+        0,
+        0,
+        0
+      ],
+      "max_index": 0.3054697742206416,
+      "onset_factor": 1.8093220588493266,
+      "rotation_principal_stress_max_error": 4.440892098500626e-16
+    },
+    {
+      "case": "Scherung x",
+      "reference_load": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_index": 14.047016721229262,
+      "onset_factor": 0.26681359242634206,
+      "rotation_principal_stress_max_error": 4.440892098500626e-15
+    },
+    {
+      "case": "Scherung y",
+      "reference_load": [
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_index": 33.60407787891333,
+      "onset_factor": 0.17250592202429002,
+      "rotation_principal_stress_max_error": 3.552713678800501e-15
+    },
+    {
+      "case": "Biegung x",
+      "reference_load": [
+        0,
+        0,
+        0,
+        1000,
+        0,
+        0
+      ],
+      "max_index": 0.8849586611475231,
+      "onset_factor": 1.0630128341619105,
+      "rotation_principal_stress_max_error": 8.881784197001252e-16
+    },
+    {
+      "case": "Biegung y",
+      "reference_load": [
+        0,
+        0,
+        0,
+        0,
+        1000,
+        0
+      ],
+      "max_index": 0.9048623234780167,
+      "onset_factor": 1.0512566286769824,
+      "rotation_principal_stress_max_error": 8.881784197001252e-16
+    },
+    {
+      "case": "Torsion",
+      "reference_load": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1000
+      ],
+      "max_index": 2.0556518854606685,
+      "onset_factor": 0.6974694898293002,
+      "rotation_principal_stress_max_error": 8.881784197001252e-16
+    },
+    {
+      "case": "Kombiniert",
+      "reference_load": [
+        30,
+        30,
+        -100,
+        1000,
+        500,
+        1000
+      ],
+      "max_index": 6.847896306953071,
+      "onset_factor": 0.3821390435255941,
+      "rotation_principal_stress_max_error": 2.6645352591003757e-15
+    }
+  ],
+  "engine_stats": [
+    {
+      "action": "create",
+      "graphs": 52,
+      "chars": 5846075,
+      "tinc": false
+    },
+    {
+      "action": "batch",
+      "graphs": 52,
+      "rows": 64,
+      "evaluations": 3328
+    },
+    {
+      "action": "create",
+      "graphs": 1,
+      "chars": 113102,
+      "tinc": true
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 8,
+      "evaluations": 8
+    },
+    {
+      "action": "create",
+      "graphs": 1,
+      "chars": 8,
+      "tinc": false
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 10368,
+      "evaluations": 10368
+    },
+    {
+      "action": "create",
+      "graphs": 1,
+      "chars": 162,
+      "tinc": false
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 10368,
+      "evaluations": 10368
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 10368,
+      "evaluations": 10368
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 10368,
+      "evaluations": 10368
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 10368,
+      "evaluations": 10368
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 10368,
+      "evaluations": 10368
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 10368,
+      "evaluations": 10368
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 10368,
+      "evaluations": 10368
+    },
+    {
+      "action": "batch",
+      "graphs": 1,
+      "rows": 10368,
+      "evaluations": 10368
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "project": "Fracture Load Stability - Research Extension V0.7",
+  "release_date": "2026-12-14",
+  "evidence": [
+    "RUN-ARCHIVED original V0.6 six stiffness values",
+    "RUN-RELEASE native-independent arithmetic for ratios and one-axis energy"
+  ],
+  "label": "nonclinical research only; NOT failure or safe load",
+  "original_model_cases": [
+    {
+      "gap": 3,
+      "bridge": 0.5,
+      "Esc": 5,
+      "threshold": 625,
+      "beta": 1.7539377741609712,
+      "VTR": 0.8550000000000759,
+      "stiffness": [
+        952.5266222194983,
+        602.026448949033,
+        17116.495569892948,
+        661759.8490205909,
+        1249636.7520958842,
+        816464.8580614956
+      ]
+    },
+    {
+      "gap": 17,
+      "bridge": 0.75,
+      "Esc": 500,
+      "threshold": 825,
+      "beta": 0.9706280156556543,
+      "VTR": 0.8549999999873401,
+      "stiffness": [
+        865.2775455286713,
+        862.8155751236857,
+        24169.86545948163,
+        1111244.3136310943,
+        1109730.53218183,
+        816464.8580493337
+      ]
+    }
+  ],
+  "mode_names": [
+    "shear_x",
+    "shear_y",
+    "axial_z",
+    "bending_x",
+    "bending_y",
+    "torsion_z"
+  ],
+  "mode_units": [
+    "N/mm",
+    "N/mm",
+    "N/mm",
+    "Nmm/rad",
+    "Nmm/rad",
+    "Nmm/rad"
+  ],
+  "single_axis_loads": [
+    100.0,
+    100.0,
+    100.0,
+    1000.0,
+    1000.0,
+    1000.0
+  ],
+  "load_units": [
+    "N",
+    "N",
+    "N",
+    "Nmm",
+    "Nmm",
+    "Nmm"
+  ],
+  "six_ratios_B_to_A": [
+    0.9084024796204369,
+    1.4331854964676658,
+    1.4120802567784496,
+    1.6792259537591219,
+    0.8880424894038973,
+    0.9999999999851041
+  ],
+  "relative_change_percent": [
+    -9.159752037956315,
+    43.31854964676658,
+    41.20802567784496,
+    67.92259537591218,
+    -11.19575105961027,
+    -1.4895862321395725e-09
+  ],
+  "single_axis_energy_A_Nmm": [
+    5.249197117818519,
+    8.305282946834941,
+    0.2921158703066969,
+    0.7555611008132382,
+    0.4001162731180902,
+    0.6123962287698859
+  ],
+  "single_axis_energy_B_Nmm": [
+    5.77849272275415,
+    5.79498115722267,
+    0.20686916972632727,
+    0.44994605944592275,
+    0.4505598300669939,
+    0.6123962287790079
+  ],
+  "torsion_VTR_abs_difference": -1.273581240468502e-11,
+  "non_torsion_dimensionless_spread": 0.9163690842423051,
+  "note": "k_j = 1/C_jj; energies 0.5*F_j^2*C_jj are valid separately for single nonzero axis with remaining reaction loads zero. Do not add these to obtain true simultaneous mixed-load energy without C off-diagonal terms.",
+  "sdk": {
+    "status": "run_verified",
+    "sdk_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+    "library_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+    "graphs": 20,
+    "graph_point_evaluations": 20,
+    "tinc_graphs": 20,
+    "tinc_reference_enclosed": 20,
+    "max_scaled_difference": 0.0
+  }
+}

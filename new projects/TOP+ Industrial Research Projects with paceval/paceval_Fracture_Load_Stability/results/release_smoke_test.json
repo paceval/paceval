@@ -1,0 +1,9 @@
+{
+  "sdk": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "characters": 113102,
+  "terms": 4200,
+  "points": 8,
+  "max_scaled_error": 5.551115123125783e-17,
+  "reference_in_tinc": 8,
+  "max_interval_width": 3.229083667122268e-13
+}
