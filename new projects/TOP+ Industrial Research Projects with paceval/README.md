@@ -1,12 +1,12 @@
 # paceval. | Industrial Research Portfolio
 
-**TOP 100+ research demonstrators across 15 industrial and scientific application clusters.**
+**104 research demonstrators across 15 industrial and scientific application clusters.**
 
 This directory is a technical catalogue of research applications built around the [paceval. Mathematical Engine](https://paceval.com/). The projects illustrate how explicit mathematical expressions can be prepared as reusable computation objects and evaluated repeatedly within industrial workflows, scientific computing, AI tools, simulation pipelines and decision-support systems.
 
-Each of the 100+ projects has an English README, a main scientific whitepaper in PDF form and at least one C++ source file. The examples range from synthetic feasibility studies to projects reporting execution evidence and independent numerical checks. 
+Each of the **104 projects** has an English README and a main scientific whitepaper in PDF form. Source implementations use **C++ and/or Python**, with the original paceval Mathematical Engine where documented. The examples range from synthetic feasibility studies to projects reporting execution evidence and independent numerical checks. 
 
-**Portfolio inventory (15 November 2026):** 100+ distinct project directories, project READMEs, main English research PDFs comprising **1,223 pages**, and C++ source programs. 
+**Portfolio inventory (15 December 2026): 104 distinct research directories, 104 English project READMEs and 104 main English research PDFs.** The previous catalogue's 1,223-page total has not been recalculated for this release. Source languages and execution evidence vary by project. 
 
 ## How paceval is used
 
@@ -38,7 +38,7 @@ For engine details, see the [official paceval API](https://paceval.com/api/), [d
 
 | Cluster | Projects | Main research focus |
 |---|---:|---|
-| [1. AI agents, mathematical tools and MCP integration](#cluster-1) | 10 | Explicit mathematical tools, agent contracts, reusable computations, versioned formulas and controlled tool execution. |
+| [1. AI agents, mathematical tools and MCP integration](#cluster-1) | 11 | Explicit mathematical tools, epistemic controls, agent contracts, reusable computations, versioned enterprise policies and controlled tool execution. |
 | [2. Edge AI, neural expression execution and monitoring](#cluster-2) | 6 | Mathematical inference expressions, sensor analytics, anomaly scoring and edge deployment. |
 | [3. Manufacturing, production quality and operations](#cluster-3) | 10 | Mathematical decision support for machining, scheduling, quality, inventory and production workflows. |
 | [4. Industrial mathematics, calibration and metrology](#cluster-4) | 4 | Numerical kernels, covariance, calibration, sensitivities, uncertainty and tolerance assessment. |
@@ -49,22 +49,30 @@ For engine details, see the [official paceval API](https://paceval.com/api/), [d
 | [9. Power grids, electrification and storage](#cluster-9) | 6 | Network and microgrid constraints, electrical machine maps, converter losses and asset temperatures. |
 | [10. Energy, environmental engineering and meteorological risks](#cluster-10) | 8 | Energy infrastructure and environmental process screening, including forecasts and protective decisions. |
 | [11. Industrial control, stability and functional safety](#cluster-11) | 3 | Explicit control objectives, Lyapunov candidate screening and safety instrumented function reliability. |
-| [12. Financial services, insurance and quantitative risk](#cluster-12) | 9 | Risk, valuation, pricing and balance-sheet scenario mathematics. |
+| [12. Financial services, insurance and quantitative risk](#cluster-12) | 10 | Risk, valuation, pricing, balance-sheet scenarios and digital-asset custody policy assurance. |
 | [13. Space engineering, astrodynamics and astronomical catalog research](#cluster-13) | 7 | Spacecraft hardware envelopes, orbital models and reproducible astronomical calculations. |
 | [14. Fundamental physics and mathematical exploration](#cluster-14) | 5 | Exploratory scientific equations, numerical surfaces and explicitly scoped physical computations. |
-| [15. Biomedical engineering, pharmaceutical and biomanufacturing processes](#cluster-15) | 6 | Physiological features, pharmacokinetics, bioreactors, pharmaceutical unit operations and microfluidics. |
-| **Total** | **101** | **Unique projects, each assigned to one primary cluster.** |
+| [15. Biomedical engineering, pharmaceutical and biomanufacturing processes](#cluster-15) | 7 | Biomechanical fracture-healing models, physiological features, pharmacokinetics, bioreactors, pharmaceutical processes and microfluidics. |
+| **Total** | **104** | **Unique projects, each assigned to one primary cluster.** |
+
+### Added in December 2026
+
+The newly indexed projects extend the catalogue to **enterprise AI decision governance**, **digital-asset authorization assurance** and **computational fracture biomechanics**. Each includes its own scope, limitations, methods and execution evidence. They are listed in their primary cluster below:
+
+- [PECE / SAP Joule Enterprise](paceval_PECE_SAP_Joule_Enterprise/README.md) — a versioned, mathematically auditable *read-only procurement shadow study* (cluster 1).
+- [CryptoShield Runtime Assurance](paceval_CryptoShield_Runtime_Assurance/README.md) — model-level custody and recovery-path control mathematics, without real on-chain enforcement (cluster 12).
+- [Fracture Load Stability](paceval_Fracture_Load_Stability/README.md) — synthetic multiaxial callus mechanics and actual paceval-graph validation, without clinical load-release claims (cluster 15).
 
 ## All research projects
 
-The project title links to its local README. Adjacent links lead directly to its main English whitepaper and primary C++ source. 
+The project title links to its local README. Adjacent links lead directly to its main English whitepaper and a representative implementation source file (**C++ or Python**, as appropriate). 
 
 <a id="cluster-1"></a>
-### 1. AI agents, mathematical tools and MCP integration (10)
+### 1. AI agents, mathematical tools and MCP integration (11)
 
-Explicit mathematical tools, agent contracts, reusable computations, versioned formulas and controlled tool execution.
+Explicit mathematical tools, epistemic controls, agent contracts, reusable computations, versioned formulas and controlled tool execution.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Agent Constraint Verification](paceval_Agent_Constraint_Verification_Research/README.md) | Execute versioned mathematical guards on proposed industrial setpoints. | [PDF](paceval_Agent_Constraint_Verification_Research/paceval_Agent_Constraint_Verification_Whitepaper_EN.pdf) | [C++](paceval_Agent_Constraint_Verification_Research/src/agent_constraints.cpp) |
 | [Agent Financial Arithmetic](paceval_Agent_Financial_Arithmetic/README.md) | Serve controlled, versioned financial computations to structured agent requests. | [PDF](paceval_Agent_Financial_Arithmetic/paceval_Agent_Financial_Arithmetic_Whitepaper_EN.pdf) | [C++](paceval_Agent_Financial_Arithmetic/src/financial_agent.cpp) |
@@ -75,6 +83,7 @@ Explicit mathematical tools, agent contracts, reusable computations, versioned f
 | [Large Quantitative Model Tools](paceval_Large_Quantitative_Model_Tools_Research/README.md) | Provide reusable quantitative formula tools for higher-level assistants. | [PDF](paceval_Large_Quantitative_Model_Tools_Research/paceval_Large_Quantitative_Model_Tools_Whitepaper_EN.pdf) | [C++](paceval_Large_Quantitative_Model_Tools_Research/src/quantitative_tools.cpp) |
 | [LLM Generated Mathematics](paceval_LLM_Generated_Mathematics/README.md) | Validate and evaluate generated mathematical expressions under explicit model contracts. | [PDF](paceval_LLM_Generated_Mathematics/paceval_LLM_Math_Expressions_Whitepaper_EN.pdf) | [C++](paceval_LLM_Generated_Mathematics/src/llm_math.cpp) |
 | [Low Code Automation](paceval_Low_Code_Automation/README.md) | Reuse approved mathematical models in an automation-style integration workflow. | [PDF](paceval_Low_Code_Automation/paceval_Low_Code_Automation_Whitepaper_EN.pdf) | [C++](paceval_Low_Code_Automation/src/lowcode_math.cpp) |
+| [PECE / SAP Joule Enterprise](paceval_PECE_SAP_Joule_Enterprise/README.md) | Evaluates versioned mathematical procurement policies with evidence gating, exact quantity repair and independently replayable review dossiers in a **synthetic, read-only shadow study**, not a connected SAP tenant. | [PDF](paceval_PECE_SAP_Joule_Enterprise/paceval_PECE_SAP_Joule_Enterprise_Whitepaper_EN.pdf) | [Python core](paceval_PECE_SAP_Joule_Enterprise/src/pece/text_policy.py) · [C++ demo](paceval_PECE_SAP_Joule_Enterprise/src/cpp/pece_demo.cpp) |
 | [Technical AI Agents](paceval_Technical_AI_Agents/README.md) | Engineering formulas exposed through a typed, unit-checked tool boundary. | [PDF](paceval_Technical_AI_Agents/paceval_Technical_AI_Agents_Whitepaper_EN.pdf) | [C++](paceval_Technical_AI_Agents/src/technical_agent.cpp) |
 
 <a id="cluster-2"></a>
@@ -82,7 +91,7 @@ Explicit mathematical tools, agent contracts, reusable computations, versioned f
 
 Mathematical inference expressions, sensor analytics, anomaly scoring and edge deployment.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Edge AI Postprocessing](paceval_Edge_AI_Postprocessing/README.md) | Apply deterministic mathematical scoring to precomputed AI outputs. | [PDF](paceval_Edge_AI_Postprocessing/paceval_Edge_AI_Postprocessing_Whitepaper_EN.pdf) | [C++](paceval_Edge_AI_Postprocessing/src/edge_ai.cpp) |
 | [Explainable Anomaly Detection](paceval_Explainable_Anomaly_Detection/README.md) | Evaluate versioned anomaly-scoring formulas on synthetic sensor streams. | [PDF](paceval_Explainable_Anomaly_Detection/paceval_Explainable_Anomaly_Detection_Whitepaper_EN.pdf) | [C++](paceval_Explainable_Anomaly_Detection/src/anomaly_detection.cpp) |
@@ -96,7 +105,7 @@ Mathematical inference expressions, sensor analytics, anomaly scoring and edge d
 
 Mathematical decision support for machining, scheduling, quality, inventory and production workflows.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Agent-Controlled Production Planning Scores](paceval_Agent_Controlled_Production_Planning_Scores/README.md) | Uses persistent scheduling scores and constraint margins for a synthetic job-shop problem. A host scheduler handles combinatorial selection and controlled policy requests. | [PDF](paceval_Agent_Controlled_Production_Planning_Scores/paceval_Agent_Controlled_Production_Planning_Scores_Whitepaper_EN.pdf) | [C++](paceval_Agent_Controlled_Production_Planning_Scores/src/production_planning.cpp) |
 | [Auction Bid Formulas](paceval_Auction_Bid_Formulas_Research/README.md) | Evaluate versioned mathematical supplier-bid formulas. | [PDF](paceval_Auction_Bid_Formulas_Research/paceval_Auction_Bid_Formulas_Whitepaper_EN.pdf) | [C++](paceval_Auction_Bid_Formulas_Research/src/auction_bids.cpp) |
@@ -114,7 +123,7 @@ Mathematical decision support for machining, scheduling, quality, inventory and 
 
 Numerical kernels, covariance, calibration, sensitivities, uncertainty and tolerance assessment.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Industrial Matrix Sensor Fusion](paceval_Industrial_Matrix_Sensor_Fusion/README.md) | Executes synthetic SPD matrix factorization, inversion and multichannel sensor-fusion quality scores. | [PDF](paceval_Industrial_Matrix_Sensor_Fusion/paceval_Industrial_Matrix_Sensor_Fusion_Whitepaper_EN.pdf) | [C++](paceval_Industrial_Matrix_Sensor_Fusion/src/matrix_sensor_fusion.cpp) |
 | [Industrial Piecewise Calibration](paceval_Industrial_Piecewise_Calibration/README.md) | Executes versioned piecewise calibration expressions, correction terms, derivatives and inspection margins. | [PDF](paceval_Industrial_Piecewise_Calibration/paceval_Industrial_Piecewise_Calibration_Whitepaper_EN.pdf) | [C++](paceval_Industrial_Piecewise_Calibration/src/industrial_calibration.cpp) |
@@ -126,7 +135,7 @@ Numerical kernels, covariance, calibration, sensitivities, uncertainty and toler
 
 Wafer overlay, etch processing, chip packaging, circuit corners and optical thin-film metrology.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Advanced Chip Packaging Warpage and Cure](paceval_Advanced_Chip_Packaging_Warpage_Cure/README.md) | Screens idealized cure kinetics, thermal expansion mismatch, warpage and stress sensitivities. | [PDF](paceval_Advanced_Chip_Packaging_Warpage_Cure/paceval_Advanced_Chip_Packaging_Warpage_Cure_Whitepaper_EN.pdf) | [C++](paceval_Advanced_Chip_Packaging_Warpage_Cure/src/warpage_main.cpp) |
 | [Integrated Circuit Timing and Leakage Corners](paceval_IC_Timing_Leakage_Corner/README.md) | Screens synthetic timing, leakage power and operating corners using reusable circuit-level formulas. | [PDF](paceval_IC_Timing_Leakage_Corner/paceval_IC_Timing_Leakage_Corner_Whitepaper_EN.pdf) | [C++](paceval_IC_Timing_Leakage_Corner/src/ic_corner_paceval.cpp) |
@@ -139,7 +148,7 @@ Wafer overlay, etch processing, chip packaging, circuit corners and optical thin
 
 Reaction kinetics, separations, manufacturing process windows, cure models and thermal balances.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Additive Manufacturing Thermal Process Windows](paceval_Additive_Manufacturing_Thermal_Window/README.md) | Evaluates simplified laser powder bed fusion thermal surrogates, process margins and alternative formula versions. | [PDF](paceval_Additive_Manufacturing_Thermal_Window/paceval_Additive_Manufacturing_Thermal_Window_Whitepaper_EN.pdf) | [C++](paceval_Additive_Manufacturing_Thermal_Window/src/am_thermal_paceval.cpp) |
 | [Automatic Discovery of Chemical Kinetic Equations](paceval_Automatic_Discovery_Chemical_Kinetics/README.md) | Evaluates a fixed library of 1,000 chemically constrained kinetic candidates with host-side model selection. | [PDF](paceval_Automatic_Discovery_Chemical_Kinetics/paceval_Automatic_Discovery_Chemical_Kinetics_Whitepaper_EN.pdf) | [C++](paceval_Automatic_Discovery_Chemical_Kinetics/src/kinetic_discovery.cpp) |
@@ -155,7 +164,7 @@ Reaction kinetics, separations, manufacturing process windows, cure models and t
 
 Reusable mathematical submodels embedded in equipment, factory, energy and building simulations.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Battery Charging and Aging Terms](paceval_Battery_Charging_Aging/README.md) | Screens tariff-aware charging schedules using state-of-charge transitions, versioned cost expressions and explicitly uncalibrated aging surrogates. | [PDF](paceval_Battery_Charging_Aging/paceval_Battery_Charging_Aging_Whitepaper_EN.pdf) | [C++](paceval_Battery_Charging_Aging/src/battery_charging_aging.cpp) |
 | [Battery Equivalent Circuit Twin](paceval_Battery_Twin_Equivalent_Circuit_Functions/README.md) | Evaluates synthetic 1RC and 2RC circuit equations for voltage, state of charge, energy and thermal behavior. | [PDF](paceval_Battery_Twin_Equivalent_Circuit_Functions/paceval_Battery_Twin_Equivalent_Circuit_Functions_Whitepaper_EN.pdf) | [C++](paceval_Battery_Twin_Equivalent_Circuit_Functions/src/battery_twin.cpp) |
@@ -172,7 +181,7 @@ Reusable mathematical submodels embedded in equipment, factory, energy and build
 
 Forward kinematics, calibration, trajectory costs, contact constraints and geometric safety margins.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Reconfigurable Robotic Trajectory Costs](paceval_Reconfigurable_Robotic_Trajectory_Costs/README.md) | Compare complete candidate trajectories under changeable cost formulas. | [PDF](paceval_Reconfigurable_Robotic_Trajectory_Costs/paceval_Reconfigurable_Robotic_Trajectory_Costs_Whitepaper_EN.pdf) | [C++](paceval_Reconfigurable_Robotic_Trajectory_Costs/src/trajectory_costs.cpp) |
 | [Robot Calibration](paceval_Robot_Calibration/README.md) | Evaluates 3D robot kinematic calibration residuals and analytical model variations. | [PDF](paceval_Robot_Calibration/paceval_Robot_Calibration_Whitepaper_EN.pdf) | [C++](paceval_Robot_Calibration/src/robot_calibration.cpp) |
@@ -185,7 +194,7 @@ Forward kinematics, calibration, trajectory costs, contact constraints and geome
 
 Network and microgrid constraints, electrical machine maps, converter losses and asset temperatures.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Demand Response](paceval_Demand_Response/README.md) | Evaluate versioned demand-response incentive and scheduling formulas. | [PDF](paceval_Demand_Response/paceval_Demand_Response_Whitepaper_EN.pdf) | [C++](paceval_Demand_Response/src/demand_response.cpp) |
 | [Distribution Grid Hosting Capacity](paceval_Distribution_Grid_Hosting_Capacity/README.md) | Evaluates balanced feeder power-flow equations and operating margins around a host-controlled AC solver. | [PDF](paceval_Distribution_Grid_Hosting_Capacity/paceval_Distribution_Grid_Hosting_Capacity_Whitepaper_EN.pdf) | [C++](paceval_Distribution_Grid_Hosting_Capacity/src/grid_hosting.cpp) |
@@ -199,7 +208,7 @@ Network and microgrid constraints, electrical machine maps, converter losses and
 
 Energy infrastructure and environmental process screening, including forecasts and protective decisions.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Carbon Capture Absorber and Regenerator Windows](paceval_Carbon_Capture_Process_Windows/README.md) | Screens simplified CO2 absorption and solvent-regeneration operating balances, energy duties and margins. | [PDF](paceval_Carbon_Capture_Process_Windows/paceval_Carbon_Capture_Process_Windows_Whitepaper_EN.pdf) | [C++](paceval_Carbon_Capture_Process_Windows/src/carbon_capture_main.cpp) |
 | [Compressed Air Leakage and Energy](paceval_Compressed_Air_Leak_Energy/README.md) | Calculates pressure-dependent air leakage, compressor energy impacts and simplified remediation economics. | [PDF](paceval_Compressed_Air_Leak_Energy/paceval_Compressed_Air_Leak_Energy_Whitepaper_EN.pdf) | [C++](paceval_Compressed_Air_Leak_Energy/src/compressed_air_main.cpp) |
@@ -215,22 +224,23 @@ Energy infrastructure and environmental process screening, including forecasts a
 
 Explicit control objectives, Lyapunov candidate screening and safety instrumented function reliability.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Industrial Control](paceval_Industrial_Control/README.md) | Evaluates mathematical objective terms, state constraints and margins in an offline industrial control study. | [PDF](paceval_Industrial_Control/paceval_Industrial_Control_Whitepaper_EN.pdf) | [C++](paceval_Industrial_Control/src/industrial_control.cpp) |
 | [Nonlinear Control and Lyapunov Screening](paceval_Nonlinear_Control_Lyapunov_Screening/README.md) | Tests candidate Lyapunov functions, derivative conditions and sampled stability margins for chosen models. | [PDF](paceval_Nonlinear_Control_Lyapunov_Screening/paceval_Nonlinear_Control_Lyapunov_Screening_Whitepaper_EN.pdf) | [C++](paceval_Nonlinear_Control_Lyapunov_Screening/src/nonlinear_control_main.cpp) |
 | [Safety Instrumented System Proof Test Reliability](paceval_SIS_Proof_Test_Reliability/README.md) | Screens synthetic failure-rate and proof-test assumptions to calculate safety-function reliability indicators. | [PDF](paceval_SIS_Proof_Test_Reliability/paceval_SIS_Proof_Test_Reliability_Whitepaper_EN.pdf) | [C++](paceval_SIS_Proof_Test_Reliability/src/sis_reliability.cpp) |
 
 <a id="cluster-12"></a>
-### 12. Financial services, insurance and quantitative risk (9)
+### 12. Financial services, insurance and quantitative risk (10)
 
-Risk, valuation, pricing and balance-sheet scenario mathematics.
+Risk, valuation, pricing, balance-sheet scenario mathematics and digital-asset custody policy assurance.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Asset Liability Management and Interest Rate Stress](paceval_ALM_Interest_Rate_Stress/README.md) | Reprices synthetic asset and liability cash flows under interest-rate scenarios and examines duration, convexity and mismatch. | [PDF](paceval_ALM_Interest_Rate_Stress/paceval_ALM_Interest_Rate_Stress_Whitepaper_EN.pdf) | [C++](paceval_ALM_Interest_Rate_Stress/src/alm_stress.cpp) |
 | [Counterparty Exposure](paceval_Counterparty_Exposure_Research/README.md) | Evaluate pointwise counterparty-exposure calculation functions. | [PDF](paceval_Counterparty_Exposure_Research/paceval_Counterparty_Exposure_Whitepaper_EN.pdf) | [C++](paceval_Counterparty_Exposure_Research/src/counterparty_exposure.cpp) |
 | [Credit Risk Scorecard](paceval_Credit_Risk_Scorecard_Research/README.md) | Evaluate transparent synthetic credit-scorecard formulas. | [PDF](paceval_Credit_Risk_Scorecard_Research/paceval_Credit_Risk_Scorecard_Whitepaper_EN.pdf) | [C++](paceval_Credit_Risk_Scorecard_Research/src/credit_scorecard.cpp) |
+| [CryptoShield Runtime Assurance](paceval_CryptoShield_Runtime_Assurance/README.md) | Evaluates abstract digital-asset custody authorization and recovery-path guards with persistent paceval graphs and independent checks; **no Bitcoin consensus enforcement or deployed signer**. | [PDF](paceval_CryptoShield_Runtime_Assurance/paceval_CryptoShield_Runtime_Assurance_Whitepaper_EN.pdf) | [C++](paceval_CryptoShield_Runtime_Assurance/src/cryptoshield.cpp) |
 | [Insurance Tariffs](paceval_Insurance_Tariffs/README.md) | Demonstrate versioned synthetic insurance tariff calculations. | [PDF](paceval_Insurance_Tariffs/paceval_Insurance_Tariffs_Whitepaper_EN.pdf) | [C++](paceval_Insurance_Tariffs/src/insurance_tariffs.cpp) |
 | [Intraday Risk](paceval_Intraday_Risk_Research/README.md) | Replay versioned intraday market-risk functions. | [PDF](paceval_Intraday_Risk_Research/paceval_Intraday_Risk_Whitepaper_EN.pdf) | [C++](paceval_Intraday_Risk_Research/src/intraday_risk.cpp) |
 | [Monte Carlo Pricing](paceval_Monte_Carlo_Pricing/README.md) | Reuse option payoff formulas inside a host-driven Monte Carlo workload. | [PDF](paceval_Monte_Carlo_Pricing/paceval_Monte_Carlo_Pricing_Whitepaper_EN.pdf) | [C++](paceval_Monte_Carlo_Pricing/src/monte_carlo_pricing.cpp) |
@@ -243,7 +253,7 @@ Risk, valuation, pricing and balance-sheet scenario mathematics.
 
 Spacecraft hardware envelopes, orbital models and reproducible astronomical calculations.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Electric Propulsion](paceval_Electric_Propulsion_Research/README.md) | Evaluate parameterized analytical electric-thruster performance maps. | [PDF](paceval_Electric_Propulsion_Research/paceval_Electric_Propulsion_Whitepaper_EN.pdf) | [C++](paceval_Electric_Propulsion_Research/src/electric_propulsion.cpp) |
 | [Fermi 2FLE Real Catalog Spectral Mathematics](paceval_Fermi_2FLE_Real_Catalog_Spectral_Screening/README.md) | Re-evaluates published spectral fit parameters for 450 NASA 2FLE catalog sources. It does not reprocess LAT photon events or establish new source classes. | [PDF](paceval_Fermi_2FLE_Real_Catalog_Spectral_Screening/paceval_Fermi_2FLE_Real_Catalog_Whitepaper_EN.pdf) | [C++](paceval_Fermi_2FLE_Real_Catalog_Spectral_Screening/src/fermi_real_catalog.cpp) |
@@ -258,7 +268,7 @@ Spacecraft hardware envelopes, orbital models and reproducible astronomical calc
 
 Exploratory scientific equations, numerical surfaces and explicitly scoped physical computations.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Collider](paceval_Collider_Research/README.md) | Execute selected collider-inspired mathematical analysis kernels. | [PDF](paceval_Collider_Research/paceval_Collider_Research_Whitepaper_EN.pdf) | [C++](paceval_Collider_Research/src/collider.cpp) |
 | [Conservation Law Candidates](paceval_Conservation_Law_Candidates/README.md) | Checks proposed mathematical invariants and time-derivative residuals for specified dynamical models. Candidate screening is not a proof of a universal physical law. | [PDF](paceval_Conservation_Law_Candidates/paceval_Conservation_Law_Candidates_Whitepaper_EN.pdf) | [C++](paceval_Conservation_Law_Candidates/src/conservation_law_candidates.cpp) |
@@ -267,15 +277,16 @@ Exploratory scientific equations, numerical surfaces and explicitly scoped physi
 | [Quantum](paceval_Quantum_Research/README.md) | Evaluate classical calibration and circuit-expectation mathematics. | [PDF](paceval_Quantum_Research/paceval_Quantum_Research_Whitepaper_EN.pdf) | [C++](paceval_Quantum_Research/src/quantum.cpp) |
 
 <a id="cluster-15"></a>
-### 15. Biomedical engineering, pharmaceutical and biomanufacturing processes (6)
+### 15. Biomedical engineering, pharmaceutical and biomanufacturing processes (7)
 
-Physiological features, pharmacokinetics, bioreactors, pharmaceutical unit operations and microfluidics.
+Fracture-healing biomechanics, physiological features, pharmacokinetics, bioreactors, pharmaceutical unit operations and microfluidics.
 
-| Research project | Mathematical scope | Whitepaper | C++ source |
+| Research project | Mathematical scope | Whitepaper | Source |
 |---|---|---|---|
 | [Biomanufacturing Process Analytical Technology](paceval_Biomanufacturing_PAT/README.md) | Evaluates synthetic fed-batch growth, oxygen uptake, transfer capacity and advisory monitoring functions. | [PDF](paceval_Biomanufacturing_PAT/paceval_Biomanufacturing_PAT_Whitepaper_EN.pdf) | [C++](paceval_Biomanufacturing_PAT/src/biomanufacturing_pat.cpp) |
 | [Continuous Pharmaceutical Granulation and Drying](paceval_Continuous_Pharma_Granulation_Drying/README.md) | Evaluates simplified wet-granulation and drying mass, moisture and operating-window functions. | [PDF](paceval_Continuous_Pharma_Granulation_Drying/paceval_Continuous_Pharma_Granulation_Drying_Whitepaper_EN.pdf) | [C++](paceval_Continuous_Pharma_Granulation_Drying/src/granulation_drying_main.cpp) |
 | [ECG Feature Rules](paceval_ECG_Feature_Rules_Research/README.md) | Evaluate synthetic ECG-feature-to-score mathematical rules. | [PDF](paceval_ECG_Feature_Rules_Research/paceval_ECG_Feature_Rule_Evaluation_Whitepaper_EN.pdf) | [C++](paceval_ECG_Feature_Rules_Research/src/ecg_rules.cpp) |
+| [Fracture Load Stability](paceval_Fracture_Load_Stability/README.md) | Studies synthetic multi-axis fracture-callus FE mechanics, frozen-state mathematical energy graphs and interval verification; **not a clinically validated load or healing prediction**. | [PDF](paceval_Fracture_Load_Stability/paceval_Fracture_Load_Stability_Whitepaper_EN.pdf) | [Python](paceval_Fracture_Load_Stability/src/benchmark.py) |
 | [Microfluidic Reaction and Transport](paceval_Microfluidic_Reaction_Rate_Expressions/README.md) | Evaluates reversible reaction rates and conservative transport updates in a synthetic continuous-flow microreactor. | [PDF](paceval_Microfluidic_Reaction_Rate_Expressions/paceval_Microfluidic_Reaction_Rate_Expressions_Whitepaper_EN.pdf) | [C++](paceval_Microfluidic_Reaction_Rate_Expressions/src/microfluidic_reactor.cpp) |
 | [Pharmacokinetic Rate Kernels](paceval_Patient_Specific_Pharmacokinetic_Rate_Kernels/README.md) | Evaluates synthetic one-compartment drug exposure, concentration transitions, clearance variants and sensitivity functions. It is not prescribing software. | [PDF](paceval_Patient_Specific_Pharmacokinetic_Rate_Kernels/paceval_Patient_Specific_Pharmacokinetic_Rate_Kernels_Whitepaper_EN.pdf) | [C++](paceval_Patient_Specific_Pharmacokinetic_Rate_Kernels/src/pharmacokinetic_kernels.cpp) |
 | [Wearable Signal Scoring](paceval_Wearable_Signal_Scoring/README.md) | Executes configurable non-clinical scores on synthetic photoplethysmography and motion-sensor feature windows. | [PDF](paceval_Wearable_Signal_Scoring/paceval_Wearable_Signal_Scoring_Whitepaper_EN.pdf) | [C++](paceval_Wearable_Signal_Scoring/src/wearable_scoring.cpp) |
@@ -284,7 +295,7 @@ Physiological features, pharmacokinetics, bioreactors, pharmaceutical unit opera
 
 | Research objective | Suggested starting projects |
 |---|---|
-| Use AI agents for approved, auditable mathematical operations | [Technical AI Agents](paceval_Technical_AI_Agents/README.md), [Industrial Mathematical Models via MCP](paceval_Industrial_MCP_Mathematical_Models/README.md), [Agent Constraint Verification](paceval_Agent_Constraint_Verification_Research/README.md) |
+| Use AI agents for approved, auditable mathematical operations | [Technical AI Agents](paceval_Technical_AI_Agents/README.md), [PECE / SAP Joule Enterprise](paceval_PECE_SAP_Joule_Enterprise/README.md), [Agent Constraint Verification](paceval_Agent_Constraint_Verification_Research/README.md) |
 | Reuse frozen neural networks or decision rules as expressions | [Industrial Edge Neural Formula Execution](paceval_Industrial_Edge_Neural_Formula_Research_Expanded/README.md), [Industrial Decision Tree Mathematical Execution](paceval_Decision_Tree_Mathematical_Execution/README.md) |
 | Evaluate full matrix mathematics, calibration and tolerances | [Industrial Matrix Sensor Fusion](paceval_Industrial_Matrix_Sensor_Fusion/README.md), [Industrial Piecewise Calibration](paceval_Industrial_Piecewise_Calibration/README.md), [Uncertainty-Aware Industrial Metrology](paceval_Uncertainty_Aware_Industrial_Metrology/README.md) |
 | Study semiconductor fab and chip packaging mathematics | [Semiconductor Wafer Overlay and Distortion Correction](paceval_Semiconductor_Wafer_Overlay/README.md), [Plasma Etch Uniformity and Selectivity](paceval_Plasma_Etch_Uniformity_Selectivity/README.md), [Advanced Chip Packaging Warpage and Cure](paceval_Advanced_Chip_Packaging_Warpage_Cure/README.md) |
@@ -294,12 +305,14 @@ Physiological features, pharmacokinetics, bioreactors, pharmaceutical unit opera
 | Evaluate weather-risk and environmental process decisions | [Meteorological Ensemble Decision Kernels](paceval_Meteorological_Ensemble_Decision_Kernels/README.md), [Wastewater Nitrification and Aeration Energy](paceval_Wastewater_Nitrification_Aeration/README.md), [Carbon Capture Absorber and Regenerator Windows](paceval_Carbon_Capture_Process_Windows/README.md) |
 | Investigate safety and nonlinear controller margins | [Safety Instrumented System Proof Test Reliability](paceval_SIS_Proof_Test_Reliability/README.md), [Nonlinear Control and Lyapunov Screening](paceval_Nonlinear_Control_Lyapunov_Screening/README.md) |
 | Run financial cash-flow and risk scenario mathematics | [Asset Liability Management and Interest Rate Stress](paceval_ALM_Interest_Rate_Stress/README.md), [Monte Carlo Pricing](paceval_Monte_Carlo_Pricing/README.md), [Portfolio Stress](paceval_Portfolio_Stress/README.md) |
+| Evaluate model-level crypto custody and recovery authorization risks | [CryptoShield Runtime Assurance](paceval_CryptoShield_Runtime_Assurance/README.md) |
 | Use reusable mathematics for spacecraft actuators or astronomical catalogs | [Satellite Attitude Actuator Torque and Momentum](paceval_Satellite_Attitude_Actuator/README.md), [Orbit Parameter Sweeps](paceval_Orbit_Parameter_Sweeps_Research/README.md), [Fermi 2FLE Real Catalog Spectral Mathematics](paceval_Fermi_2FLE_Real_Catalog_Spectral_Screening/README.md) |
 | Explore life-science and pharmaceutical process mathematics | [Biomanufacturing Process Analytical Technology](paceval_Biomanufacturing_PAT/README.md), [Continuous Pharmaceutical Granulation and Drying](paceval_Continuous_Pharma_Granulation_Drying/README.md), [Microfluidic Reaction and Transport](paceval_Microfluidic_Reaction_Rate_Expressions/README.md) |
+| Explore synthetic multiaxial bone-healing mechanics with audited expression graphs | [Fracture Load Stability](paceval_Fracture_Load_Stability/README.md) |
 
 ## Scientific evidence and limits
 
-**Mathematical execution evidence.** The principal C++ sources were inspected for paceval computation-creation and evaluation integration. Individual projects provide different levels of evidence, ranging from source-only research implementations to successful local SDK executions, remote MCP evaluations, synthetic test results and independently checked numeric references. Read the corresponding project README and whitepaper to determine what has actually been executed. This portfolio index does not establish that all applications have been compiled, run and independently replicated.
+**Mathematical execution evidence.** The source links identify representative implementation files; a source link alone does not demonstrate a successful build, native SDK execution or independent replication. C++ and Python projects require different runtime checks. Individual projects provide different levels of evidence, ranging from source-only research implementations to successful local SDK executions, remote MCP evaluations, synthetic test results and independently checked numeric references. Read the corresponding project README and whitepaper to determine what has actually been executed. This portfolio index does not establish that all applications have been compiled, run and independently replicated.
 
 **Scope of the models.** Most studies use synthetic parameters or deliberately simplified physical models. A verified formula value is not the same as validated field performance, a qualified manufacturing process, a certified controller or measured commercial benefit. Results from catalog astrophysics studies do not imply reprocessing of raw detector events, and sampled stability checks do not prove global dynamical stability.
 
@@ -307,12 +320,12 @@ Physiological features, pharmacokinetics, bioreactors, pharmaceutical unit opera
 
 **Benchmark rigor.** Any comparison of paceval with optimized native C++, scientific numerical libraries or alternative runtimes must specify matched algorithms, comparable numerical precision, compiler options, hardware, complete pipeline timing, graph-creation cost, reuse frequency, memory use and repeated trials. There are no portfolio-wide claims of measured acceleration or energy savings in this index.
 
-**Sector responsibilities.** Industrial safety studies are not IEC 61511 certification. Medical and pharmaceutical studies are not validated clinical or GMP systems. Finance and insurance examples are not regulatory compliance assessments. Space and robotics demonstrations are not flight-qualified software or validated safety interlocks. Decision tools require domain-specific authorization, calibration, field data and independent assessment.
+**Sector responsibilities.** Industrial safety studies are not IEC 61511 certification. Medical and pharmaceutical studies, including fracture-callus models, are not validated clinical or GMP systems or clinical weight-bearing recommendations. Finance, insurance and crypto custody models are not regulatory compliance assessments or enforceable wallet protections. The SAP/Joule shadow pilot is not a deployed SAP workflow or an authorized purchase. Space and robotics demonstrations are not flight-qualified software or validated safety interlocks. Decision tools require domain-specific authorization, calibration, field data and independent assessment.
 
 ## Reproduce or extend a project
 
 1. Begin with the linked project README and whitepaper to identify mathematical assumptions, variable units, input provenance, and the documented status of executions and numerical checks.
-2. Review the C++ source and any local manifests, build files, test vectors, generated formulas and independent validation scripts. Some supplementary folders are absent from these reduced ZIP exports and may exist only in the complete project repository.
+2. Review the project's representative **C++ or Python source** and any local manifests, build files, test vectors, generated formulas and independent validation scripts. Some supplementary folders are absent from these reduced ZIP exports and may exist only in the complete project repository.
 3. Provide the compatible original paceval SDK and runtime when required. Some projects use remote paceval MCP; follow their own execution requirements. A bundled C/C++ header is not necessarily a replacement for a required runtime library.
 4. Run the project in its specified environment. Distinguish a source-code inspection, compilation, linking, execution and independent numerical verification. Record all relevant versions and assumptions.
 5. For benchmarks, compare the same mathematical work with suitable reference implementations on the same hardware. Report end-to-end cost alongside isolated formula-evaluation cost and numerical differences.
@@ -321,7 +334,7 @@ Physiological features, pharmacokinetics, bioreactors, pharmaceutical unit opera
 
 A useful next phase is a common, automated verification harness for repeated mathematical graphs. It should compare native and paceval results at the same inputs and precision, include boundary and ill-conditioned cases, and record SDK versions and execution status. Selected projects should also be tested on representative real data when the corresponding datasets, licenses and industrial permissions are available.
 
-The new semiconductor, power-system, process-engineering, metrology and meteorology studies provide suitable candidates for such cross-project comparisons. Their case studies should remain independent: a successful synthetic computation or good theoretical fit is a reason to benchmark, not a substitute for an experimentally established advantage.
+The semiconductor, power-system, process-engineering, metrology, meteorology and new policy-governance studies provide suitable candidates for such cross-project comparisons. Their case studies should remain independent: a successful synthetic computation or good theoretical fit is a reason to benchmark, not a substitute for an experimentally established advantage.
 
 ## External scientific and engineering context
 
@@ -341,4 +354,4 @@ These external references describe the underlying industry problems and establis
 
 **Repository:** [paceval/paceval](https://github.com/paceval/paceval) | **Research directory:** [TOP+ Industrial Research Projects with paceval](https://github.com/paceval/paceval/tree/main/new%20projects/TOP%2B%20Industrial%20Research%20Projects%20with%20paceval) | **Technology:** [paceval. Mathematical Engine](https://paceval.com/)
 
-**Catalogue date:** 15 November 2026. 
+**Catalogue date:** 15 December 2026. **Current project count:** 104 in 15 clusters. All 104 directory READMEs and 104 root-level whitepaper PDFs were checked against GitHub on that date. Repository updates are not applied by this local file. 
