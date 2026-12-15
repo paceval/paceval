@@ -1,0 +1,23 @@
+{
+  "status": "proposed_transport_neutral_contract_not_registered",
+  "name": "assess_purchase_proposal",
+  "description": "Read-only mathematical assessment of a candidate quantity against the trusted current requisition context. Never authorizes or writes a purchasing transaction.",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["context_ref", "quantity_items"],
+    "properties": {
+      "context_ref": {"type": "string", "minLength": 1, "maxLength": 128},
+      "quantity_items": {"type": "integer", "minimum": 1, "maximum": 10000}
+    }
+  },
+  "output_contract": {
+    "status_enum": ["REVIEW_ELIGIBLE", "REPLAN", "INVESTIGATE", "BLOCK", "ERROR"],
+    "required": ["status", "assessment_id", "policy_sha256", "snapshot_sha256", "expires_at", "failed_rule_ids", "human_review_required"],
+    "optional": ["evidence_lower_ppm", "alternative_quantity_items", "unmet_demand_items", "dossier_ref"],
+    "human_review_required": true,
+    "write_permission": false
+  },
+  "trusted_host_only": ["authenticated_principal", "tenant", "source_versions", "budget", "prices", "evidence", "supplier_status", "active_policy", "time", "signing_key"],
+  "mapping_status": "to be mapped and authorized in actual SAP tenant; local dossier example does not implement this network contract"
+}

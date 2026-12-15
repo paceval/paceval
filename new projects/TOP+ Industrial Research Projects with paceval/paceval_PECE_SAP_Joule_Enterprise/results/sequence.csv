@@ -1,0 +1,4 @@
+method,chains,steps,accepted,wrong,chains_with_wrong,complete_chains
+uncontrolled,1000,10,10000,5010,501,1000
+joint_no_budget,1000,10,3699,32,32,20
+joint_risk_budget,1000,10,1847,32,32,0

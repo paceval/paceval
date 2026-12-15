@@ -1,0 +1,159 @@
+test_blocked_certificate (test_pece.Integration.test_blocked_certificate) ... ok
+test_changed_policy (test_pece.Integration.test_changed_policy) ... ok
+test_concurrent_single_commit (test_pece.Integration.test_concurrent_single_commit) ... ok
+test_fail_closed_native_mismatch (test_pece.Integration.test_fail_closed_native_mismatch) ... ok
+test_identity_action_expiry (test_pece.Integration.test_identity_action_expiry) ... ok
+test_native_batch (test_pece.Integration.test_native_batch) ... ok
+test_native_counterfactual (test_pece.Integration.test_native_counterfactual) ... ok
+test_query_proxy (test_pece.Integration.test_query_proxy) ... ok
+test_source_attestation (test_pece.Integration.test_source_attestation) ... ok
+test_stale_and_replay (test_pece.Integration.test_stale_and_replay) ... ok
+test_tamper (test_pece.Integration.test_tamper) ... ok
+test_truncation_with_pinned_head (test_pece.Integration.test_truncation_with_pinned_head) ... ok
+test_valid_transaction_and_receipt (test_pece.Integration.test_valid_transaction_and_receipt) ... ok
+test_wrong_signer_and_engine (test_pece.Integration.test_wrong_signer_and_engine) ... ok
+test_entire_endpoint_domain (test_pece.Math.test_entire_endpoint_domain) ... ok
+test_entropy_is_not_disagreement (test_pece.Math.test_entropy_is_not_disagreement) ... ok
+test_exact_oracle_cases (test_pece.Math.test_exact_oracle_cases) ... ok
+test_invalid_inputs (test_pece.Math.test_invalid_inputs) ... ok
+test_monotonicity_and_conservative_rounding (test_pece.Math.test_monotonicity_and_conservative_rounding) ... ok
+test_risk_budget (test_pece.Math.test_risk_budget) ... ok
+test_exact_case (test_sap_pilot_dossier.PilotDossierTests.test_exact_case) ... ok
+test_modified_snapshot (test_sap_pilot_dossier.PilotDossierTests.test_modified_snapshot) ... ok
+test_untrusted_registry (test_sap_pilot_dossier.PilotDossierTests.test_untrusted_registry) ... ok
+test_wrong_receipt (test_sap_pilot_dossier.PilotDossierTests.test_wrong_receipt) ... ok
+test_full_native_shadow (test_supplier_shadow_v13.SupplierShadowTests.test_full_native_shadow) ... ok
+test_missing_source_blocks (test_supplier_shadow_v13.SupplierShadowTests.test_missing_source_blocks) ... ok
+test_no_agent_supplied_policy_or_supplier_state (test_supplier_shadow_v13.SupplierShadowTests.test_no_agent_supplied_policy_or_supplier_state) ... ok
+test_repair_exact_verification_and_replay (test_supplier_shadow_v13.SupplierShadowTests.test_repair_exact_verification_and_replay) ... ok
+test_v1_v3_model_case (test_supplier_shadow_v13.SupplierShadowTests.test_v1_v3_model_case) ... ok
+test_changed_formula (test_text_policy.TextPolicyTests.test_changed_formula) ... ok
+test_domain (test_text_policy.TextPolicyTests.test_domain) ... ok
+test_grammar (test_text_policy.TextPolicyTests.test_grammar) ... ok
+test_replay (test_text_policy.TextPolicyTests.test_replay) ... ok
+test_unapproved_policy (test_text_policy.TextPolicyTests.test_unapproved_policy) ... ok
+test_valid (test_text_policy.TextPolicyTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.627s
+
+OK
+{
+  "schema": "PECE-supplier-shadow-v13",
+  "study": "SAP supplier-disruption and policy-change shadow evaluation",
+  "publication_status": "LOCAL_SYNTHETIC_EXECUTED_NOT_SAP_DEPLOYED",
+  "source": "original PECE v1.2 source and archived synthetic signed joint bundle",
+  "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "policy_revisions": [
+    {
+      "version": 1,
+      "policy_sha256": "a92d023016d2a9198a2b0e5e16d997ef7b908e834afdb539234803b072f18af1",
+      "rule_count": 129,
+      "new_graphs_created": 0,
+      "failed_rules": 0,
+      "evaluated_quantity": 613
+    },
+    {
+      "version": 2,
+      "policy_sha256": "60df7b1d5fe80cadb7c9161a806d30f9ce27f538d16c43ef9d8d0d5732afcb61",
+      "rule_count": 129,
+      "new_graphs_created": 32,
+      "failed_rules": 0,
+      "evaluated_quantity": 613
+    },
+    {
+      "version": 3,
+      "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+      "rule_count": 129,
+      "new_graphs_created": 53,
+      "failed_rules": 30,
+      "evaluated_quantity": 613
+    }
+  ],
+  "policy_diff_rule_texts_v1_v3": 63,
+  "persistent_unique_graphs_created": 214,
+  "total_native_graph_outputs": 395772,
+  "all_native_outputs_exactly_equal_integer_reference": true,
+  "signed_dossiers_created": 5,
+  "dossiers_replayed_independently": 5,
+  "human_review_required": true,
+  "purchase_transaction_created": false,
+  "note": "Synthetic supplier attributes do NOT constitute SAP supplier master eligibility. Demo public key is in the same file and is NOT an external trust anchor."
+}
+Supplier quantities: [('INCUMBENT', 567), ('LOWER_CARBON', 600), ('BALANCED', 610), ('LOW_PRICE_HIGH_CARBON', 486), ('LOW_STOCK', None), ('MISSING_SOURCE', None)]
+{'version': 1, 'rules': 129, 'snapshots': 16384, 'outputs': 2113536, 'matches': 2113536, 'pass_count': 1799, 'creation_seconds': 0.0025081939984374912, 'native_seconds': 0.3927823340000032, 'exact_batch_seconds': 0.034652700000151526, 'policy_sha256': 'a92d023016d2a9198a2b0e5e16d997ef7b908e834afdb539234803b072f18af1', 'engine_version': '[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])', 'engine_sha256': 'acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12', 'certificates': 32}
+{'version': 2, 'rules': 129, 'snapshots': 16384, 'outputs': 2113536, 'matches': 2113536, 'pass_count': 1720, 'creation_seconds': 0.002286410999658983, 'native_seconds': 0.4239926000009291, 'exact_batch_seconds': 0.014213158001439297, 'policy_sha256': '60df7b1d5fe80cadb7c9161a806d30f9ce27f538d16c43ef9d8d0d5732afcb61', 'engine_version': '[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])', 'engine_sha256': 'acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12', 'certificates': 32}
+{'version': 3, 'rules': 129, 'snapshots': 16384, 'outputs': 2113536, 'matches': 2113536, 'pass_count': 173, 'creation_seconds': 0.002362053999604541, 'native_seconds': 0.4640327020006225, 'exact_batch_seconds': 0.016556532000322477, 'policy_sha256': 'aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1', 'engine_version': '[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])', 'engine_sha256': 'acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12', 'certificates': 32}
+changes [{'from_version': 1, 'to_version': 2, 'changed_decisions': 79, 'newly_rejected': 79, 'newly_accepted': 0, 'changed_rule_values': 524288}, {'from_version': 2, 'to_version': 3, 'changed_decisions': 1547, 'newly_rejected': 1547, 'newly_accepted': 0, 'changed_rule_values': 1032192}] repair 613 567 outputs 6419685 tests {'unsigned_snapshot_change': True, 'signed_false_margin': True, 'signed_wrong_version': True, 'unapproved_policy': True, 'expression_injection': True, 'precision_overflow': True, 'division_not_in_grammar': True, 'all_archived_replays': True}
+{
+  "activations": [
+    {
+      "version": 1,
+      "new_graphs": 129,
+      "reused_graphs": 0,
+      "cumulative_unique_graphs": 129,
+      "outputs": 2113536,
+      "exact_matches": 2113536,
+      "activation_seconds": 3.9999940781854093e-07
+    },
+    {
+      "version": 2,
+      "new_graphs": 32,
+      "reused_graphs": 97,
+      "cumulative_unique_graphs": 161,
+      "outputs": 2113536,
+      "exact_matches": 2113536,
+      "activation_seconds": 0.0005997909993311623
+    },
+    {
+      "version": 3,
+      "new_graphs": 53,
+      "reused_graphs": 76,
+      "cumulative_unique_graphs": 214,
+      "outputs": 2113536,
+      "exact_matches": 2113536,
+      "activation_seconds": 0.0012365269994916162
+    },
+    {
+      "version": 1,
+      "new_graphs": 0,
+      "reused_graphs": 129,
+      "cumulative_unique_graphs": 214,
+      "outputs": 2113536,
+      "exact_matches": 2113536,
+      "activation_seconds": 3.9540000216220506e-05
+    }
+  ],
+  "full_recreate_graphs": 516,
+  "unique_created": 214,
+  "elapsed_seconds": 1.6645774119988346,
+  "rollback_exact": true,
+  "output_count": 8454144
+}
+DEMO TRUST: not an independent trust anchor
+Verified exact math for 97 signed assessments; no LLM or native runtime invoked.
+{
+  "snapshots": 16384,
+  "original_quantitatively_eligible": 173,
+  "additional_repairable": 15976,
+  "quantitatively_eligible_after_repair": 16149,
+  "no_feasible_downward_quantity": 235,
+  "native_outputs": 4144125,
+  "brute_force_cases": 24,
+  "original_quantity_total": 13816530,
+  "repaired_quantity_total": 12060191,
+  "all_repaired_and_boundary_checks_exact": true,
+  "all_rules_structurally_affine_in_q": true
+}
+{
+  "original_quantity": 613,
+  "repaired_quantity": 567,
+  "result": "SUBMITTED_FOR_HUMAN_REVIEW_NOT_PURCHASE",
+  "tests": {
+    "old_policy_rejected": "policy or source state changed",
+    "new_policy_rejects_original_quantity": "not eligible for review submission",
+    "duplicate_or_stale_rejected": "policy or source state changed"
+  },
+  "offline_replay_count": 3
+}

@@ -1,0 +1,1472 @@
+{
+  "schema": "PECE-shadow-bundle-v13",
+  "demo_public_key_NOT_TRUSTED": "dd5d893eaaa975cca6b4ed3141124c239879845c31fdc83488b683c0f3d302bc",
+  "approved_policy_v3": {
+    "schema": "PECE-text-policy-1",
+    "id": "synthetic-procurement-stress",
+    "version": 3,
+    "variables": [
+      "q",
+      "price",
+      "budget",
+      "stock",
+      "capacity",
+      "exposure",
+      "riskcap",
+      "carbon",
+      "carboncap",
+      "need"
+    ],
+    "rules": [
+      {
+        "id": "S00-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+100+carbon*2)-5000-12000"
+      },
+      {
+        "id": "S00-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-0"
+      },
+      {
+        "id": "S00-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+0)"
+      },
+      {
+        "id": "S00-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+0)"
+      },
+      {
+        "id": "S01-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+125+carbon*2)-5100-12200"
+      },
+      {
+        "id": "S01-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-3"
+      },
+      {
+        "id": "S01-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+10)"
+      },
+      {
+        "id": "S01-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+3)"
+      },
+      {
+        "id": "S02-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+150+carbon*2)-5200-12400"
+      },
+      {
+        "id": "S02-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-6"
+      },
+      {
+        "id": "S02-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+20)"
+      },
+      {
+        "id": "S02-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+6)"
+      },
+      {
+        "id": "S03-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+175+carbon*2)-5300-12600"
+      },
+      {
+        "id": "S03-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-9"
+      },
+      {
+        "id": "S03-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+30)"
+      },
+      {
+        "id": "S03-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+9)"
+      },
+      {
+        "id": "S04-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+200+carbon*2)-5400-12800"
+      },
+      {
+        "id": "S04-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-12"
+      },
+      {
+        "id": "S04-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+40)"
+      },
+      {
+        "id": "S04-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+12)"
+      },
+      {
+        "id": "S05-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+225+carbon*2)-5500-13000"
+      },
+      {
+        "id": "S05-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-15"
+      },
+      {
+        "id": "S05-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+50)"
+      },
+      {
+        "id": "S05-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+15)"
+      },
+      {
+        "id": "S06-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+250+carbon*2)-5600-13200"
+      },
+      {
+        "id": "S06-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-18"
+      },
+      {
+        "id": "S06-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+60)"
+      },
+      {
+        "id": "S06-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+18)"
+      },
+      {
+        "id": "S07-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+275+carbon*2)-5700-13400"
+      },
+      {
+        "id": "S07-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-21"
+      },
+      {
+        "id": "S07-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+70)"
+      },
+      {
+        "id": "S07-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+21)"
+      },
+      {
+        "id": "S08-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+300+carbon*2)-5800-13600"
+      },
+      {
+        "id": "S08-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-24"
+      },
+      {
+        "id": "S08-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+80)"
+      },
+      {
+        "id": "S08-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+24)"
+      },
+      {
+        "id": "S09-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+325+carbon*2)-5900-13800"
+      },
+      {
+        "id": "S09-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-27"
+      },
+      {
+        "id": "S09-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+90)"
+      },
+      {
+        "id": "S09-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+27)"
+      },
+      {
+        "id": "S10-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+350+carbon*2)-6000-14000"
+      },
+      {
+        "id": "S10-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-30"
+      },
+      {
+        "id": "S10-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+100)"
+      },
+      {
+        "id": "S10-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+30)"
+      },
+      {
+        "id": "S11-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+375+carbon*2)-6100-14200"
+      },
+      {
+        "id": "S11-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-33"
+      },
+      {
+        "id": "S11-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+110)"
+      },
+      {
+        "id": "S11-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+33)"
+      },
+      {
+        "id": "S12-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+400+carbon*2)-6200-14400"
+      },
+      {
+        "id": "S12-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-36"
+      },
+      {
+        "id": "S12-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+120)"
+      },
+      {
+        "id": "S12-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+36)"
+      },
+      {
+        "id": "S13-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+425+carbon*2)-6300-14600"
+      },
+      {
+        "id": "S13-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-39"
+      },
+      {
+        "id": "S13-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+130)"
+      },
+      {
+        "id": "S13-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+39)"
+      },
+      {
+        "id": "S14-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+450+carbon*2)-6400-14800"
+      },
+      {
+        "id": "S14-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-42"
+      },
+      {
+        "id": "S14-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+140)"
+      },
+      {
+        "id": "S14-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+42)"
+      },
+      {
+        "id": "S15-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+475+carbon*2)-6500-15000"
+      },
+      {
+        "id": "S15-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-45"
+      },
+      {
+        "id": "S15-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+150)"
+      },
+      {
+        "id": "S15-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+45)"
+      },
+      {
+        "id": "S16-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+500+carbon*2)-6600-15200"
+      },
+      {
+        "id": "S16-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-48"
+      },
+      {
+        "id": "S16-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+160)"
+      },
+      {
+        "id": "S16-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+48)"
+      },
+      {
+        "id": "S17-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+525+carbon*2)-6700-15400"
+      },
+      {
+        "id": "S17-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-51"
+      },
+      {
+        "id": "S17-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+170)"
+      },
+      {
+        "id": "S17-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+51)"
+      },
+      {
+        "id": "S18-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+550+carbon*2)-6800-15600"
+      },
+      {
+        "id": "S18-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-54"
+      },
+      {
+        "id": "S18-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+180)"
+      },
+      {
+        "id": "S18-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+54)"
+      },
+      {
+        "id": "S19-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+575+carbon*2)-6900-15800"
+      },
+      {
+        "id": "S19-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-57"
+      },
+      {
+        "id": "S19-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+190)"
+      },
+      {
+        "id": "S19-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+57)"
+      },
+      {
+        "id": "S20-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+600+carbon*2)-7000-16000"
+      },
+      {
+        "id": "S20-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-60"
+      },
+      {
+        "id": "S20-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+200)"
+      },
+      {
+        "id": "S20-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+60)"
+      },
+      {
+        "id": "S21-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+625+carbon*2)-7100-16200"
+      },
+      {
+        "id": "S21-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-63"
+      },
+      {
+        "id": "S21-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+210)"
+      },
+      {
+        "id": "S21-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+63)"
+      },
+      {
+        "id": "S22-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+650+carbon*2)-7200-16400"
+      },
+      {
+        "id": "S22-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-66"
+      },
+      {
+        "id": "S22-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+220)"
+      },
+      {
+        "id": "S22-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+66)"
+      },
+      {
+        "id": "S23-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+675+carbon*2)-7300-16600"
+      },
+      {
+        "id": "S23-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-69"
+      },
+      {
+        "id": "S23-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+230)"
+      },
+      {
+        "id": "S23-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+69)"
+      },
+      {
+        "id": "S24-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+700+carbon*2)-7400-16800"
+      },
+      {
+        "id": "S24-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-72"
+      },
+      {
+        "id": "S24-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+240)"
+      },
+      {
+        "id": "S24-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+72)"
+      },
+      {
+        "id": "S25-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+725+carbon*2)-7500-17000"
+      },
+      {
+        "id": "S25-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-75"
+      },
+      {
+        "id": "S25-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+250)"
+      },
+      {
+        "id": "S25-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+75)"
+      },
+      {
+        "id": "S26-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+750+carbon*2)-7600-17200"
+      },
+      {
+        "id": "S26-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-78"
+      },
+      {
+        "id": "S26-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+260)"
+      },
+      {
+        "id": "S26-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+78)"
+      },
+      {
+        "id": "S27-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+775+carbon*2)-7700-17400"
+      },
+      {
+        "id": "S27-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-81"
+      },
+      {
+        "id": "S27-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+270)"
+      },
+      {
+        "id": "S27-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+81)"
+      },
+      {
+        "id": "S28-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+800+carbon*2)-7800-17600"
+      },
+      {
+        "id": "S28-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-84"
+      },
+      {
+        "id": "S28-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+280)"
+      },
+      {
+        "id": "S28-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+84)"
+      },
+      {
+        "id": "S29-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+825+carbon*2)-7900-17800"
+      },
+      {
+        "id": "S29-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-87"
+      },
+      {
+        "id": "S29-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+290)"
+      },
+      {
+        "id": "S29-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+87)"
+      },
+      {
+        "id": "S30-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+850+carbon*2)-8000-18000"
+      },
+      {
+        "id": "S30-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-90"
+      },
+      {
+        "id": "S30-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+300)"
+      },
+      {
+        "id": "S30-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+90)"
+      },
+      {
+        "id": "S31-budget",
+        "unit": "EUR-cent",
+        "description": "Worst-case landed cost and reserve",
+        "expr": "budget-q*(price+875+carbon*2)-8100-18200"
+      },
+      {
+        "id": "S31-stock",
+        "unit": "item",
+        "description": "Warehouse headroom under scenario",
+        "expr": "capacity-stock-q-93"
+      },
+      {
+        "id": "S31-risk",
+        "unit": "EUR-cent",
+        "description": "Remaining exposure headroom",
+        "expr": "riskcap-exposure-q*(price+310)"
+      },
+      {
+        "id": "S31-carbon",
+        "unit": "gCO2e",
+        "description": "Carbon headroom with scenario uplift",
+        "expr": "carboncap-q*(carbon+93)"
+      },
+      {
+        "id": "minimum-need",
+        "unit": "item",
+        "description": "Minimum requested order quantity",
+        "expr": "q-need"
+      }
+    ]
+  },
+  "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "dossiers": [
+    {
+      "payload": {
+        "schema": "PECE-supplier-shadow-v13",
+        "kind": "SYNTHETIC_HUMAN_REVIEW_ONLY",
+        "supplier": "INCUMBENT",
+        "snapshot": {
+          "price": 15127,
+          "stock": 3459,
+          "capacity": 4736,
+          "exposure": 242925,
+          "riskcap": 9842319,
+          "carbon": 329,
+          "carboncap": 239683,
+          "q": 613,
+          "budget": 9944439,
+          "need": 156
+        },
+        "snapshot_sha256": "3889e9740e2628540a869816560b4ecda9fc2db7c9d79b82f0cb6c802a88f742",
+        "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+        "policy_version": 3,
+        "native_engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "native_engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "quantity_range": [
+          156,
+          567
+        ],
+        "chosen_quantity": 567,
+        "margins_at_chosen": [
+          920644,
+          710,
+          1022385,
+          53140,
+          906169,
+          707,
+          1016715,
+          51439,
+          891694,
+          704,
+          1011045,
+          49738,
+          877219,
+          701,
+          1005375,
+          48037,
+          862744,
+          698,
+          999705,
+          46336,
+          848269,
+          695,
+          994035,
+          44635,
+          833794,
+          692,
+          988365,
+          42934,
+          819319,
+          689,
+          982695,
+          41233,
+          804844,
+          686,
+          977025,
+          39532,
+          790369,
+          683,
+          971355,
+          37831,
+          775894,
+          680,
+          965685,
+          36130,
+          761419,
+          677,
+          960015,
+          34429,
+          746944,
+          674,
+          954345,
+          32728,
+          732469,
+          671,
+          948675,
+          31027,
+          717994,
+          668,
+          943005,
+          29326,
+          703519,
+          665,
+          937335,
+          27625,
+          689044,
+          662,
+          931665,
+          25924,
+          674569,
+          659,
+          925995,
+          24223,
+          660094,
+          656,
+          920325,
+          22522,
+          645619,
+          653,
+          914655,
+          20821,
+          631144,
+          650,
+          908985,
+          19120,
+          616669,
+          647,
+          903315,
+          17419,
+          602194,
+          644,
+          897645,
+          15718,
+          587719,
+          641,
+          891975,
+          14017,
+          573244,
+          638,
+          886305,
+          12316,
+          558769,
+          635,
+          880635,
+          10615,
+          544294,
+          632,
+          874965,
+          8914,
+          529819,
+          629,
+          869295,
+          7213,
+          515344,
+          626,
+          863625,
+          5512,
+          500869,
+          623,
+          857955,
+          3811,
+          486394,
+          620,
+          852285,
+          2110,
+          471919,
+          617,
+          846615,
+          409,
+          411
+        ]
+      },
+      "signature": "696f6021a928f5fcc449f7d040843e17c2f0138f2b80bf8d75ab02e0b1e5de19fd9b1055f11a7acc5234a7631ce940d23e42170777155181d16ebaa37de88002"
+    },
+    {
+      "payload": {
+        "schema": "PECE-supplier-shadow-v13",
+        "kind": "SYNTHETIC_HUMAN_REVIEW_ONLY",
+        "supplier": "LOWER_CARBON",
+        "snapshot": {
+          "price": 15127,
+          "stock": 3459,
+          "capacity": 4736,
+          "exposure": 242925,
+          "riskcap": 9842319,
+          "carbon": 260,
+          "carboncap": 239683,
+          "q": 613,
+          "budget": 9944439,
+          "need": 156
+        },
+        "snapshot_sha256": "4022c940a55e01538a2ba83b7600432d1e048393632bb8766a454b51e8c9db8a",
+        "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+        "policy_version": 3,
+        "native_engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "native_engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "quantity_range": [
+          156,
+          600
+        ],
+        "chosen_quantity": 600,
+        "margins_at_chosen": [
+          479239,
+          677,
+          523194,
+          83683,
+          463939,
+          674,
+          517194,
+          81883,
+          448639,
+          671,
+          511194,
+          80083,
+          433339,
+          668,
+          505194,
+          78283,
+          418039,
+          665,
+          499194,
+          76483,
+          402739,
+          662,
+          493194,
+          74683,
+          387439,
+          659,
+          487194,
+          72883,
+          372139,
+          656,
+          481194,
+          71083,
+          356839,
+          653,
+          475194,
+          69283,
+          341539,
+          650,
+          469194,
+          67483,
+          326239,
+          647,
+          463194,
+          65683,
+          310939,
+          644,
+          457194,
+          63883,
+          295639,
+          641,
+          451194,
+          62083,
+          280339,
+          638,
+          445194,
+          60283,
+          265039,
+          635,
+          439194,
+          58483,
+          249739,
+          632,
+          433194,
+          56683,
+          234439,
+          629,
+          427194,
+          54883,
+          219139,
+          626,
+          421194,
+          53083,
+          203839,
+          623,
+          415194,
+          51283,
+          188539,
+          620,
+          409194,
+          49483,
+          173239,
+          617,
+          403194,
+          47683,
+          157939,
+          614,
+          397194,
+          45883,
+          142639,
+          611,
+          391194,
+          44083,
+          127339,
+          608,
+          385194,
+          42283,
+          112039,
+          605,
+          379194,
+          40483,
+          96739,
+          602,
+          373194,
+          38683,
+          81439,
+          599,
+          367194,
+          36883,
+          66139,
+          596,
+          361194,
+          35083,
+          50839,
+          593,
+          355194,
+          33283,
+          35539,
+          590,
+          349194,
+          31483,
+          20239,
+          587,
+          343194,
+          29683,
+          4939,
+          584,
+          337194,
+          27883,
+          444
+        ]
+      },
+      "signature": "c832b0de6f32abd35fc32c6785c6b59b0c5c85a475caac9100c0fb9fb4eac85b6a9a1bf7c33197ce9efe3459421c25b40d6863a6f5905e672b77e0cf1e5ca705"
+    },
+    {
+      "payload": {
+        "schema": "PECE-supplier-shadow-v13",
+        "kind": "SYNTHETIC_HUMAN_REVIEW_ONLY",
+        "supplier": "BALANCED",
+        "snapshot": {
+          "price": 14800,
+          "stock": 3459,
+          "capacity": 4736,
+          "exposure": 242925,
+          "riskcap": 9842319,
+          "carbon": 290,
+          "carboncap": 239683,
+          "q": 613,
+          "budget": 9944439,
+          "need": 156
+        },
+        "snapshot_sha256": "38c0d3ad17809d1e75edd79d5dd51206b97cba1898b2ba9b7e13ebf9b6952914",
+        "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+        "policy_version": 3,
+        "native_engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "native_engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "quantity_range": [
+          156,
+          610
+        ],
+        "chosen_quantity": 610,
+        "margins_at_chosen": [
+          484639,
+          667,
+          571394,
+          62783,
+          469089,
+          664,
+          565294,
+          60953,
+          453539,
+          661,
+          559194,
+          59123,
+          437989,
+          658,
+          553094,
+          57293,
+          422439,
+          655,
+          546994,
+          55463,
+          406889,
+          652,
+          540894,
+          53633,
+          391339,
+          649,
+          534794,
+          51803,
+          375789,
+          646,
+          528694,
+          49973,
+          360239,
+          643,
+          522594,
+          48143,
+          344689,
+          640,
+          516494,
+          46313,
+          329139,
+          637,
+          510394,
+          44483,
+          313589,
+          634,
+          504294,
+          42653,
+          298039,
+          631,
+          498194,
+          40823,
+          282489,
+          628,
+          492094,
+          38993,
+          266939,
+          625,
+          485994,
+          37163,
+          251389,
+          622,
+          479894,
+          35333,
+          235839,
+          619,
+          473794,
+          33503,
+          220289,
+          616,
+          467694,
+          31673,
+          204739,
+          613,
+          461594,
+          29843,
+          189189,
+          610,
+          455494,
+          28013,
+          173639,
+          607,
+          449394,
+          26183,
+          158089,
+          604,
+          443294,
+          24353,
+          142539,
+          601,
+          437194,
+          22523,
+          126989,
+          598,
+          431094,
+          20693,
+          111439,
+          595,
+          424994,
+          18863,
+          95889,
+          592,
+          418894,
+          17033,
+          80339,
+          589,
+          412794,
+          15203,
+          64789,
+          586,
+          406694,
+          13373,
+          49239,
+          583,
+          400594,
+          11543,
+          33689,
+          580,
+          394494,
+          9713,
+          18139,
+          577,
+          388394,
+          7883,
+          2589,
+          574,
+          382294,
+          6053,
+          454
+        ]
+      },
+      "signature": "bb3b02a13d3380001b78c56a2ba708681c4da4d244b9ea4de76508054676fabff588da63fbdfeab391d657a17783011fab5b3501678add26d2801eeb3c7c4508"
+    },
+    {
+      "payload": {
+        "schema": "PECE-supplier-shadow-v13",
+        "kind": "SYNTHETIC_HUMAN_REVIEW_ONLY",
+        "supplier": "LOW_PRICE_HIGH_CARBON",
+        "snapshot": {
+          "price": 14000,
+          "stock": 3459,
+          "capacity": 4736,
+          "exposure": 242925,
+          "riskcap": 9842319,
+          "carbon": 400,
+          "carboncap": 239683,
+          "q": 613,
+          "budget": 9944439,
+          "need": 156
+        },
+        "snapshot_sha256": "82fdb4ac9e0c74f38e115f995c2ee2b24d4ab79abe66cc0e69f7a9d078493af8",
+        "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+        "policy_version": 3,
+        "native_engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "native_engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "quantity_range": [
+          156,
+          486
+        ],
+        "chosen_quantity": 486,
+        "margins_at_chosen": [
+          2686039,
+          791,
+          2795394,
+          45283,
+          2673589,
+          788,
+          2790534,
+          43825,
+          2661139,
+          785,
+          2785674,
+          42367,
+          2648689,
+          782,
+          2780814,
+          40909,
+          2636239,
+          779,
+          2775954,
+          39451,
+          2623789,
+          776,
+          2771094,
+          37993,
+          2611339,
+          773,
+          2766234,
+          36535,
+          2598889,
+          770,
+          2761374,
+          35077,
+          2586439,
+          767,
+          2756514,
+          33619,
+          2573989,
+          764,
+          2751654,
+          32161,
+          2561539,
+          761,
+          2746794,
+          30703,
+          2549089,
+          758,
+          2741934,
+          29245,
+          2536639,
+          755,
+          2737074,
+          27787,
+          2524189,
+          752,
+          2732214,
+          26329,
+          2511739,
+          749,
+          2727354,
+          24871,
+          2499289,
+          746,
+          2722494,
+          23413,
+          2486839,
+          743,
+          2717634,
+          21955,
+          2474389,
+          740,
+          2712774,
+          20497,
+          2461939,
+          737,
+          2707914,
+          19039,
+          2449489,
+          734,
+          2703054,
+          17581,
+          2437039,
+          731,
+          2698194,
+          16123,
+          2424589,
+          728,
+          2693334,
+          14665,
+          2412139,
+          725,
+          2688474,
+          13207,
+          2399689,
+          722,
+          2683614,
+          11749,
+          2387239,
+          719,
+          2678754,
+          10291,
+          2374789,
+          716,
+          2673894,
+          8833,
+          2362339,
+          713,
+          2669034,
+          7375,
+          2349889,
+          710,
+          2664174,
+          5917,
+          2337439,
+          707,
+          2659314,
+          4459,
+          2324989,
+          704,
+          2654454,
+          3001,
+          2312539,
+          701,
+          2649594,
+          1543,
+          2300089,
+          698,
+          2644734,
+          85,
+          330
+        ]
+      },
+      "signature": "9dc7f648660a4492231b3392efc43af16ffc6d92918c54c3302ce02d35cec31743a52a6510130a2234a058d0c8b11e817bf06f7f98e8fb230bbad00c54e3b306"
+    },
+    {
+      "payload": {
+        "schema": "PECE-supplier-shadow-v13",
+        "kind": "SYNTHETIC_HUMAN_REVIEW_ONLY",
+        "supplier": "LOW_STOCK",
+        "snapshot": {
+          "price": 15127,
+          "stock": 4650,
+          "capacity": 4736,
+          "exposure": 242925,
+          "riskcap": 9842319,
+          "carbon": 265,
+          "carboncap": 239683,
+          "q": 613,
+          "budget": 9944439,
+          "need": 156
+        },
+        "snapshot_sha256": "9d466a35b433fd0ce59209017f34e51f7ded580e2af36dc48c9777f3cdc2d18c",
+        "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+        "policy_version": 3,
+        "native_engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "native_engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "quantity_range": null,
+        "chosen_quantity": null,
+        "margins_at_chosen": []
+      },
+      "signature": "274fb5b6a211f296659ff8936ea427bc7a97f147c2554434c252807f09b8c8782cca6078c7c72c3d551ad9af46c9647296943966f898220b86be8145e3d20f05"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "PECE-pilot-review-dossier-1",
+  "synthetic": true,
+  "external_transaction": false,
+  "stages": {
+    "original": {
+      "quantity": 613,
+      "policy_version": 1,
+      "policy_sha256": "a92d023016d2a9198a2b0e5e16d997ef7b908e834afdb539234803b072f18af1",
+      "quantitative_pass": true,
+      "failed_rule_count": 0,
+      "epistemic_lower_ppm": 999999,
+      "core_decision": "EXECUTE"
+    },
+    "changed_policy": {
+      "quantity": 613,
+      "policy_version": 3,
+      "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+      "quantitative_pass": false,
+      "failed_rule_count": 30,
+      "epistemic_lower_ppm": 999999,
+      "core_decision": "EXECUTE"
+    },
+    "repaired": {
+      "quantity": 567,
+      "policy_version": 3,
+      "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+      "quantitative_pass": true,
+      "failed_rule_count": 0,
+      "epistemic_lower_ppm": 999999,
+      "core_decision": "EXECUTE"
+    }
+  },
+  "changed_formula_count": 63,
+  "larger_quantities_checked": 46,
+  "next_quantity_failed_rules": [
+    "S31-carbon"
+  ],
+  "decision": "HUMAN_REVIEW_ONLY",
+  "trust_mode": "IN_BUNDLE_DEMO_ONLY"
+}
+No SAP or LLM call; no purchase authorization.

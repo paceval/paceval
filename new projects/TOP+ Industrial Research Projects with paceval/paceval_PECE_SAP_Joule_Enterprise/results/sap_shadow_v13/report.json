@@ -1,0 +1,134 @@
+{
+  "schema": "PECE-supplier-shadow-v13",
+  "study": "SAP supplier-disruption and policy-change shadow evaluation",
+  "publication_status": "LOCAL_SYNTHETIC_EXECUTED_NOT_SAP_DEPLOYED",
+  "source": "original PECE v1.2 source and archived synthetic signed joint bundle",
+  "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "policy_revisions": [
+    {
+      "version": 1,
+      "policy_sha256": "a92d023016d2a9198a2b0e5e16d997ef7b908e834afdb539234803b072f18af1",
+      "rule_count": 129,
+      "new_graphs_created": 0,
+      "failed_rules": 0,
+      "evaluated_quantity": 613
+    },
+    {
+      "version": 2,
+      "policy_sha256": "60df7b1d5fe80cadb7c9161a806d30f9ce27f538d16c43ef9d8d0d5732afcb61",
+      "rule_count": 129,
+      "new_graphs_created": 32,
+      "failed_rules": 0,
+      "evaluated_quantity": 613
+    },
+    {
+      "version": 3,
+      "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+      "rule_count": 129,
+      "new_graphs_created": 53,
+      "failed_rules": 30,
+      "evaluated_quantity": 613
+    }
+  ],
+  "policy_diff_rule_texts_v1_v3": 63,
+  "persistent_unique_graphs_created": 214,
+  "total_native_graph_outputs": 395772,
+  "all_native_outputs_exactly_equal_integer_reference": true,
+  "candidate_results": [
+    {
+      "supplier_id": "INCUMBENT",
+      "source_status": "SYNTHETIC_FIXTURE_ONLY",
+      "status": "REVIEW_ELIGIBLE",
+      "meaning": "Original synthetic supplier; benchmark reference",
+      "modified_fields": {},
+      "min_eligible_quantity": 156,
+      "max_eligible_quantity": 567,
+      "original_quantity": 613,
+      "unmet_quantity_vs_proposal": 46,
+      "rule_fail_count_at_proposal": 30,
+      "certificate_sha256": "1c9539bf1752679d73a752eee5308a7601acd7b35fcbf3ec6e6f1698a9c14e39",
+      "independently_replayed": true
+    },
+    {
+      "supplier_id": "LOWER_CARBON",
+      "source_status": "SYNTHETIC_FIXTURE_ONLY",
+      "status": "REVIEW_ELIGIBLE",
+      "meaning": "Lower illustrative unit emissions",
+      "modified_fields": {
+        "carbon": 260
+      },
+      "min_eligible_quantity": 156,
+      "max_eligible_quantity": 600,
+      "original_quantity": 613,
+      "unmet_quantity_vs_proposal": 13,
+      "rule_fail_count_at_proposal": 14,
+      "certificate_sha256": "9ca00a2426150450e2420379e70d228e22301b76467f5cafe48fec839121fac1",
+      "independently_replayed": true
+    },
+    {
+      "supplier_id": "BALANCED",
+      "source_status": "SYNTHETIC_FIXTURE_ONLY",
+      "status": "REVIEW_ELIGIBLE",
+      "meaning": "Joint illustrative carbon and price reduction",
+      "modified_fields": {
+        "carbon": 290,
+        "price": 14800
+      },
+      "min_eligible_quantity": 156,
+      "max_eligible_quantity": 610,
+      "original_quantity": 613,
+      "unmet_quantity_vs_proposal": 3,
+      "rule_fail_count_at_proposal": 3,
+      "certificate_sha256": "56d37733fc421cfbe54165027e3ef543eacf0d6cfe8588aac8154ef78c387ce6",
+      "independently_replayed": true
+    },
+    {
+      "supplier_id": "LOW_PRICE_HIGH_CARBON",
+      "source_status": "SYNTHETIC_FIXTURE_ONLY",
+      "status": "REVIEW_ELIGIBLE",
+      "meaning": "Cost/carbon trade-off",
+      "modified_fields": {
+        "carbon": 400,
+        "price": 14000
+      },
+      "min_eligible_quantity": 156,
+      "max_eligible_quantity": 486,
+      "original_quantity": 613,
+      "unmet_quantity_vs_proposal": 127,
+      "rule_fail_count_at_proposal": 32,
+      "certificate_sha256": "5cf6eb04b758298c800c60683b92dbbc22bd5f48b9f4bbc69f960669188b0030",
+      "independently_replayed": true
+    },
+    {
+      "supplier_id": "LOW_STOCK",
+      "source_status": "SYNTHETIC_FIXTURE_ONLY",
+      "status": "NO_FEASIBLE_QUANTITY",
+      "meaning": "Hypothetical inventory headroom limitation",
+      "modified_fields": {
+        "carbon": 265,
+        "stock": 4650
+      },
+      "min_eligible_quantity": null,
+      "max_eligible_quantity": null,
+      "original_quantity": 613,
+      "unmet_quantity_vs_proposal": null,
+      "rule_fail_count_at_proposal": 46,
+      "certificate_sha256": "c3afd25dba0dc37ec62101a539c2c76b600d984b62a2ef06963a188a4b8bfcc5",
+      "independently_replayed": true
+    },
+    {
+      "supplier_id": "MISSING_SOURCE",
+      "source_status": "MISSING_IN_SYNTHETIC_FIXTURE",
+      "status": "BLOCK",
+      "reason": "NO_TRUSTED_SUPPLIER_EVIDENCE",
+      "max_eligible_quantity": null,
+      "note": "No trusted supplier evidence; block"
+    }
+  ],
+  "signed_dossiers_created": 5,
+  "dossiers_replayed_independently": 5,
+  "human_review_required": true,
+  "purchase_transaction_created": false,
+  "note": "Synthetic supplier attributes do NOT constitute SAP supplier master eligibility. Demo public key is in the same file and is NOT an external trust anchor."
+}

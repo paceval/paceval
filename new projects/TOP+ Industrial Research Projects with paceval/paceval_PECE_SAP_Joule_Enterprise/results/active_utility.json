@@ -1,0 +1,12 @@
+{
+  "native_outputs": 5040000,
+  "batch_calls": 30,
+  "library_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "n": 12000,
+  "seeds": [
+    12013,
+    12014,
+    12015
+  ]
+}

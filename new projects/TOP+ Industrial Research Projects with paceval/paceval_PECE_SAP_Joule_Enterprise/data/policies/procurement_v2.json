@@ -1,0 +1,793 @@
+{
+  "schema": "PECE-text-policy-1",
+  "id": "synthetic-procurement-stress",
+  "version": 2,
+  "variables": [
+    "q",
+    "price",
+    "budget",
+    "stock",
+    "capacity",
+    "exposure",
+    "riskcap",
+    "carbon",
+    "carboncap",
+    "need"
+  ],
+  "rules": [
+    {
+      "id": "S00-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+100)-5000-12000"
+    },
+    {
+      "id": "S00-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-0"
+    },
+    {
+      "id": "S00-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+0)"
+    },
+    {
+      "id": "S00-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+0)"
+    },
+    {
+      "id": "S01-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+125)-5100-12200"
+    },
+    {
+      "id": "S01-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-3"
+    },
+    {
+      "id": "S01-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+10)"
+    },
+    {
+      "id": "S01-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+2)"
+    },
+    {
+      "id": "S02-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+150)-5200-12400"
+    },
+    {
+      "id": "S02-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-6"
+    },
+    {
+      "id": "S02-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+20)"
+    },
+    {
+      "id": "S02-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+4)"
+    },
+    {
+      "id": "S03-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+175)-5300-12600"
+    },
+    {
+      "id": "S03-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-9"
+    },
+    {
+      "id": "S03-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+30)"
+    },
+    {
+      "id": "S03-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+6)"
+    },
+    {
+      "id": "S04-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+200)-5400-12800"
+    },
+    {
+      "id": "S04-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-12"
+    },
+    {
+      "id": "S04-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+40)"
+    },
+    {
+      "id": "S04-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+8)"
+    },
+    {
+      "id": "S05-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+225)-5500-13000"
+    },
+    {
+      "id": "S05-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-15"
+    },
+    {
+      "id": "S05-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+50)"
+    },
+    {
+      "id": "S05-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+10)"
+    },
+    {
+      "id": "S06-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+250)-5600-13200"
+    },
+    {
+      "id": "S06-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-18"
+    },
+    {
+      "id": "S06-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+60)"
+    },
+    {
+      "id": "S06-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+12)"
+    },
+    {
+      "id": "S07-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+275)-5700-13400"
+    },
+    {
+      "id": "S07-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-21"
+    },
+    {
+      "id": "S07-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+70)"
+    },
+    {
+      "id": "S07-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+14)"
+    },
+    {
+      "id": "S08-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+300)-5800-13600"
+    },
+    {
+      "id": "S08-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-24"
+    },
+    {
+      "id": "S08-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+80)"
+    },
+    {
+      "id": "S08-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+16)"
+    },
+    {
+      "id": "S09-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+325)-5900-13800"
+    },
+    {
+      "id": "S09-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-27"
+    },
+    {
+      "id": "S09-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+90)"
+    },
+    {
+      "id": "S09-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+18)"
+    },
+    {
+      "id": "S10-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+350)-6000-14000"
+    },
+    {
+      "id": "S10-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-30"
+    },
+    {
+      "id": "S10-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+100)"
+    },
+    {
+      "id": "S10-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+20)"
+    },
+    {
+      "id": "S11-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+375)-6100-14200"
+    },
+    {
+      "id": "S11-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-33"
+    },
+    {
+      "id": "S11-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+110)"
+    },
+    {
+      "id": "S11-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+22)"
+    },
+    {
+      "id": "S12-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+400)-6200-14400"
+    },
+    {
+      "id": "S12-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-36"
+    },
+    {
+      "id": "S12-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+120)"
+    },
+    {
+      "id": "S12-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+24)"
+    },
+    {
+      "id": "S13-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+425)-6300-14600"
+    },
+    {
+      "id": "S13-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-39"
+    },
+    {
+      "id": "S13-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+130)"
+    },
+    {
+      "id": "S13-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+26)"
+    },
+    {
+      "id": "S14-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+450)-6400-14800"
+    },
+    {
+      "id": "S14-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-42"
+    },
+    {
+      "id": "S14-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+140)"
+    },
+    {
+      "id": "S14-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+28)"
+    },
+    {
+      "id": "S15-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+475)-6500-15000"
+    },
+    {
+      "id": "S15-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-45"
+    },
+    {
+      "id": "S15-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+150)"
+    },
+    {
+      "id": "S15-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+30)"
+    },
+    {
+      "id": "S16-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+500)-6600-15200"
+    },
+    {
+      "id": "S16-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-48"
+    },
+    {
+      "id": "S16-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+160)"
+    },
+    {
+      "id": "S16-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+32)"
+    },
+    {
+      "id": "S17-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+525)-6700-15400"
+    },
+    {
+      "id": "S17-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-51"
+    },
+    {
+      "id": "S17-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+170)"
+    },
+    {
+      "id": "S17-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+34)"
+    },
+    {
+      "id": "S18-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+550)-6800-15600"
+    },
+    {
+      "id": "S18-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-54"
+    },
+    {
+      "id": "S18-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+180)"
+    },
+    {
+      "id": "S18-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+36)"
+    },
+    {
+      "id": "S19-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+575)-6900-15800"
+    },
+    {
+      "id": "S19-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-57"
+    },
+    {
+      "id": "S19-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+190)"
+    },
+    {
+      "id": "S19-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+38)"
+    },
+    {
+      "id": "S20-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+600)-7000-16000"
+    },
+    {
+      "id": "S20-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-60"
+    },
+    {
+      "id": "S20-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+200)"
+    },
+    {
+      "id": "S20-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+40)"
+    },
+    {
+      "id": "S21-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+625)-7100-16200"
+    },
+    {
+      "id": "S21-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-63"
+    },
+    {
+      "id": "S21-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+210)"
+    },
+    {
+      "id": "S21-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+42)"
+    },
+    {
+      "id": "S22-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+650)-7200-16400"
+    },
+    {
+      "id": "S22-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-66"
+    },
+    {
+      "id": "S22-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+220)"
+    },
+    {
+      "id": "S22-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+44)"
+    },
+    {
+      "id": "S23-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+675)-7300-16600"
+    },
+    {
+      "id": "S23-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-69"
+    },
+    {
+      "id": "S23-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+230)"
+    },
+    {
+      "id": "S23-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+46)"
+    },
+    {
+      "id": "S24-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+700)-7400-16800"
+    },
+    {
+      "id": "S24-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-72"
+    },
+    {
+      "id": "S24-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+240)"
+    },
+    {
+      "id": "S24-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+48)"
+    },
+    {
+      "id": "S25-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+725)-7500-17000"
+    },
+    {
+      "id": "S25-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-75"
+    },
+    {
+      "id": "S25-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+250)"
+    },
+    {
+      "id": "S25-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+50)"
+    },
+    {
+      "id": "S26-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+750)-7600-17200"
+    },
+    {
+      "id": "S26-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-78"
+    },
+    {
+      "id": "S26-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+260)"
+    },
+    {
+      "id": "S26-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+52)"
+    },
+    {
+      "id": "S27-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+775)-7700-17400"
+    },
+    {
+      "id": "S27-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-81"
+    },
+    {
+      "id": "S27-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+270)"
+    },
+    {
+      "id": "S27-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+54)"
+    },
+    {
+      "id": "S28-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+800)-7800-17600"
+    },
+    {
+      "id": "S28-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-84"
+    },
+    {
+      "id": "S28-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+280)"
+    },
+    {
+      "id": "S28-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+56)"
+    },
+    {
+      "id": "S29-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+825)-7900-17800"
+    },
+    {
+      "id": "S29-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-87"
+    },
+    {
+      "id": "S29-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+290)"
+    },
+    {
+      "id": "S29-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+58)"
+    },
+    {
+      "id": "S30-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+850)-8000-18000"
+    },
+    {
+      "id": "S30-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-90"
+    },
+    {
+      "id": "S30-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+300)"
+    },
+    {
+      "id": "S30-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+60)"
+    },
+    {
+      "id": "S31-budget",
+      "unit": "EUR-cent",
+      "description": "Worst-case landed cost and reserve",
+      "expr": "budget-q*(price+875)-8100-18200"
+    },
+    {
+      "id": "S31-stock",
+      "unit": "item",
+      "description": "Warehouse headroom under scenario",
+      "expr": "capacity-stock-q-93"
+    },
+    {
+      "id": "S31-risk",
+      "unit": "EUR-cent",
+      "description": "Remaining exposure headroom",
+      "expr": "riskcap-exposure-q*(price+310)"
+    },
+    {
+      "id": "S31-carbon",
+      "unit": "gCO2e",
+      "description": "Carbon headroom with scenario uplift",
+      "expr": "carboncap-q*(carbon+62)"
+    },
+    {
+      "id": "minimum-need",
+      "unit": "item",
+      "description": "Minimum requested order quantity",
+      "expr": "q-need"
+    }
+  ]
+}

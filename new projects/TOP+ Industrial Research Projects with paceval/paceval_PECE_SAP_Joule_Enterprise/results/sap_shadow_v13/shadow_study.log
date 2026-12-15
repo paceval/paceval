@@ -1,0 +1,44 @@
+{
+  "schema": "PECE-supplier-shadow-v13",
+  "study": "SAP supplier-disruption and policy-change shadow evaluation",
+  "publication_status": "LOCAL_SYNTHETIC_EXECUTED_NOT_SAP_DEPLOYED",
+  "source": "original PECE v1.2 source and archived synthetic signed joint bundle",
+  "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "policy_revisions": [
+    {
+      "version": 1,
+      "policy_sha256": "a92d023016d2a9198a2b0e5e16d997ef7b908e834afdb539234803b072f18af1",
+      "rule_count": 129,
+      "new_graphs_created": 0,
+      "failed_rules": 0,
+      "evaluated_quantity": 613
+    },
+    {
+      "version": 2,
+      "policy_sha256": "60df7b1d5fe80cadb7c9161a806d30f9ce27f538d16c43ef9d8d0d5732afcb61",
+      "rule_count": 129,
+      "new_graphs_created": 32,
+      "failed_rules": 0,
+      "evaluated_quantity": 613
+    },
+    {
+      "version": 3,
+      "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+      "rule_count": 129,
+      "new_graphs_created": 53,
+      "failed_rules": 30,
+      "evaluated_quantity": 613
+    }
+  ],
+  "policy_diff_rule_texts_v1_v3": 63,
+  "persistent_unique_graphs_created": 214,
+  "total_native_graph_outputs": 395772,
+  "all_native_outputs_exactly_equal_integer_reference": true,
+  "signed_dossiers_created": 5,
+  "dossiers_replayed_independently": 5,
+  "human_review_required": true,
+  "purchase_transaction_created": false,
+  "note": "Synthetic supplier attributes do NOT constitute SAP supplier master eligibility. Demo public key is in the same file and is NOT an external trust anchor."
+}
+Supplier quantities: [('INCUMBENT', 567), ('LOWER_CARBON', 600), ('BALANCED', 610), ('LOW_PRICE_HIGH_CARBON', 486), ('LOW_STOCK', None), ('MISSING_SOURCE', None)]

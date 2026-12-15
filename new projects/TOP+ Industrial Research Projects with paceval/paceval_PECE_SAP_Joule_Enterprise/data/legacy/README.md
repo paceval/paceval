@@ -1,0 +1,49 @@
+# paceval Epistemic Engine — research prototype v0.1
+
+Deterministic epistemic gating for reliable generative AI. Research extension of Sabrina Trapp and Jörg Könning, *Large Language Models: Why Hallucinations Are a Structural Consequence of Generative Inference* (provided 20-page draft, particularly pp. 12–16 and 18–20). This is a new experimental proposal, not a result of that manuscript.
+
+## Run
+Linux x86-64, Python 3, NumPy, scikit-learn; C++17 for independent minimal example. Tested Python 3.13.5, NumPy 2.3.5, scikit-learn 1.8.0. Use the original user-provided library `libpaceval_linux_sharedLIB(2).so` (not redistributed in this archive; developer version non-commercial only). SHA256: acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12.
+
+```sh
+python -m pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=1 python demo.py --library '/path/to/libpaceval_linux_sharedLIB(2).so' --out results_new
+OPENBLAS_NUM_THREADS=1 python demo.py --library '/path/to/libpaceval_linux_sharedLIB(2).so' --out results_rep2 --seed-offset 1000
+OPENBLAS_NUM_THREADS=1 python demo.py --library '/path/to/libpaceval_linux_sharedLIB(2).so' --out results_rep3 --seed-offset 2000
+g++ -O2 -std=c++17 example.cpp -ldl -o example
+./example '/path/to/libpaceval_linux_sharedLIB(2).so'
+```
+
+`demo.py` uses actual documented paceval FFI CreateComputation and dGetMultipleComputationsResultsExt, function-major result layout. NumPy verifies formulas, it is not an engine fallback. scikit-learn fits the synthetic model; host code handles sampling, decisions, sorting, metrics. `example.cpp` runs independent batch verification with three scenarios. `probe.py` is an initial ABI/syntax probe. CSV/JSON/raw logs included. `risk_coverage.csv` contains retrospective equal-coverage ranking results; deployment thresholds calibrated on separate data are in `metrics.csv` (`*_cal50`). The ranking analysis does not use test labels to select examples, but does use the test score distribution to set coverage; it is not a fixed deployment threshold. No claim about performance superiority over NumPy/C++ is made.
+
+## Formal design
+A balanced hidden state S ∈ {0,1}; n=0..6 conditionally independent noisy binary observations with signed sum d; reliability r ∈ [.65,.94], uncertain within [max(.501,r-.10),min(.99,r+.10)]. All observations for a case share the same unknown reliability. Model also observes a shortcut cue b, correlated with truth in training (97%). Fit a logistic classifier on 20k samples, features d log(r/(1-r)) and b. Its probability is sharpened with T=.70. This is a learned binary surrogate for a generative model's semantic answer distribution; not an autoregressive LLM, and no claim about real LLM hallucination rates.
+
+- Evidence posterior p(r)=sigmoid(d log(r/(1-r))) (uniform prior). q=learned model probability. Both are over the same binary semantic states. H(p), H(q) in bits. V=max(0,H(p)-H(q)). V is a diagnostic proxy, not a complete detector; if evidence is confident and disagrees with q, V may be zero.
+- Candidate c∈{-1,+1}. Robust lower support B(c)=min_{r in interval} sigmoid(c d log(r/(1-r))). Because this function is monotonic for fixed d,c, evaluating the endpoints suffices. For additional independent evidence log likelihood ratio a, replace d log(r/(1-r)) with d log(r/(1-r))+a. This is model uncertainty in source reliability, NOT rounding error/TINC. Gate answers only if B(c)>=.90. Rerank can select either candidate by maximizing B(c). The candidate-specific penalty U(x,y) can be 1-B(y) or a separate gate; the paper's original U(x) constant in y cannot reorder answers at fixed x.
+- With a fully specified uniform prior, conditionally independent evidence, correct reliability bounds, and a policy depending only on the evidence, the evidence-selected accepted answer has conditional posterior error ≤.10 for each admissible fixed reliability. This is not a distribution-free guarantee or a guarantee for the model-selected candidate conditional on an extra informative cue, unknown selection effects, or invalid source models. Do not equate this with a universal factual-truth guarantee.
+- Active inquiry: request one additional independent observation of known accuracy .95 if best B<.90. The expected-gain policy estimates the worst-case probability of passing the gate after either possible observation, and ranks unresolved items under a 30% budget; actual extra observation is never used in choosing which questions to query. It optimizes answer coverage, not minimum error or net economic utility. Alternative policies query at random or by lowest model confidence. Full active version requests evidence for all unresolved cases.
+- Math demo: candidate set {-4,4,5}, residual abs(x*x-16) gives 0,0,9. Two surviving candidates, no unique answer. Finite candidate verification only; not a general solver.
+
+## Experiment
+Three independent runs (seed offsets 0,1000,2000), each 20k training, 10k calibration, 4x20k evaluation cases. 240k synthetic test cases total, 60k training and 30k calibration. IID: cue remains predictive. Cue shift: cue becomes independent of truth; source reliability nominal. Bounded shift: cue independent and source reliability at lower allowed endpoint. Broken evidence: cue independent, actual r=.53 outside assumed bounds. Independent random draws. Test conditions and thresholds were chosen by the author of the prototype; not preregistered. Temperature sharpening and planted shift deliberately stress overconfidence. Synthetic evidence generation and gating use the same likelihood family; this favors the evidence model. The extra source is simulated and genuinely supplies new evidence; active results are not a free gain and must be compared with equally resourced baselines.
+
+Primary first-run results: coverage / wrong among answered (%):
+
+| regime | forced | confidence ≥90% | candidate gate ≥90% | active evidence gate ≥90% |
+|---|---:|---:|---:|---:|
+| IID | 100/2.11 | 97.84/1.53 | 31.84/0.46 | 90.87/1.61 |
+| cue shift | 100/32.97 | 85.44/28.93 | 31.37/0.45 | 91.03/1.76 |
+| bounded shift | 100/37.70 | 85.23/34.46 | 24.78/3.47 | 85.28/3.38 |
+| broken evidence | 100/48.73 | 84.93/48.27 | 15.27/40.08 | 75.82/11.68 |
+
+At identical retrospective coverage of 50% under cue shift, first-run model confidence risk 12.28%, candidate gate 4.22%, evidence-only rerank 3.02%, heuristic confidence-minus-entropy-gap 21.62%. Across three runs, corresponding risks were 12.17–12.28%, 4.22–4.58%, 2.91–3.05%. IID confidence beats evidence-only reranking (0.09% vs 2.53% at same coverage, first run), because the shortcut remains valid. No universal improvement. The simplistic entropy-gap heuristic performed worse under shift. Active evidence obtains 91% coverage / 1.76% risk, but asks for additional evidence in 68.64% of all cases. With 30% query budget, expected gain gives 60.75% coverage / 2.02% risk, random 57.36% / 1.13%, model uncertainty 57.05% / 1.33%: coverage improvement trades off error.
+
+## Numerical validation and limitations
+First run: 42 batch calls, 2,741,941 attempted formula evaluations, 2,739,893 in batches with successful API status; max absolute NumPy difference 2.99e-11; ~1.2 s in native batch calls on this particular 5-core runtime, including diagnostic calls, excluding data generation/model fitting/creation/verification. Not a comparative benchmark. TINC simple smoke tests (12 scalar results in first run) passed. Nonlinear TINC diagnostics failed with native sigmoid (143) and explicit exp variant (varies by run, 144/145 observed), on some inputs; logged rather than used. The main statistical results use TINC disabled and explicit reliability endpoints. Investigate with SDK maintainers before claiming TINC-certified end-to-end gating. Failed batches excluded from successful count. No numerical fallback; explicit failures are caught only in diagnostic code. Development version, not production.
+
+## Next research stage
+1. Real LLMs on AbstentionBench and controlled closed-world questions; multiple paraphrases clustered into semantic candidate distributions; independent externally verified evidence and blinded truth labels. Test answerable, unanswerable, conflicting and false-premise prompts. Separate training/calibration/test by document/domain, use unseen prompt templates and sources. Compare direct answer, self-reported confidence, semantic entropy, retrieval alone, selective prediction/conformal abstention, evidence gate and active gate. Equal retrieval/token/time budgets, paired risk-coverage, Brier/ECE, false acceptance on unanswerable prompts, answer utility, confidence intervals. Test without an evidence oracle and under adversarial or correlated evidence. Calibrate reliability only on held-out data; include unknown/contradictory sources and fail closed. For open-ended claims, define entailment/contradiction and unknown support; avoid assuming a finite candidate set is exhaustive.
+2. Add source dependence and provenance modeling, robust likelihoods and candidate incompleteness, cost-sensitive active inquiry and independent calibration. Validate TINC and precision separately. Benchmark paceval against native optimized math/NumPy using equivalent formulas, batches, creation reuse, CPU/time/energy measurement. The scientific novelty would be a rigorous and empirically validated coupling of predictive vulnerability to external evidence, action selection and deterministic auditable implementation; uncertainty gating itself is established prior art.
+
+References (external): Farquhar et al., Nature 2024, semantic entropy https://doi.org/10.1038/s41586-024-07421-0 ; Mitigating LLM Hallucinations via Conformal Abstention https://arxiv.org/abs/2405.01563 ; AbstentionBench, NeurIPS 2025 https://arxiv.org/abs/2506.09038 ; paceval API https://paceval.com/api/ ; supported terms https://paceval.com/product-brief/ .

@@ -1,0 +1,229 @@
+Clean ZIP extraction verification, 2026-12-13
+All manifest entries matched SHA-256; full run_all.sh exited 0.
+ablation.csv, active_utility.csv and sequence.csv: identical parsed rows in original and fresh run.
+Runtime measurements and random signatures are not expected to match.
+
+test_blocked_certificate (test_pece.Integration.test_blocked_certificate) ... ok
+test_changed_policy (test_pece.Integration.test_changed_policy) ... ok
+test_concurrent_single_commit (test_pece.Integration.test_concurrent_single_commit) ... ok
+test_fail_closed_native_mismatch (test_pece.Integration.test_fail_closed_native_mismatch) ... ok
+test_identity_action_expiry (test_pece.Integration.test_identity_action_expiry) ... ok
+test_native_batch (test_pece.Integration.test_native_batch) ... ok
+test_native_counterfactual (test_pece.Integration.test_native_counterfactual) ... ok
+test_query_proxy (test_pece.Integration.test_query_proxy) ... ok
+test_source_attestation (test_pece.Integration.test_source_attestation) ... ok
+test_stale_and_replay (test_pece.Integration.test_stale_and_replay) ... ok
+test_tamper (test_pece.Integration.test_tamper) ... ok
+test_truncation_with_pinned_head (test_pece.Integration.test_truncation_with_pinned_head) ... ok
+test_valid_transaction_and_receipt (test_pece.Integration.test_valid_transaction_and_receipt) ... ok
+test_wrong_signer_and_engine (test_pece.Integration.test_wrong_signer_and_engine) ... ok
+test_entire_endpoint_domain (test_pece.Math.test_entire_endpoint_domain) ... ok
+test_entropy_is_not_disagreement (test_pece.Math.test_entropy_is_not_disagreement) ... ok
+test_exact_oracle_cases (test_pece.Math.test_exact_oracle_cases) ... ok
+test_invalid_inputs (test_pece.Math.test_invalid_inputs) ... ok
+test_monotonicity_and_conservative_rounding (test_pece.Math.test_monotonicity_and_conservative_rounding) ... ok
+test_risk_budget (test_pece.Math.test_risk_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.001s
+
+OK
+missing_evidence INVESTIGATE 500000
+false_claim INVESTIGATE 152
+over_budget REPLAN 987804
+supplier_block BLOCK 987804
+valid_action EXECUTE 987804
+verified receipt head c363f4ffc7876304b0016954d7191e2c9e56778732cd9e9c0a98eb1c10d39550
+DEMO ONLY: using untrusted in-bundle trust anchors
+verified 6 certificates, 2 receipts, head c363f4ffc7876304b0016954d7191e2c9e56778732cd9e9c0a98eb1c10d39550
+12013 nominal
+12013 prior_shift
+12013 bad_evidence
+12014 nominal
+12014 prior_shift
+12014 bad_evidence
+12015 nominal
+12015 prior_shift
+12015 bad_evidence
+{
+  "version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "library_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "successful_native_outputs": 3814390,
+  "native_batch_calls": 169,
+  "native_batch_seconds": 1.0451413330001742,
+  "max_abs_numpy_delta": 0.0,
+  "cold_init_create_ms": 3.2971570003610395,
+  "n": 6000,
+  "seeds": [
+    12013,
+    12014,
+    12015
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "visible_cores": 5,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "numpy": "2.3.5",
+  "elapsed_s": 7.929834365844727
+}
+{
+  "native_outputs": 5040000,
+  "batch_calls": 30,
+  "library_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "n": 12000,
+  "seeds": [
+    12013,
+    12014,
+    12015
+  ]
+}
+finance [True, False]
+inventory [True, False, False]
+thermal [True, False]
+valid EXECUTE
+extra_authorization REJECT: unexpected fields
+duplicate REJECT: duplicate key
+wrong_actor REJECT: trusted identity mismatch
+over_budget REPLAN
+{
+  "raw": {
+    "n": 3,
+    "coverage": 1.0,
+    "selective_risk": 0.6666666666666666,
+    "unanswerable_false_accept": 1.0,
+    "answerable_correct_per_case": 0.5,
+    "query_count": 0
+  },
+  "gate": {
+    "n": 3,
+    "coverage": 0.3333333333333333,
+    "selective_risk": 0.0,
+    "unanswerable_false_accept": 0.0,
+    "answerable_correct_per_case": 0.5,
+    "query_count": 2
+  }
+}
+case 1 lower=0.5 margin_cents=595000 decision=INVESTIGATE
+case 2 lower=0.987804878 margin_cents=-450000 decision=REPLAN
+case 3 lower=0.987804878 margin_cents=9800 decision=EXECUTE
+case 4 lower=0.0001523925632 margin_cents=595000 decision=INVESTIGATE
+backend,batch,formulas,repeats,p50_us,p95_us,min_us
+paceval_cpp,1,10,30,501.127,1213.437,256.286
+fixed_cpp,1,10,30,0.05,0.061,0.05
+paceval_cpp,16,10,30,557.745,987.867,204.268
+fixed_cpp,16,10,30,0.611,0.641,0.611
+paceval_cpp,256,10,30,634.185,1068.699,506.653
+fixed_cpp,256,10,30,6.119,6.26,5.99
+paceval_cpp,4096,10,30,8116.9765,10853.76,7131.11
+fixed_cpp,4096,10,30,110.5415,156.686,108.904
+learned [-0.03182701] [[1.0162952  3.47304969]]
+IID [('forced', 1.0, 0.021), ('confidence_90', 0.978, 0.015), ('gate_90', 0.318, 0.005), ('rerank_gate_90', 0.318, 0.005), ('confidence_rank50', 0.5, 0.001), ('bound_rank50', 0.5, 0.004), ('best_rank50', 0.5, 0.025), ('active_gate_90', 0.909, 0.016)]
+cue_shift [('forced', 1.0, 0.33), ('confidence_90', 0.854, 0.289), ('gate_90', 0.314, 0.004), ('rerank_gate_90', 0.314, 0.004), ('confidence_rank50', 0.5, 0.123), ('bound_rank50', 0.5, 0.042), ('best_rank50', 0.5, 0.03), ('active_gate_90', 0.91, 0.018)]
+bounded_shift [('forced', 1.0, 0.377), ('confidence_90', 0.852, 0.345), ('gate_90', 0.248, 0.035), ('rerank_gate_90', 0.248, 0.035), ('confidence_rank50', 0.5, 0.228), ('bound_rank50', 0.5, 0.153), ('best_rank50', 0.5, 0.116), ('active_gate_90', 0.853, 0.034)]
+broken_evidence [('forced', 1.0, 0.487), ('confidence_90', 0.849, 0.483), ('gate_90', 0.153, 0.401), ('rerank_gate_90', 0.153, 0.401), ('confidence_rank50', 0.5, 0.458), ('bound_rank50', 0.5, 0.446), ('best_rank50', 0.5, 0.431), ('active_gate_90', 0.758, 0.117)]
+{
+  "seed_offset": 0,
+  "version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "library_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "batch_calls": 42,
+  "formula_evaluations": 2741941,
+  "successful_batch_formula_evaluations": 2739893,
+  "batch_seconds": 0.9085857390018646,
+  "max_abs_numpy_delta": 2.9854003413235765e-11,
+  "tinc_checked": 12,
+  "tinc_diagnostics": [
+    {
+      "variant": "native_sigmoid",
+      "status": "failed",
+      "details": "batch errors: [  0 143]; counts [(0, 58), (1, 7), (2, 0), (3, 17)]; examples [(np.int64(0), np.int64(1), [-8.114419553514768, -3.0, 0.6711622792400506, 0.5711622792400506, 0.7711622792400505, 0.0]), (np.int64(0), np.int64(6), [-10.30210905461625, -3.0, 0.7713099604137317, 0.6713099604137317, 0.8713099604137317, 0.0]), (np.int64(0), np.int64(7), [-14.279235431419838, -3.0, 0.8936747882864777, 0.7936747882864778, 0.99, 0.0]), (np.int64(0), np.int64(19), [-12.769545940470145, -3.0, 0.8559716063990525, 0.7559716063990525, 0.9559716063990524, 0.0]), (np.int64(0), np.int64(21), [-18.381868855424116, -4.0, 0.9091316989155743, 0.8091316989155743, 0.99, 0.0]), (np.int64(0), np.int64(23), [-8.92708362996626, -2.0, 0.7941364492377243, 0.6941364492377243, 0.8941364492377243, 0.0]), (np.int64(0), np.int64(28), [-15.310635130282451, -3.0, 0.9141694317850979, 0.8141694317850979, 0.99, 0.0]), (np.int64(0), np.int64(43), [-12.956952009369118, -4.0, 0.7972088848075642, 0.6972088848075643, 0.8972088848075642, 0.0])]"
+    },
+    {
+      "variant": "explicit_exp",
+      "status": "failed",
+      "details": "batch errors: [  0 144]; counts [(0, 1), (1, 0), (2, 0), (3, 0)]; examples [(np.int64(0), np.int64(225), [8.663920107281164, 1.0, 0.9296585451825591, 0.8296585451825591, 0.99, 0.0])]"
+    }
+  ],
+  "train_size": 20000,
+  "cal_size": 10000,
+  "test_size_per_regime": 20000,
+  "learned_coef": [
+    [
+      1.0162951983171533,
+      3.4730496919701417
+    ]
+  ],
+  "intercept": [
+    -0.03182700874442625
+  ],
+  "temperature": 0.7,
+  "calibration_thresholds": {
+    "confidence": 0.9995605894289097,
+    "heuristic": 0.5348731805381489,
+    "bound": 0.7506436705216919,
+    "best": 0.7603266143036445
+  },
+  "examples": [
+    {
+      "s": 0.0,
+      "count": 0.0,
+      "d": 0.0,
+      "r": 0.6539937723560257,
+      "cue": 1.0,
+      "candidate": 1.0,
+      "confidence": 0.9927251627154661,
+      "entropy": 0.062129321146297406,
+      "gap": 0.9378706788537026,
+      "bound": 0.5,
+      "best": 0.5,
+      "bestcandidate": 1.0
+    },
+    {
+      "s": 0.0,
+      "count": 3.0,
+      "d": -1.0,
+      "r": 0.8325253923300237,
+      "cue": 1.0,
+      "candidate": 1.0,
+      "confidence": 0.9300721951445315,
+      "entropy": 0.3656541750070567,
+      "gap": 0.2862408416413977,
+      "bound": 0.06747460766997637,
+      "best": 0.7325253923300237,
+      "bestcandidate": 0.0
+    },
+    {
+      "s": 0.0,
+      "count": 5.0,
+      "d": -3.0,
+      "r": 0.8482196690610224,
+      "cue": 1.0,
+      "candidate": 0.0,
+      "confidence": 0.9294707155708175,
+      "entropy": 0.36789573965537076,
+      "gap": 0.0,
+      "bound": 0.9632940135884843,
+      "best": 0.9632940135884843,
+      "bestcandidate": 0.0
+    }
+  ],
+  "math_demo": {
+    "question": "x*x=16; what is x?",
+    "candidate_values": [
+      -4.0,
+      4.0,
+      5.0
+    ],
+    "residuals": [
+      0.0,
+      0.0,
+      9.0
+    ],
+    "consistent_candidates": [
+      -4.0,
+      4.0
+    ],
+    "decision": "multiple solutions; do not assert +4 unless x>=0 is known",
+    "scope": "candidate set explicitly supplied; not a general equation solver"
+  }
+}

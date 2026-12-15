@@ -1,0 +1,8 @@
+missing_evidence INVESTIGATE 500000
+false_claim INVESTIGATE 152
+over_budget REPLAN 987804
+supplier_block BLOCK 987804
+valid_action EXECUTE 987804
+verified receipt head 37b12972a767dab327f0beb354a3ed81c11ce9b0cfe81fd300cd9c39a9b9c491
+DEMO ONLY: using untrusted in-bundle trust anchors
+verified 6 certificates, 2 receipts, head 37b12972a767dab327f0beb354a3ed81c11ce9b0cfe81fd300cd9c39a9b9c491

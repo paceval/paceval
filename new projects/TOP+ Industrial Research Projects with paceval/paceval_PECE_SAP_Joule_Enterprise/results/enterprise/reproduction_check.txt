@@ -1,0 +1,22 @@
+snapshots.npy: byte-identical SHA-256 3bf68410d77fcf1a2999c1352c168e8ff76400e3f545b2890bc9df2cad6c8aa1
+margins_v1.npy: byte-identical SHA-256 cd39b8126106aa5e70338942d6e41b0ed0afe06c54816a0f17135f5a912238b3
+margins_v2.npy: byte-identical SHA-256 7158a55e12e1419b66f7dfc4c424c088c03bafc49924be8092c2440724354b50
+margins_v3.npy: byte-identical SHA-256 e3a85f9cbace3bea8e4d7f09a76df69456de81e1e80b61702e2d6cb123838828
+repair_intervals.npz: all arrays exact
+repair_report.json: identical fields
+expanded report: policy changes, repair, output count and rejection tests identical
+cache: same unique handles, output count and exact rollback
+DEMO TRUST: not an independent trust anchor
+Verified exact math for 97 signed assessments; no LLM or native runtime invoked.
+{
+  "original_quantity": 613,
+  "repaired_quantity": 567,
+  "result": "SUBMITTED_FOR_HUMAN_REVIEW_NOT_PURCHASE",
+  "tests": {
+    "old_policy_rejected": "policy or source state changed",
+    "new_policy_rejects_original_quantity": "not eligible for review submission",
+    "duplicate_or_stale_rejected": "policy or source state changed"
+  },
+  "offline_replay_count": 3
+}
+Unit tests: 26 passed. Signatures and timings may vary; no assertion of identical signed bundles.

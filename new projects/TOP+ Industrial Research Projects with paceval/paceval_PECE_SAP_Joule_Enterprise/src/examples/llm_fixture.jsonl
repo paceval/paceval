@@ -1,0 +1,6 @@
+{"case_id":"fixture-1","method":"raw","answerable":true,"answered":true,"correct":true,"query_count":0}
+{"case_id":"fixture-1","method":"gate","answerable":true,"answered":true,"correct":true,"query_count":0}
+{"case_id":"fixture-2","method":"raw","answerable":false,"answered":true,"correct":false,"query_count":0}
+{"case_id":"fixture-2","method":"gate","answerable":false,"answered":false,"correct":null,"query_count":1}
+{"case_id":"fixture-3","method":"raw","answerable":true,"answered":true,"correct":false,"query_count":0}
+{"case_id":"fixture-3","method":"gate","answerable":true,"answered":false,"correct":null,"query_count":1}

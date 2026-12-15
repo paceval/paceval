@@ -1,0 +1,5 @@
+valid EXECUTE
+extra_authorization REJECT: unexpected fields
+duplicate REJECT: duplicate key
+wrong_actor REJECT: trusted identity mismatch
+over_budget REPLAN

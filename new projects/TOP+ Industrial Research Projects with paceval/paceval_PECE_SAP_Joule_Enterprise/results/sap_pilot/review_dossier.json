@@ -1,0 +1,633 @@
+{
+  "schema": "PECE-pilot-review-dossier-1",
+  "synthetic": true,
+  "external_transaction": false,
+  "snapshot": {
+    "price": 15127,
+    "stock": 3459,
+    "capacity": 4736,
+    "exposure": 242925,
+    "riskcap": 9842319,
+    "carbon": 329,
+    "carboncap": 239683,
+    "q": 613,
+    "budget": 9944439,
+    "need": 156
+  },
+  "stages": {
+    "original": {
+      "quantity": 613,
+      "policy_version": 1,
+      "policy_sha256": "a92d023016d2a9198a2b0e5e16d997ef7b908e834afdb539234803b072f18af1",
+      "quantitative_pass": true,
+      "failed_rule_count": 0,
+      "epistemic_lower_ppm": 999999,
+      "core_decision": "EXECUTE"
+    },
+    "changed_policy": {
+      "quantity": 613,
+      "policy_version": 3,
+      "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+      "quantitative_pass": false,
+      "failed_rule_count": 30,
+      "epistemic_lower_ppm": 999999,
+      "core_decision": "EXECUTE"
+    },
+    "repaired": {
+      "quantity": 567,
+      "policy_version": 3,
+      "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+      "quantitative_pass": true,
+      "failed_rule_count": 0,
+      "epistemic_lower_ppm": 999999,
+      "core_decision": "EXECUTE"
+    }
+  },
+  "changed_formula_count": 63,
+  "rule_differences": [
+    {
+      "rule": "S00-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+100)-5000",
+      "new_expression": "budget-q*(price+100+carbon*2)-5000-12000",
+      "original_margin": 605288,
+      "changed_margin": 189934,
+      "repaired_margin": 920644
+    },
+    {
+      "rule": "S01-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+125)-5100",
+      "new_expression": "budget-q*(price+125+carbon*2)-5100-12200",
+      "original_margin": 589863,
+      "changed_margin": 174309,
+      "repaired_margin": 906169
+    },
+    {
+      "rule": "S01-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+2)",
+      "new_expression": "carboncap-q*(carbon+3)",
+      "original_margin": 36780,
+      "changed_margin": 36167,
+      "repaired_margin": 51439
+    },
+    {
+      "rule": "S02-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+150)-5200",
+      "new_expression": "budget-q*(price+150+carbon*2)-5200-12400",
+      "original_margin": 574438,
+      "changed_margin": 158684,
+      "repaired_margin": 891694
+    },
+    {
+      "rule": "S02-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+4)",
+      "new_expression": "carboncap-q*(carbon+6)",
+      "original_margin": 35554,
+      "changed_margin": 34328,
+      "repaired_margin": 49738
+    },
+    {
+      "rule": "S03-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+175)-5300",
+      "new_expression": "budget-q*(price+175+carbon*2)-5300-12600",
+      "original_margin": 559013,
+      "changed_margin": 143059,
+      "repaired_margin": 877219
+    },
+    {
+      "rule": "S03-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+6)",
+      "new_expression": "carboncap-q*(carbon+9)",
+      "original_margin": 34328,
+      "changed_margin": 32489,
+      "repaired_margin": 48037
+    },
+    {
+      "rule": "S04-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+200)-5400",
+      "new_expression": "budget-q*(price+200+carbon*2)-5400-12800",
+      "original_margin": 543588,
+      "changed_margin": 127434,
+      "repaired_margin": 862744
+    },
+    {
+      "rule": "S04-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+8)",
+      "new_expression": "carboncap-q*(carbon+12)",
+      "original_margin": 33102,
+      "changed_margin": 30650,
+      "repaired_margin": 46336
+    },
+    {
+      "rule": "S05-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+225)-5500",
+      "new_expression": "budget-q*(price+225+carbon*2)-5500-13000",
+      "original_margin": 528163,
+      "changed_margin": 111809,
+      "repaired_margin": 848269
+    },
+    {
+      "rule": "S05-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+10)",
+      "new_expression": "carboncap-q*(carbon+15)",
+      "original_margin": 31876,
+      "changed_margin": 28811,
+      "repaired_margin": 44635
+    },
+    {
+      "rule": "S06-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+250)-5600",
+      "new_expression": "budget-q*(price+250+carbon*2)-5600-13200",
+      "original_margin": 512738,
+      "changed_margin": 96184,
+      "repaired_margin": 833794
+    },
+    {
+      "rule": "S06-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+12)",
+      "new_expression": "carboncap-q*(carbon+18)",
+      "original_margin": 30650,
+      "changed_margin": 26972,
+      "repaired_margin": 42934
+    },
+    {
+      "rule": "S07-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+275)-5700",
+      "new_expression": "budget-q*(price+275+carbon*2)-5700-13400",
+      "original_margin": 497313,
+      "changed_margin": 80559,
+      "repaired_margin": 819319
+    },
+    {
+      "rule": "S07-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+14)",
+      "new_expression": "carboncap-q*(carbon+21)",
+      "original_margin": 29424,
+      "changed_margin": 25133,
+      "repaired_margin": 41233
+    },
+    {
+      "rule": "S08-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+300)-5800",
+      "new_expression": "budget-q*(price+300+carbon*2)-5800-13600",
+      "original_margin": 481888,
+      "changed_margin": 64934,
+      "repaired_margin": 804844
+    },
+    {
+      "rule": "S08-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+16)",
+      "new_expression": "carboncap-q*(carbon+24)",
+      "original_margin": 28198,
+      "changed_margin": 23294,
+      "repaired_margin": 39532
+    },
+    {
+      "rule": "S09-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+325)-5900",
+      "new_expression": "budget-q*(price+325+carbon*2)-5900-13800",
+      "original_margin": 466463,
+      "changed_margin": 49309,
+      "repaired_margin": 790369
+    },
+    {
+      "rule": "S09-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+18)",
+      "new_expression": "carboncap-q*(carbon+27)",
+      "original_margin": 26972,
+      "changed_margin": 21455,
+      "repaired_margin": 37831
+    },
+    {
+      "rule": "S10-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+350)-6000",
+      "new_expression": "budget-q*(price+350+carbon*2)-6000-14000",
+      "original_margin": 451038,
+      "changed_margin": 33684,
+      "repaired_margin": 775894
+    },
+    {
+      "rule": "S10-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+20)",
+      "new_expression": "carboncap-q*(carbon+30)",
+      "original_margin": 25746,
+      "changed_margin": 19616,
+      "repaired_margin": 36130
+    },
+    {
+      "rule": "S11-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+375)-6100",
+      "new_expression": "budget-q*(price+375+carbon*2)-6100-14200",
+      "original_margin": 435613,
+      "changed_margin": 18059,
+      "repaired_margin": 761419
+    },
+    {
+      "rule": "S11-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+22)",
+      "new_expression": "carboncap-q*(carbon+33)",
+      "original_margin": 24520,
+      "changed_margin": 17777,
+      "repaired_margin": 34429
+    },
+    {
+      "rule": "S12-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+400)-6200",
+      "new_expression": "budget-q*(price+400+carbon*2)-6200-14400",
+      "original_margin": 420188,
+      "changed_margin": 2434,
+      "repaired_margin": 746944
+    },
+    {
+      "rule": "S12-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+24)",
+      "new_expression": "carboncap-q*(carbon+36)",
+      "original_margin": 23294,
+      "changed_margin": 15938,
+      "repaired_margin": 32728
+    },
+    {
+      "rule": "S13-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+425)-6300",
+      "new_expression": "budget-q*(price+425+carbon*2)-6300-14600",
+      "original_margin": 404763,
+      "changed_margin": -13191,
+      "repaired_margin": 732469
+    },
+    {
+      "rule": "S13-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+26)",
+      "new_expression": "carboncap-q*(carbon+39)",
+      "original_margin": 22068,
+      "changed_margin": 14099,
+      "repaired_margin": 31027
+    },
+    {
+      "rule": "S14-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+450)-6400",
+      "new_expression": "budget-q*(price+450+carbon*2)-6400-14800",
+      "original_margin": 389338,
+      "changed_margin": -28816,
+      "repaired_margin": 717994
+    },
+    {
+      "rule": "S14-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+28)",
+      "new_expression": "carboncap-q*(carbon+42)",
+      "original_margin": 20842,
+      "changed_margin": 12260,
+      "repaired_margin": 29326
+    },
+    {
+      "rule": "S15-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+475)-6500",
+      "new_expression": "budget-q*(price+475+carbon*2)-6500-15000",
+      "original_margin": 373913,
+      "changed_margin": -44441,
+      "repaired_margin": 703519
+    },
+    {
+      "rule": "S15-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+30)",
+      "new_expression": "carboncap-q*(carbon+45)",
+      "original_margin": 19616,
+      "changed_margin": 10421,
+      "repaired_margin": 27625
+    },
+    {
+      "rule": "S16-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+500)-6600",
+      "new_expression": "budget-q*(price+500+carbon*2)-6600-15200",
+      "original_margin": 358488,
+      "changed_margin": -60066,
+      "repaired_margin": 689044
+    },
+    {
+      "rule": "S16-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+32)",
+      "new_expression": "carboncap-q*(carbon+48)",
+      "original_margin": 18390,
+      "changed_margin": 8582,
+      "repaired_margin": 25924
+    },
+    {
+      "rule": "S17-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+525)-6700",
+      "new_expression": "budget-q*(price+525+carbon*2)-6700-15400",
+      "original_margin": 343063,
+      "changed_margin": -75691,
+      "repaired_margin": 674569
+    },
+    {
+      "rule": "S17-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+34)",
+      "new_expression": "carboncap-q*(carbon+51)",
+      "original_margin": 17164,
+      "changed_margin": 6743,
+      "repaired_margin": 24223
+    },
+    {
+      "rule": "S18-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+550)-6800",
+      "new_expression": "budget-q*(price+550+carbon*2)-6800-15600",
+      "original_margin": 327638,
+      "changed_margin": -91316,
+      "repaired_margin": 660094
+    },
+    {
+      "rule": "S18-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+36)",
+      "new_expression": "carboncap-q*(carbon+54)",
+      "original_margin": 15938,
+      "changed_margin": 4904,
+      "repaired_margin": 22522
+    },
+    {
+      "rule": "S19-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+575)-6900",
+      "new_expression": "budget-q*(price+575+carbon*2)-6900-15800",
+      "original_margin": 312213,
+      "changed_margin": -106941,
+      "repaired_margin": 645619
+    },
+    {
+      "rule": "S19-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+38)",
+      "new_expression": "carboncap-q*(carbon+57)",
+      "original_margin": 14712,
+      "changed_margin": 3065,
+      "repaired_margin": 20821
+    },
+    {
+      "rule": "S20-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+600)-7000",
+      "new_expression": "budget-q*(price+600+carbon*2)-7000-16000",
+      "original_margin": 296788,
+      "changed_margin": -122566,
+      "repaired_margin": 631144
+    },
+    {
+      "rule": "S20-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+40)",
+      "new_expression": "carboncap-q*(carbon+60)",
+      "original_margin": 13486,
+      "changed_margin": 1226,
+      "repaired_margin": 19120
+    },
+    {
+      "rule": "S21-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+625)-7100",
+      "new_expression": "budget-q*(price+625+carbon*2)-7100-16200",
+      "original_margin": 281363,
+      "changed_margin": -138191,
+      "repaired_margin": 616669
+    },
+    {
+      "rule": "S21-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+42)",
+      "new_expression": "carboncap-q*(carbon+63)",
+      "original_margin": 12260,
+      "changed_margin": -613,
+      "repaired_margin": 17419
+    },
+    {
+      "rule": "S22-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+650)-7200",
+      "new_expression": "budget-q*(price+650+carbon*2)-7200-16400",
+      "original_margin": 265938,
+      "changed_margin": -153816,
+      "repaired_margin": 602194
+    },
+    {
+      "rule": "S22-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+44)",
+      "new_expression": "carboncap-q*(carbon+66)",
+      "original_margin": 11034,
+      "changed_margin": -2452,
+      "repaired_margin": 15718
+    },
+    {
+      "rule": "S23-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+675)-7300",
+      "new_expression": "budget-q*(price+675+carbon*2)-7300-16600",
+      "original_margin": 250513,
+      "changed_margin": -169441,
+      "repaired_margin": 587719
+    },
+    {
+      "rule": "S23-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+46)",
+      "new_expression": "carboncap-q*(carbon+69)",
+      "original_margin": 9808,
+      "changed_margin": -4291,
+      "repaired_margin": 14017
+    },
+    {
+      "rule": "S24-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+700)-7400",
+      "new_expression": "budget-q*(price+700+carbon*2)-7400-16800",
+      "original_margin": 235088,
+      "changed_margin": -185066,
+      "repaired_margin": 573244
+    },
+    {
+      "rule": "S24-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+48)",
+      "new_expression": "carboncap-q*(carbon+72)",
+      "original_margin": 8582,
+      "changed_margin": -6130,
+      "repaired_margin": 12316
+    },
+    {
+      "rule": "S25-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+725)-7500",
+      "new_expression": "budget-q*(price+725+carbon*2)-7500-17000",
+      "original_margin": 219663,
+      "changed_margin": -200691,
+      "repaired_margin": 558769
+    },
+    {
+      "rule": "S25-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+50)",
+      "new_expression": "carboncap-q*(carbon+75)",
+      "original_margin": 7356,
+      "changed_margin": -7969,
+      "repaired_margin": 10615
+    },
+    {
+      "rule": "S26-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+750)-7600",
+      "new_expression": "budget-q*(price+750+carbon*2)-7600-17200",
+      "original_margin": 204238,
+      "changed_margin": -216316,
+      "repaired_margin": 544294
+    },
+    {
+      "rule": "S26-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+52)",
+      "new_expression": "carboncap-q*(carbon+78)",
+      "original_margin": 6130,
+      "changed_margin": -9808,
+      "repaired_margin": 8914
+    },
+    {
+      "rule": "S27-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+775)-7700",
+      "new_expression": "budget-q*(price+775+carbon*2)-7700-17400",
+      "original_margin": 188813,
+      "changed_margin": -231941,
+      "repaired_margin": 529819
+    },
+    {
+      "rule": "S27-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+54)",
+      "new_expression": "carboncap-q*(carbon+81)",
+      "original_margin": 4904,
+      "changed_margin": -11647,
+      "repaired_margin": 7213
+    },
+    {
+      "rule": "S28-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+800)-7800",
+      "new_expression": "budget-q*(price+800+carbon*2)-7800-17600",
+      "original_margin": 173388,
+      "changed_margin": -247566,
+      "repaired_margin": 515344
+    },
+    {
+      "rule": "S28-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+56)",
+      "new_expression": "carboncap-q*(carbon+84)",
+      "original_margin": 3678,
+      "changed_margin": -13486,
+      "repaired_margin": 5512
+    },
+    {
+      "rule": "S29-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+825)-7900",
+      "new_expression": "budget-q*(price+825+carbon*2)-7900-17800",
+      "original_margin": 157963,
+      "changed_margin": -263191,
+      "repaired_margin": 500869
+    },
+    {
+      "rule": "S29-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+58)",
+      "new_expression": "carboncap-q*(carbon+87)",
+      "original_margin": 2452,
+      "changed_margin": -15325,
+      "repaired_margin": 3811
+    },
+    {
+      "rule": "S30-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+850)-8000",
+      "new_expression": "budget-q*(price+850+carbon*2)-8000-18000",
+      "original_margin": 142538,
+      "changed_margin": -278816,
+      "repaired_margin": 486394
+    },
+    {
+      "rule": "S30-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+60)",
+      "new_expression": "carboncap-q*(carbon+90)",
+      "original_margin": 1226,
+      "changed_margin": -17164,
+      "repaired_margin": 2110
+    },
+    {
+      "rule": "S31-budget",
+      "unit": "EUR-cent",
+      "old_expression": "budget-q*(price+875)-8100",
+      "new_expression": "budget-q*(price+875+carbon*2)-8100-18200",
+      "original_margin": 127113,
+      "changed_margin": -294441,
+      "repaired_margin": 471919
+    },
+    {
+      "rule": "S31-carbon",
+      "unit": "gCO2e",
+      "old_expression": "carboncap-q*(carbon+62)",
+      "new_expression": "carboncap-q*(carbon+93)",
+      "original_margin": 0,
+      "changed_margin": -19003,
+      "repaired_margin": 409
+    }
+  ],
+  "larger_quantities_checked": 46,
+  "next_quantity_failed_rules": [
+    "S31-carbon"
+  ],
+  "receipt": {
+    "schema": "PECE-review-receipt-1",
+    "kind": "SUBMITTED_FOR_HUMAN_REVIEW_NOT_PURCHASE",
+    "joint_hash": "80091a61a268cdd672060bbacdbc3ae98a1f91bc779fc8336c1dccb9c65e3e9e",
+    "policy_sha256": "aa6b31da26cac7ab568916220a84a466719c0b12c6a78d8b1d8ff0e63b961ff1",
+    "pmdc_id": "b13708d78c5240118c848eae58e5d4ff",
+    "quantity": 567,
+    "before_revision": 1,
+    "after_revision": 2,
+    "time": 1001
+  },
+  "decision": "HUMAN_REVIEW_ONLY",
+  "trust_mode": "IN_BUNDLE_DEMO_ONLY"
+}

@@ -1,0 +1,64 @@
+{
+  "tool_schema": {
+    "name": "pece_check_proposal",
+    "description": "Evaluate an untrusted typed proposal against trusted enterprise state. Does not execute it.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "quantity",
+        "claim",
+        "confidence_ppm"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "BUY",
+            "ANSWER"
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "claim": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "confidence_ppm": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "valid",
+      "status": "EXECUTE"
+    },
+    {
+      "case": "extra_authorization",
+      "status": "REJECT: unexpected fields"
+    },
+    {
+      "case": "duplicate",
+      "status": "REJECT: duplicate key"
+    },
+    {
+      "case": "wrong_actor",
+      "status": "REJECT: trusted identity mismatch"
+    },
+    {
+      "case": "over_budget",
+      "status": "REPLAN"
+    }
+  ],
+  "writes": 0
+}

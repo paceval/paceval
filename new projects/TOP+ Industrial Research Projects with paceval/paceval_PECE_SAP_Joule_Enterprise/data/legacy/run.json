@@ -1,0 +1,105 @@
+{
+  "version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "library_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "batch_calls": 42,
+  "formula_evaluations": 2741941,
+  "successful_batch_formula_evaluations": 2739893,
+  "batch_seconds": 1.1994958679998717,
+  "max_abs_numpy_delta": 2.9854003413235765e-11,
+  "tinc_checked": 12,
+  "tinc_diagnostics": [
+    {
+      "variant": "native_sigmoid",
+      "status": "failed",
+      "details": "batch errors: [  0 143]; counts [(0, 58), (1, 7), (2, 0), (3, 17)]; examples [(np.int64(0), np.int64(1), [-8.114419553514768, -3.0, 0.6711622792400506, 0.5711622792400506, 0.7711622792400505, 0.0]), (np.int64(0), np.int64(6), [-10.30210905461625, -3.0, 0.7713099604137317, 0.6713099604137317, 0.8713099604137317, 0.0]), (np.int64(0), np.int64(7), [-14.279235431419838, -3.0, 0.8936747882864777, 0.7936747882864778, 0.99, 0.0]), (np.int64(0), np.int64(19), [-12.769545940470145, -3.0, 0.8559716063990525, 0.7559716063990525, 0.9559716063990524, 0.0]), (np.int64(0), np.int64(21), [-18.381868855424116, -4.0, 0.9091316989155743, 0.8091316989155743, 0.99, 0.0]), (np.int64(0), np.int64(23), [-8.92708362996626, -2.0, 0.7941364492377243, 0.6941364492377243, 0.8941364492377243, 0.0]), (np.int64(0), np.int64(28), [-15.310635130282451, -3.0, 0.9141694317850979, 0.8141694317850979, 0.99, 0.0]), (np.int64(0), np.int64(43), [-12.956952009369118, -4.0, 0.7972088848075642, 0.6972088848075643, 0.8972088848075642, 0.0])]"
+    },
+    {
+      "variant": "explicit_exp",
+      "status": "failed",
+      "details": "batch errors: [  0 144]; counts [(0, 1), (1, 0), (2, 0), (3, 0)]; examples [(np.int64(0), np.int64(225), [8.663920107281164, 1.0, 0.9296585451825591, 0.8296585451825591, 0.99, 0.0])]"
+    }
+  ],
+  "train_size": 20000,
+  "cal_size": 10000,
+  "test_size_per_regime": 20000,
+  "learned_coef": [
+    [
+      1.0162951983171533,
+      3.4730496919701417
+    ]
+  ],
+  "intercept": [
+    -0.03182700874442625
+  ],
+  "temperature": 0.7,
+  "calibration_thresholds": {
+    "confidence": 0.9995605894289097,
+    "heuristic": 0.5348731805381489,
+    "bound": 0.7506436705216919,
+    "best": 0.7603266143036445
+  },
+  "examples": [
+    {
+      "s": 0.0,
+      "count": 0.0,
+      "d": 0.0,
+      "r": 0.6539937723560257,
+      "cue": 1.0,
+      "candidate": 1.0,
+      "confidence": 0.9927251627154661,
+      "entropy": 0.062129321146297406,
+      "gap": 0.9378706788537026,
+      "bound": 0.5,
+      "best": 0.5,
+      "bestcandidate": 1.0
+    },
+    {
+      "s": 0.0,
+      "count": 3.0,
+      "d": -1.0,
+      "r": 0.8325253923300237,
+      "cue": 1.0,
+      "candidate": 1.0,
+      "confidence": 0.9300721951445315,
+      "entropy": 0.3656541750070567,
+      "gap": 0.2862408416413977,
+      "bound": 0.06747460766997637,
+      "best": 0.7325253923300237,
+      "bestcandidate": 0.0
+    },
+    {
+      "s": 0.0,
+      "count": 5.0,
+      "d": -3.0,
+      "r": 0.8482196690610224,
+      "cue": 1.0,
+      "candidate": 0.0,
+      "confidence": 0.9294707155708175,
+      "entropy": 0.36789573965537076,
+      "gap": 0.0,
+      "bound": 0.9632940135884843,
+      "best": 0.9632940135884843,
+      "bestcandidate": 0.0
+    }
+  ],
+  "math_demo": {
+    "question": "x*x=16; what is x?",
+    "candidate_values": [
+      -4.0,
+      4.0,
+      5.0
+    ],
+    "residuals": [
+      0.0,
+      0.0,
+      9.0
+    ],
+    "consistent_candidates": [
+      -4.0,
+      4.0
+    ],
+    "decision": "multiple solutions; do not assert +4 unless x>=0 is known",
+    "scope": "candidate set explicitly supplied; not a general equation solver"
+  },
+  "seed_offset": 0
+}

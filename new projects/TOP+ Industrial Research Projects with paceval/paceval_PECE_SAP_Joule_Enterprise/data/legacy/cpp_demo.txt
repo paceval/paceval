@@ -1,0 +1,3 @@
+no evidence: model confidence=0.99; evidence lower bound=0.5; INVESTIGATE / ABSTAIN
+contradictory evidence: model confidence=0.99; evidence lower bound=0.001369863; INVESTIGATE / ABSTAIN
+supporting evidence: model confidence=0.99; evidence lower bound=0.96428571; ANSWER

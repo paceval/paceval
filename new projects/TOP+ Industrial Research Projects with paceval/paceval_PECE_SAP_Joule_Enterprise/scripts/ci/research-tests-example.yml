@@ -1,0 +1,14 @@
+name: Research tests (exact oracle only without external SDK)
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  exact-oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r src/requirements.txt
+      - run: PYTHONPATH=src python -m unittest discover -s validation -v
+      - run: PYTHONPATH=src python -m examples.score_llm src/examples/llm_fixture.jsonl --out /tmp/fixture.json
+      - run: PYTHONPATH=src python -m examples.verify_bundle results/demo/audit_bundle.json

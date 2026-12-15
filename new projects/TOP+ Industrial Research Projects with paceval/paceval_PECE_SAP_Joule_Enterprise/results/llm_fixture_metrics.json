@@ -1,0 +1,18 @@
+{
+  "raw": {
+    "n": 3,
+    "coverage": 1.0,
+    "selective_risk": 0.6666666666666666,
+    "unanswerable_false_accept": 1.0,
+    "answerable_correct_per_case": 0.5,
+    "query_count": 0
+  },
+  "gate": {
+    "n": 3,
+    "coverage": 0.3333333333333333,
+    "selective_risk": 0.0,
+    "unanswerable_false_accept": 0.0,
+    "answerable_correct_per_case": 0.5,
+    "query_count": 2
+  }
+}

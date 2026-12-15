@@ -1,0 +1,129 @@
+[
+  {
+    "domain": "finance",
+    "formulas": [
+      "limit-amount-already",
+      "collateral-exposure"
+    ],
+    "variables": "amount limit already exposure collateral",
+    "rows": [
+      [
+        2000,
+        10000,
+        5000,
+        3500,
+        4000
+      ],
+      [
+        6000,
+        10000,
+        5000,
+        5500,
+        4000
+      ]
+    ],
+    "margins": [
+      [
+        3000.0,
+        500.0
+      ],
+      [
+        -1000.0,
+        -1500.0
+      ]
+    ],
+    "pass_all": [
+      true,
+      false
+    ],
+    "outputs": 4
+  },
+  {
+    "domain": "inventory",
+    "formulas": [
+      "stock+incoming+order-demand-safety",
+      "capacity-stock-incoming-order"
+    ],
+    "variables": "stock incoming order demand safety capacity",
+    "rows": [
+      [
+        50,
+        20,
+        40,
+        90,
+        10,
+        150
+      ],
+      [
+        50,
+        20,
+        5,
+        90,
+        10,
+        150
+      ],
+      [
+        50,
+        20,
+        100,
+        90,
+        10,
+        150
+      ]
+    ],
+    "margins": [
+      [
+        10.0,
+        40.0
+      ],
+      [
+        -25.0,
+        75.0
+      ],
+      [
+        70.0,
+        -20.0
+      ]
+    ],
+    "pass_all": [
+      true,
+      false,
+      false
+    ],
+    "outputs": 6
+  },
+  {
+    "domain": "thermal",
+    "formulas": [
+      "limit-temp-0.00000025*(rpm*rpm-8000*8000)-uncertainty"
+    ],
+    "variables": "temp rpm uncertainty limit",
+    "rows": [
+      [
+        65,
+        10000,
+        8,
+        90
+      ],
+      [
+        65,
+        12000,
+        8,
+        90
+      ]
+    ],
+    "margins": [
+      [
+        8.0
+      ],
+      [
+        -3.0
+      ]
+    ],
+    "pass_all": [
+      true,
+      false
+    ],
+    "outputs": 2
+  }
+]

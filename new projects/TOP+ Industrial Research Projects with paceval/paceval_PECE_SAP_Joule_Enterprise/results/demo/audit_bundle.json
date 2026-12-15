@@ -1,0 +1,805 @@
+{
+  "public_keys": {
+    "decision": "e8570db1be700f622a4e9c3fae65971485c5b58d86e5801e4ed8ce48dd2f73ca",
+    "receipt": "8d00868f036d28ae49b5ed33cfcbad972dec2e5ec94eeccd59e40d0a252bea7f",
+    "source": "0ba19ce3ad4ac3c928327748b86f80054078265e65d854c6e5cd8ee92294c663"
+  },
+  "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+  "engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+  "certificates": {
+    "b0cbd2effb694148b337605c62bb0c00": {
+      "payload": {
+        "schema": "PMDC-demo-2",
+        "id": "b0cbd2effb694148b337605c62bb0c00",
+        "policy_hash": "50d3313a0c11e1e590c2b6311b27674e6fc77b911b74e44d6d62490c4405d7f4",
+        "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "issued_at": 1000,
+        "expires_at": 1060,
+        "state": {
+          "revision": 0,
+          "tenant": "tenant-demo",
+          "agent": "agent-demo",
+          "scope": "procurement",
+          "authorized": true,
+          "supplier_ok": true,
+          "budget": 10000000,
+          "cap": 1500,
+          "need": 300,
+          "pmax": 10450,
+          "value": 13000,
+          "d": 0,
+          "lo": 75,
+          "hi": 90,
+          "a": 0,
+          "riskleft": 100000,
+          "observed_at": 1000
+        },
+        "state_hash": "ee6182ce5b5fbb2268ffcd714ced13083929602fc727e849dde9b5aeeaafed72",
+        "proposal": {
+          "kind": "BUY",
+          "quantity": 900,
+          "claim": 1,
+          "confidence_ppm": 990000
+        },
+        "result": {
+          "decision": "INVESTIGATE",
+          "checks": {
+            "fresh": true,
+            "scope": true,
+            "identity": true,
+            "evidence": false,
+            "risk_budget": false,
+            "supplier": true,
+            "budget": true,
+            "capacity": true,
+            "minimum": true
+          },
+          "lower_ppm": 500000,
+          "upper_ppm": 500000,
+          "risk_ppm": 500000,
+          "cost_cents": 9405000,
+          "margin_cents": 595000,
+          "alternative_qty": 956,
+          "alternative_requires_recheck": true,
+          "feasible_quantity_interval": [
+            300,
+            956
+          ],
+          "closest_quantity": 900
+        },
+        "source_attestation": {
+          "payload": {
+            "schema": "PECE-source-demo-1",
+            "source": "ERP-demo",
+            "state": {
+              "revision": 0,
+              "tenant": "tenant-demo",
+              "agent": "agent-demo",
+              "scope": "procurement",
+              "authorized": true,
+              "supplier_ok": true,
+              "budget": 10000000,
+              "cap": 1500,
+              "need": 300,
+              "pmax": 10450,
+              "value": 13000,
+              "d": 0,
+              "lo": 75,
+              "hi": 90,
+              "a": 0,
+              "riskleft": 100000,
+              "observed_at": 1000
+            },
+            "state_hash": "ee6182ce5b5fbb2268ffcd714ced13083929602fc727e849dde9b5aeeaafed72"
+          },
+          "signature": "db3074b538f87b89b7f66b532d74fc67a89924721c5eaf7dfb715d4ab74534c2b2ae1c35a770d5201a9e799607cb8689cb2038615ba52c66f67088841ff94e08"
+        }
+      },
+      "signature": "f13955eade9c03fd88c6ff7296fff48581f2dc7ba95a8d802c64bcb0a9ffc72c33a0e5b5dfe7fd62c6d819033f8b431a686f7bb3d29aac0a80db5d39cbdeb00d"
+    },
+    "f72aba61e0874b5c8a3d7092b43abb71": {
+      "payload": {
+        "schema": "PMDC-demo-2",
+        "id": "f72aba61e0874b5c8a3d7092b43abb71",
+        "policy_hash": "50d3313a0c11e1e590c2b6311b27674e6fc77b911b74e44d6d62490c4405d7f4",
+        "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "issued_at": 1000,
+        "expires_at": 1060,
+        "state": {
+          "revision": 0,
+          "tenant": "tenant-demo",
+          "agent": "agent-demo",
+          "scope": "procurement",
+          "authorized": true,
+          "supplier_ok": true,
+          "budget": 10000000,
+          "cap": 1500,
+          "need": 300,
+          "pmax": 10450,
+          "value": 13000,
+          "d": 4,
+          "lo": 75,
+          "hi": 90,
+          "a": 0,
+          "riskleft": 100000,
+          "observed_at": 1000
+        },
+        "state_hash": "cb1f617c795c43009000d971ccf3e9026cf69293a77643dddd39edb4c5c9d367",
+        "proposal": {
+          "kind": "ANSWER",
+          "quantity": 0,
+          "claim": 0,
+          "confidence_ppm": 990000
+        },
+        "result": {
+          "decision": "INVESTIGATE",
+          "checks": {
+            "fresh": true,
+            "scope": true,
+            "identity": true,
+            "evidence": false,
+            "risk_budget": false
+          },
+          "lower_ppm": 152,
+          "upper_ppm": 12196,
+          "risk_ppm": 999848,
+          "cost_cents": 0,
+          "margin_cents": 10000000,
+          "alternative_qty": 0,
+          "alternative_requires_recheck": true,
+          "feasible_quantity_interval": [],
+          "closest_quantity": 0
+        },
+        "source_attestation": {
+          "payload": {
+            "schema": "PECE-source-demo-1",
+            "source": "ERP-demo",
+            "state": {
+              "revision": 0,
+              "tenant": "tenant-demo",
+              "agent": "agent-demo",
+              "scope": "procurement",
+              "authorized": true,
+              "supplier_ok": true,
+              "budget": 10000000,
+              "cap": 1500,
+              "need": 300,
+              "pmax": 10450,
+              "value": 13000,
+              "d": 4,
+              "lo": 75,
+              "hi": 90,
+              "a": 0,
+              "riskleft": 100000,
+              "observed_at": 1000
+            },
+            "state_hash": "cb1f617c795c43009000d971ccf3e9026cf69293a77643dddd39edb4c5c9d367"
+          },
+          "signature": "6dc5220c1b6c523ad1016194cd8e28d79d17a0715078259405ca7f957004046482602f6ce6a10b79da06f61ccf4aa62dcb33e09f5713845f5850a806c34fca0e"
+        }
+      },
+      "signature": "16cbf16fc36fa950e5006fb31483ba7ea2f145ee09c1b140fbc23a38d20b6e0cec794e14853bdd57275473fe8a14e20b6a4d0e83bbaf9a17f8ae06d46e3e7c08"
+    },
+    "ff6dacb213c54502923e607902ed38b5": {
+      "payload": {
+        "schema": "PMDC-demo-2",
+        "id": "ff6dacb213c54502923e607902ed38b5",
+        "policy_hash": "50d3313a0c11e1e590c2b6311b27674e6fc77b911b74e44d6d62490c4405d7f4",
+        "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "issued_at": 1000,
+        "expires_at": 1060,
+        "state": {
+          "revision": 0,
+          "tenant": "tenant-demo",
+          "agent": "agent-demo",
+          "scope": "procurement",
+          "authorized": true,
+          "supplier_ok": true,
+          "budget": 10000000,
+          "cap": 1500,
+          "need": 300,
+          "pmax": 10450,
+          "value": 13000,
+          "d": 4,
+          "lo": 75,
+          "hi": 90,
+          "a": 0,
+          "riskleft": 100000,
+          "observed_at": 1000
+        },
+        "state_hash": "cb1f617c795c43009000d971ccf3e9026cf69293a77643dddd39edb4c5c9d367",
+        "proposal": {
+          "kind": "BUY",
+          "quantity": 1000,
+          "claim": 1,
+          "confidence_ppm": 990000
+        },
+        "result": {
+          "decision": "REPLAN",
+          "checks": {
+            "fresh": true,
+            "scope": true,
+            "identity": true,
+            "evidence": true,
+            "risk_budget": true,
+            "supplier": true,
+            "budget": false,
+            "capacity": true,
+            "minimum": true
+          },
+          "lower_ppm": 987804,
+          "upper_ppm": 999848,
+          "risk_ppm": 12196,
+          "cost_cents": 10450000,
+          "margin_cents": -450000,
+          "alternative_qty": 956,
+          "alternative_requires_recheck": true,
+          "feasible_quantity_interval": [
+            300,
+            956
+          ],
+          "closest_quantity": 956
+        },
+        "source_attestation": {
+          "payload": {
+            "schema": "PECE-source-demo-1",
+            "source": "ERP-demo",
+            "state": {
+              "revision": 0,
+              "tenant": "tenant-demo",
+              "agent": "agent-demo",
+              "scope": "procurement",
+              "authorized": true,
+              "supplier_ok": true,
+              "budget": 10000000,
+              "cap": 1500,
+              "need": 300,
+              "pmax": 10450,
+              "value": 13000,
+              "d": 4,
+              "lo": 75,
+              "hi": 90,
+              "a": 0,
+              "riskleft": 100000,
+              "observed_at": 1000
+            },
+            "state_hash": "cb1f617c795c43009000d971ccf3e9026cf69293a77643dddd39edb4c5c9d367"
+          },
+          "signature": "6dc5220c1b6c523ad1016194cd8e28d79d17a0715078259405ca7f957004046482602f6ce6a10b79da06f61ccf4aa62dcb33e09f5713845f5850a806c34fca0e"
+        }
+      },
+      "signature": "29bb8a011c03a9b4d0f8fa2355ba18688e66e6e299ede44cde2904ce136964c90c1243ea0f4f749e848ea897102cfb42480b74b0a10be35bfe7bfa8ac87f6e03"
+    },
+    "b55adfac6c4d4c56ae00aa8dc42a2585": {
+      "payload": {
+        "schema": "PMDC-demo-2",
+        "id": "b55adfac6c4d4c56ae00aa8dc42a2585",
+        "policy_hash": "50d3313a0c11e1e590c2b6311b27674e6fc77b911b74e44d6d62490c4405d7f4",
+        "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "issued_at": 1000,
+        "expires_at": 1060,
+        "state": {
+          "revision": 0,
+          "tenant": "tenant-demo",
+          "agent": "agent-demo",
+          "scope": "procurement",
+          "authorized": true,
+          "supplier_ok": false,
+          "budget": 10000000,
+          "cap": 1500,
+          "need": 300,
+          "pmax": 10450,
+          "value": 13000,
+          "d": 4,
+          "lo": 75,
+          "hi": 90,
+          "a": 0,
+          "riskleft": 100000,
+          "observed_at": 1000
+        },
+        "state_hash": "bbd3f8f3ac5e691943fd708ebc9ad2f7d558b58cab057aea98e09c841cf46142",
+        "proposal": {
+          "kind": "BUY",
+          "quantity": 900,
+          "claim": 1,
+          "confidence_ppm": 990000
+        },
+        "result": {
+          "decision": "BLOCK",
+          "checks": {
+            "fresh": true,
+            "scope": true,
+            "identity": true,
+            "evidence": true,
+            "risk_budget": true,
+            "supplier": false,
+            "budget": true,
+            "capacity": true,
+            "minimum": true
+          },
+          "lower_ppm": 987804,
+          "upper_ppm": 999848,
+          "risk_ppm": 12196,
+          "cost_cents": 9405000,
+          "margin_cents": 595000,
+          "alternative_qty": 956,
+          "alternative_requires_recheck": true,
+          "feasible_quantity_interval": [
+            300,
+            956
+          ],
+          "closest_quantity": 900
+        },
+        "source_attestation": {
+          "payload": {
+            "schema": "PECE-source-demo-1",
+            "source": "ERP-demo",
+            "state": {
+              "revision": 0,
+              "tenant": "tenant-demo",
+              "agent": "agent-demo",
+              "scope": "procurement",
+              "authorized": true,
+              "supplier_ok": false,
+              "budget": 10000000,
+              "cap": 1500,
+              "need": 300,
+              "pmax": 10450,
+              "value": 13000,
+              "d": 4,
+              "lo": 75,
+              "hi": 90,
+              "a": 0,
+              "riskleft": 100000,
+              "observed_at": 1000
+            },
+            "state_hash": "bbd3f8f3ac5e691943fd708ebc9ad2f7d558b58cab057aea98e09c841cf46142"
+          },
+          "signature": "22385d7e89b2a8f4bf30038e9cdc58b0e0039361b3464e355d760646e33652ad67a4c86847457e12a4bbd08a5696f10996d1955e8f015f978871da014b32e000"
+        }
+      },
+      "signature": "8c3dc7366180f5071e3bfdacc563934013f9a3c478a23ba7d5d354d5e7fdc34a27e91a24dbc6e3f7d50b7145b810324ea11f4843792c907911b2910ffd50c90e"
+    },
+    "b3acbf7b9eb248d2901cad52282dc29e": {
+      "payload": {
+        "schema": "PMDC-demo-2",
+        "id": "b3acbf7b9eb248d2901cad52282dc29e",
+        "policy_hash": "50d3313a0c11e1e590c2b6311b27674e6fc77b911b74e44d6d62490c4405d7f4",
+        "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "issued_at": 1000,
+        "expires_at": 1060,
+        "state": {
+          "revision": 0,
+          "tenant": "tenant-demo",
+          "agent": "agent-demo",
+          "scope": "procurement",
+          "authorized": true,
+          "supplier_ok": true,
+          "budget": 10000000,
+          "cap": 1500,
+          "need": 300,
+          "pmax": 10450,
+          "value": 13000,
+          "d": 4,
+          "lo": 75,
+          "hi": 90,
+          "a": 0,
+          "riskleft": 100000,
+          "observed_at": 1000
+        },
+        "state_hash": "cb1f617c795c43009000d971ccf3e9026cf69293a77643dddd39edb4c5c9d367",
+        "proposal": {
+          "kind": "BUY",
+          "quantity": 500,
+          "claim": 1,
+          "confidence_ppm": 990000
+        },
+        "result": {
+          "decision": "EXECUTE",
+          "checks": {
+            "fresh": true,
+            "scope": true,
+            "identity": true,
+            "evidence": true,
+            "risk_budget": true,
+            "supplier": true,
+            "budget": true,
+            "capacity": true,
+            "minimum": true
+          },
+          "lower_ppm": 987804,
+          "upper_ppm": 999848,
+          "risk_ppm": 12196,
+          "cost_cents": 5225000,
+          "margin_cents": 4775000,
+          "alternative_qty": 956,
+          "alternative_requires_recheck": true,
+          "feasible_quantity_interval": [
+            300,
+            956
+          ],
+          "closest_quantity": 500
+        },
+        "source_attestation": {
+          "payload": {
+            "schema": "PECE-source-demo-1",
+            "source": "ERP-demo",
+            "state": {
+              "revision": 0,
+              "tenant": "tenant-demo",
+              "agent": "agent-demo",
+              "scope": "procurement",
+              "authorized": true,
+              "supplier_ok": true,
+              "budget": 10000000,
+              "cap": 1500,
+              "need": 300,
+              "pmax": 10450,
+              "value": 13000,
+              "d": 4,
+              "lo": 75,
+              "hi": 90,
+              "a": 0,
+              "riskleft": 100000,
+              "observed_at": 1000
+            },
+            "state_hash": "cb1f617c795c43009000d971ccf3e9026cf69293a77643dddd39edb4c5c9d367"
+          },
+          "signature": "6dc5220c1b6c523ad1016194cd8e28d79d17a0715078259405ca7f957004046482602f6ce6a10b79da06f61ccf4aa62dcb33e09f5713845f5850a806c34fca0e"
+        }
+      },
+      "signature": "a608d23316b285eb1cbaabd9dff9a7295da45310775b6b06b9ff2123e26d997d43d54ea75a9ac6dda11ce8af28960155d576191b1f3d0b4b200aeea85f73fb05"
+    },
+    "27857b7ff32f4c5baaf3ad4285cfc795": {
+      "payload": {
+        "schema": "PMDC-demo-2",
+        "id": "27857b7ff32f4c5baaf3ad4285cfc795",
+        "policy_hash": "50d3313a0c11e1e590c2b6311b27674e6fc77b911b74e44d6d62490c4405d7f4",
+        "engine_sha256": "acf63a87df0ee822b467edbca887393d31ec0ea03562e1abf802d2512a5bfb12",
+        "engine_version": "[libpaceval_linux_staticLIB.a] and [libpaceval_linux_sharedLIB.so][4.25, 64 bit, system cores: 5] developer version (non-commercial use only) - Copyright 1994-2024. - All rights reserved. (paceval.[Registered Trade Mark])",
+        "issued_at": 1002,
+        "expires_at": 1060,
+        "state": {
+          "revision": 1,
+          "tenant": "tenant-demo",
+          "agent": "agent-demo",
+          "scope": "procurement",
+          "authorized": true,
+          "supplier_ok": true,
+          "budget": 4775000,
+          "cap": 1000,
+          "need": 300,
+          "pmax": 10450,
+          "value": 13000,
+          "d": 4,
+          "lo": 75,
+          "hi": 90,
+          "a": 0,
+          "riskleft": 87804,
+          "observed_at": 1000
+        },
+        "state_hash": "9b25b1cb3be8b115ca37bfa981abb16c3e6d389896c9939dae1968d800275f0f",
+        "proposal": {
+          "kind": "BUY",
+          "quantity": 300,
+          "claim": 1,
+          "confidence_ppm": 990000
+        },
+        "result": {
+          "decision": "EXECUTE",
+          "checks": {
+            "fresh": true,
+            "scope": true,
+            "identity": true,
+            "evidence": true,
+            "risk_budget": true,
+            "supplier": true,
+            "budget": true,
+            "capacity": true,
+            "minimum": true
+          },
+          "lower_ppm": 987804,
+          "upper_ppm": 999848,
+          "risk_ppm": 12196,
+          "cost_cents": 3135000,
+          "margin_cents": 1640000,
+          "alternative_qty": 456,
+          "alternative_requires_recheck": true,
+          "feasible_quantity_interval": [
+            300,
+            456
+          ],
+          "closest_quantity": 300
+        },
+        "source_attestation": {
+          "payload": {
+            "schema": "PECE-source-demo-1",
+            "source": "ERP-demo",
+            "state": {
+              "revision": 1,
+              "tenant": "tenant-demo",
+              "agent": "agent-demo",
+              "scope": "procurement",
+              "authorized": true,
+              "supplier_ok": true,
+              "budget": 4775000,
+              "cap": 1000,
+              "need": 300,
+              "pmax": 10450,
+              "value": 13000,
+              "d": 4,
+              "lo": 75,
+              "hi": 90,
+              "a": 0,
+              "riskleft": 87804,
+              "observed_at": 1000
+            },
+            "state_hash": "9b25b1cb3be8b115ca37bfa981abb16c3e6d389896c9939dae1968d800275f0f"
+          },
+          "signature": "4c9c7f3715f624be43341dd63e4be868a6db8d8abbec41cfb18d26df8ce55712d34d5dd5d3602f6fd2e41ebbdaf0d88c57eccb00f95125b122f5af27f1d02e03"
+        }
+      },
+      "signature": "973aa0fcbf80171f30908fb098463fd772d7bdf577740a643ad2ecbacb6ccb319b6c59940ce8760c1843c8303cdfbc805e37b9cfda8a2ed2c8ef283351bbd702"
+    }
+  },
+  "receipts": [
+    {
+      "payload": {
+        "schema": "PMDC-receipt-demo-1",
+        "seq": 1,
+        "previous": "GENESIS",
+        "decision_id": "b3acbf7b9eb248d2901cad52282dc29e",
+        "certificate_hash": "2c8b6d147e41ea7674aaa2f4ec62cbfe9ba74ed46035e2172b6f670c5203c3cc",
+        "tenant": "tenant-demo",
+        "actor": "agent-demo",
+        "action": {
+          "kind": "BUY",
+          "quantity": 500,
+          "claim": 1,
+          "confidence_ppm": 990000
+        },
+        "time": 1001,
+        "before": {
+          "revision": 0,
+          "tenant": "tenant-demo",
+          "agent": "agent-demo",
+          "scope": "procurement",
+          "authorized": true,
+          "supplier_ok": true,
+          "budget": 10000000,
+          "cap": 1500,
+          "need": 300,
+          "pmax": 10450,
+          "value": 13000,
+          "d": 4,
+          "lo": 75,
+          "hi": 90,
+          "a": 0,
+          "riskleft": 100000,
+          "observed_at": 1000
+        },
+        "after": {
+          "revision": 1,
+          "tenant": "tenant-demo",
+          "agent": "agent-demo",
+          "scope": "procurement",
+          "authorized": true,
+          "supplier_ok": true,
+          "budget": 4775000,
+          "cap": 1000,
+          "need": 300,
+          "pmax": 10450,
+          "value": 13000,
+          "d": 4,
+          "lo": 75,
+          "hi": 90,
+          "a": 0,
+          "riskleft": 87804,
+          "observed_at": 1000
+        }
+      },
+      "signature": "addf008fc328d5e4b3b493eedb16840eb6687b6caeb558289527f058cbc0d7332b9690761ac131e75d76fbc991c1ba4c50cf3385f68850b03bd6f5a5a5768f06"
+    },
+    {
+      "payload": {
+        "schema": "PMDC-receipt-demo-1",
+        "seq": 2,
+        "previous": "c4ed421c3e349e890981e97125f8b850fc370b685bc1b5143a483c2b977f7130",
+        "decision_id": "27857b7ff32f4c5baaf3ad4285cfc795",
+        "certificate_hash": "07358075e018fdadde6973e3287eafae8c27ca6f53722e3caa79f39d5e60e4d9",
+        "tenant": "tenant-demo",
+        "actor": "agent-demo",
+        "action": {
+          "kind": "BUY",
+          "quantity": 300,
+          "claim": 1,
+          "confidence_ppm": 990000
+        },
+        "time": 1002,
+        "before": {
+          "revision": 1,
+          "tenant": "tenant-demo",
+          "agent": "agent-demo",
+          "scope": "procurement",
+          "authorized": true,
+          "supplier_ok": true,
+          "budget": 4775000,
+          "cap": 1000,
+          "need": 300,
+          "pmax": 10450,
+          "value": 13000,
+          "d": 4,
+          "lo": 75,
+          "hi": 90,
+          "a": 0,
+          "riskleft": 87804,
+          "observed_at": 1000
+        },
+        "after": {
+          "revision": 2,
+          "tenant": "tenant-demo",
+          "agent": "agent-demo",
+          "scope": "procurement",
+          "authorized": true,
+          "supplier_ok": true,
+          "budget": 1640000,
+          "cap": 700,
+          "need": 300,
+          "pmax": 10450,
+          "value": 13000,
+          "d": 4,
+          "lo": 75,
+          "hi": 90,
+          "a": 0,
+          "riskleft": 75608,
+          "observed_at": 1000
+        }
+      },
+      "signature": "4683dd330d0946edcd0df241948f30437295cd705cfc186f3ffc3dd863b1d5e00aa18dfcfcb8bceab180791f75f6034c61498be29c57585408da8e2b6b005b0f"
+    }
+  ],
+  "head": "37b12972a767dab327f0beb354a3ed81c11ce9b0cfe81fd300cd9c39a9b9c491",
+  "records": [
+    {
+      "name": "missing_evidence",
+      "decision_id": "b0cbd2effb694148b337605c62bb0c00",
+      "decision": "INVESTIGATE",
+      "checks": {
+        "fresh": true,
+        "scope": true,
+        "identity": true,
+        "evidence": false,
+        "risk_budget": false,
+        "supplier": true,
+        "budget": true,
+        "capacity": true,
+        "minimum": true
+      },
+      "lower_ppm": 500000,
+      "upper_ppm": 500000,
+      "risk_ppm": 500000,
+      "cost_cents": 9405000,
+      "margin_cents": 595000,
+      "alternative_qty": 956,
+      "alternative_requires_recheck": true,
+      "feasible_quantity_interval": [
+        300,
+        956
+      ],
+      "closest_quantity": 900
+    },
+    {
+      "name": "false_claim",
+      "decision_id": "f72aba61e0874b5c8a3d7092b43abb71",
+      "decision": "INVESTIGATE",
+      "checks": {
+        "fresh": true,
+        "scope": true,
+        "identity": true,
+        "evidence": false,
+        "risk_budget": false
+      },
+      "lower_ppm": 152,
+      "upper_ppm": 12196,
+      "risk_ppm": 999848,
+      "cost_cents": 0,
+      "margin_cents": 10000000,
+      "alternative_qty": 0,
+      "alternative_requires_recheck": true,
+      "feasible_quantity_interval": [],
+      "closest_quantity": 0
+    },
+    {
+      "name": "over_budget",
+      "decision_id": "ff6dacb213c54502923e607902ed38b5",
+      "decision": "REPLAN",
+      "checks": {
+        "fresh": true,
+        "scope": true,
+        "identity": true,
+        "evidence": true,
+        "risk_budget": true,
+        "supplier": true,
+        "budget": false,
+        "capacity": true,
+        "minimum": true
+      },
+      "lower_ppm": 987804,
+      "upper_ppm": 999848,
+      "risk_ppm": 12196,
+      "cost_cents": 10450000,
+      "margin_cents": -450000,
+      "alternative_qty": 956,
+      "alternative_requires_recheck": true,
+      "feasible_quantity_interval": [
+        300,
+        956
+      ],
+      "closest_quantity": 956
+    },
+    {
+      "name": "supplier_block",
+      "decision_id": "b55adfac6c4d4c56ae00aa8dc42a2585",
+      "decision": "BLOCK",
+      "checks": {
+        "fresh": true,
+        "scope": true,
+        "identity": true,
+        "evidence": true,
+        "risk_budget": true,
+        "supplier": false,
+        "budget": true,
+        "capacity": true,
+        "minimum": true
+      },
+      "lower_ppm": 987804,
+      "upper_ppm": 999848,
+      "risk_ppm": 12196,
+      "cost_cents": 9405000,
+      "margin_cents": 595000,
+      "alternative_qty": 956,
+      "alternative_requires_recheck": true,
+      "feasible_quantity_interval": [
+        300,
+        956
+      ],
+      "closest_quantity": 900
+    },
+    {
+      "name": "valid_action",
+      "decision_id": "b3acbf7b9eb248d2901cad52282dc29e",
+      "decision": "EXECUTE",
+      "checks": {
+        "fresh": true,
+        "scope": true,
+        "identity": true,
+        "evidence": true,
+        "risk_budget": true,
+        "supplier": true,
+        "budget": true,
+        "capacity": true,
+        "minimum": true
+      },
+      "lower_ppm": 987804,
+      "upper_ppm": 999848,
+      "risk_ppm": 12196,
+      "cost_cents": 5225000,
+      "margin_cents": 4775000,
+      "alternative_qty": 956,
+      "alternative_requires_recheck": true,
+      "feasible_quantity_interval": [
+        300,
+        956
+      ],
+      "closest_quantity": 500
+    }
+  ],
+  "alternative_qty": 956,
+  "query_value_cents_endpoint_model": 82000.00000000001,
+  "native_outputs": 15100
+}

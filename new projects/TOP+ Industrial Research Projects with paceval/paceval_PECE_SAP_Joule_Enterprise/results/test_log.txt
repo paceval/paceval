@@ -1,0 +1,25 @@
+test_blocked_certificate (test_pece.Integration.test_blocked_certificate) ... ok
+test_changed_policy (test_pece.Integration.test_changed_policy) ... ok
+test_concurrent_single_commit (test_pece.Integration.test_concurrent_single_commit) ... ok
+test_fail_closed_native_mismatch (test_pece.Integration.test_fail_closed_native_mismatch) ... ok
+test_identity_action_expiry (test_pece.Integration.test_identity_action_expiry) ... ok
+test_native_batch (test_pece.Integration.test_native_batch) ... ok
+test_native_counterfactual (test_pece.Integration.test_native_counterfactual) ... ok
+test_query_proxy (test_pece.Integration.test_query_proxy) ... ok
+test_source_attestation (test_pece.Integration.test_source_attestation) ... ok
+test_stale_and_replay (test_pece.Integration.test_stale_and_replay) ... ok
+test_tamper (test_pece.Integration.test_tamper) ... ok
+test_truncation_with_pinned_head (test_pece.Integration.test_truncation_with_pinned_head) ... ok
+test_valid_transaction_and_receipt (test_pece.Integration.test_valid_transaction_and_receipt) ... ok
+test_wrong_signer_and_engine (test_pece.Integration.test_wrong_signer_and_engine) ... ok
+test_entire_endpoint_domain (test_pece.Math.test_entire_endpoint_domain) ... ok
+test_entropy_is_not_disagreement (test_pece.Math.test_entropy_is_not_disagreement) ... ok
+test_exact_oracle_cases (test_pece.Math.test_exact_oracle_cases) ... ok
+test_invalid_inputs (test_pece.Math.test_invalid_inputs) ... ok
+test_monotonicity_and_conservative_rounding (test_pece.Math.test_monotonicity_and_conservative_rounding) ... ok
+test_risk_budget (test_pece.Math.test_risk_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.248s
+
+OK

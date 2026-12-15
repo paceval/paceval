@@ -1,0 +1,13 @@
+{
+  "snapshots": 16384,
+  "original_quantitatively_eligible": 173,
+  "additional_repairable": 15976,
+  "quantitatively_eligible_after_repair": 16149,
+  "no_feasible_downward_quantity": 235,
+  "native_outputs": 4144125,
+  "brute_force_cases": 24,
+  "original_quantity_total": 13816530,
+  "repaired_quantity_total": 12060191,
+  "all_repaired_and_boundary_checks_exact": true,
+  "all_rules_structurally_affine_in_q": true
+}

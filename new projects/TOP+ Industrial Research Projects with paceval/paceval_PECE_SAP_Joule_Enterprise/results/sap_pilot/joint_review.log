@@ -1,0 +1,11 @@
+{
+  "original_quantity": 613,
+  "repaired_quantity": 567,
+  "result": "SUBMITTED_FOR_HUMAN_REVIEW_NOT_PURCHASE",
+  "tests": {
+    "old_policy_rejected": "policy or source state changed",
+    "new_policy_rejects_original_quantity": "not eligible for review submission",
+    "duplicate_or_stale_rejected": "policy or source state changed"
+  },
+  "offline_replay_count": 3
+}

@@ -1,0 +1,4 @@
+case 1 lower=0.5 margin_cents=595000 decision=INVESTIGATE
+case 2 lower=0.987804878 margin_cents=-450000 decision=REPLAN
+case 3 lower=0.987804878 margin_cents=9800 decision=EXECUTE
+case 4 lower=0.0001523925632 margin_cents=595000 decision=INVESTIGATE
